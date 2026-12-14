@@ -98,13 +98,27 @@ def main():
                     assert "_Database" not in sn and "_Calc" not in sn, f"Forbidden tab found: {sn}"
                 if ext == "xlsm":
                     assert wb.Sheets.Count == 5 and wb.Sheets(5).Name == "_History" and wb.Sheets(5).Visible == 2, f"_History must be xlSheetVeryHidden in {fpath.name}"
+                elif folder == "excel_universal_offline":
+                    assert wb.Sheets.Count == 5 and wb.Sheets(5).Name == "_PetFrames" and wb.Sheets(5).Visible == 2, f"_PetFrames must be xlSheetVeryHidden in {fpath.name}"
                 else:
                     assert wb.Sheets.Count == 4, f"Expected strictly 4 sheets in {fpath.name}, got {wb.Sheets.Count}"
 
-                # Verify native Excel CellControl checkbox (Type == 2) & ZERO dropdown arrow on checkbox cells!
+                # Verify checkbox & Linked Picture compatibility per edition!
                 ws_dash_chk = wb.Sheets(2)
-                chk_cell = ws_dash_chk.Range("B34") if folder == "mobile_portrait_sheets" else ws_dash_chk.Range("F16")
-                assert chk_cell.CellControl.Type == 2, f"Expected native CellControl checkbox (2) at {chk_cell.Address} in {fpath.name}"
+                ws_voc_chk = wb.Sheets(3)
+                if folder in ("pro_macro", "excel_universal_offline"):
+                    assert ws_dash_chk.CheckBoxes().Count == 16, f"Expected 16 Form CheckBoxes on Dashboard in {fpath.name}, got {ws_dash_chk.CheckBoxes().Count}"
+                    assert ws_dash_chk.Range("F16").NumberFormat == ";;;", f"Expected ;;; hidden format on F16 in {fpath.name}"
+                    assert ws_dash_chk.Range("F16").CellControl.Type == 0, f"F16 must NOT be M365 CellControl in {fpath.name}"
+                    if folder == "excel_universal_offline":
+                        assert ws_voc_chk.CheckBoxes().Count == 2, f"Expected 2 Flashcard Form CheckBoxes on Vocab in {fpath.name}"
+                        assert ws_voc_chk.Range("D5").NumberFormat == ";;;" and ws_voc_chk.Range("G5").NumberFormat == ";;;"
+                        d_shps_off = {ws_dash_chk.Shapes(k).Name for k in range(1, ws_dash_chk.Shapes.Count + 1)}
+                        assert "PET_LINKED_HERO" in d_shps_off, f"Missing PET_LINKED_HERO in {fpath.name}"
+                        assert int(wb.Sheets(5).Range("D2").Value) == 6, f"Expected _PetFrames!D2=6 at 100%, got {wb.Sheets(5).Range('D2').Value}"
+                else:
+                    chk_cell = ws_dash_chk.Range("B34") if folder == "mobile_portrait_sheets" else ws_dash_chk.Range("F16")
+                    assert chk_cell.CellControl.Type == 2, f"Expected native CellControl checkbox (2) at {chk_cell.Address} in {fpath.name}"
 
                 if ext == "xlsm":
                     assert wb.HasVBProject, f"Missing VBProject in {fpath.name}"

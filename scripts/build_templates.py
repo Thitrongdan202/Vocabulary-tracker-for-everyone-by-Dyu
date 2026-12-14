@@ -327,6 +327,27 @@ def make_formats(wb, theme, is_mobile=False):
             align="center",
             valign="vcenter",
         ),
+        # UNIVERSAL 2016-365 FORM CONTROL CHECKBOX CELL (;;; hides TRUE/FALSE text cleanly underneath Form Checkbox!)
+        "tbl_check_hidden": f(
+            font_name=FONT_BODY,
+            font_size=10,
+            bg_color="#FFFFFF",
+            border=1,
+            border_color=t["border"],
+            align="center",
+            valign="vcenter",
+            num_format=";;;",
+        ),
+        "ctrl_chk_hidden": f(
+            font_name=FONT_BODY,
+            font_size=10,
+            bg_color="#FFFFFF",
+            border=2,
+            border_color=t["accent"],
+            align="center",
+            valign="vcenter",
+            num_format=";;;",
+        ),
         "tbl_date": f(
             bg_color="#FFFFFF",
             border=1,
@@ -453,6 +474,7 @@ def make_formats(wb, theme, is_mobile=False):
         "cf_pill_on": wb.add_format({"bg_color": t["accent"], "font_color": "#FFFFFF", "bold": True}),
         # SUNFLOWER-GARDEN CHECKED CHECKBOX: ultra-soft pastel cell wash + medium theme accent checkbox square (white tick)!
         "cf_check_on": wb.add_format({"bg_color": t["check_bg_on"], "font_color": t["accent"], "bold": True}),
+        "cf_check_on_hidden": wb.add_format({"bg_color": t["check_bg_on"], "num_format": ";;;"}),
         # Checked vocabulary row = airy ultra-soft theme pastel wash!
         "cf_row_on": wb.add_format({"bg_color": t["row_checked"]}),
         # Highlight selected week row on Stats sheet!
@@ -485,16 +507,16 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
     edition_notes = {
         "pro_macro": (
             "Excel Pro Macro (.xlsm)",
-            f"• Nhấn 'Enable Content' khi mở lần đầu để bật bộ nút bo tròn pastel, 1-click tích từ & tự lưu lịch sử.\n"
-            f"• Trên {sh_dash}: nhấn 1 click vào ô tích để hoàn thành từ — {pet} tiến hóa qua 6 mốc tức thì (<5ms)!\n"
-            f"• Chạm 100% mục tiêu (6–10 từ/ngày) -> {pet} ăn mừng cùng mưa hạt pastel lung linh!\n"
+            f"• Nhấn 'Enable Content' khi mở lần đầu để bật 12 nút bo tròn pastel, 🎲 Đổ Xúc Xắc & tự lưu lịch sử.\n"
+            f"• Trên {sh_dash}: tích 1-click Form CheckBox (chạy mượt cả Office 2016/2019/2021/365) -> {pet} tiến hóa 6 mốc (<5ms)!\n"
+            f"• Chạm 100% mục tiêu (6–10 từ/ngày) -> thẻ ăn mừng góc trái trên + mưa hạt pastel lung linh!\n"
             f"• Chuyển [Hôm qua]/[Hôm nay]/[Ngày mai] & [Tháng trước]/[Tháng này]/[Tháng sau] tự động Save & Load mượt mà!"
         ),
         "excel_universal_offline": (
             "Excel Universal Offline (.xlsx)",
-            f"• 100% công thức chuẩn & Native Checkbox 1-click — tương thích Excel Windows/Mac, không cần Macro.\n"
-            f"• Nhấn 1 click vào ô Checkbox cột F trên {sh_dash} (hoặc phím Space) để cập nhật Donut & 6 mốc của {pet}.\n"
-            f"• Trên 📊 Thống Kê Tuần & Tháng: chọn Tháng / Năm / Tuần để xem lịch sử động theo đúng lịch tháng!"
+            f"• Form Control CheckBox 1-click + công thức chuẩn + Linked Picture -> tương thích mượt Office 2016/2019/2021/365!\n"
+            f"• Không cần Macro, mở dùng offline ngay: bấm 1-click cột F trên {sh_dash} -> Donut & ảnh {pet} tự đổi qua 6 mốc!\n"
+            f"• Trong 📚 Kho Từ Vựng: bấm 1-click 2 ô CheckBox 'Che Nghĩa' / 'Che Từ' để dò bài tức thì!"
         ),
         "google_sheets_edition": (
             "Google Sheets Edition (.xlsx)",
@@ -684,6 +706,20 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
             f'=IF(AND(\'{SH_STATS}\'!$AB$18=FALSE,\'{SH_STATS}\'!$AB$19=FALSE),"👀 Đang hiển thị đầy đủ — Bấm nút bo tròn bên trái để bật chế độ Flashcard!",IF(\'{SH_STATS}\'!$AB$18,"🙈 ĐANG CHE NGHĨA — Hãy tự nhớ nghĩa Tiếng Việt!","🙈 ĐANG CHE TỪ — Hãy nhìn nghĩa đoán lại từ vựng!"))',
             fmt["tip_bar"],
         )
+    elif edition == "excel_universal_offline":
+        ws.merge_range("B5:C5", "🙈 Che Nghĩa:", fmt["ctrl_label"])
+        ws.write_boolean("D5", False, fmt["ctrl_chk_hidden"])
+        ws.conditional_format("D5", {"type": "formula", "criteria": "=D5=TRUE", "format": fmt["cf_check_on_hidden"]})
+
+        ws.merge_range("E5:F5", "🙈 Che Từ:", fmt["ctrl_label"])
+        ws.write_boolean("G5", False, fmt["ctrl_chk_hidden"])
+        ws.conditional_format("G5", {"type": "formula", "criteria": "=G5=TRUE", "format": fmt["cf_check_on_hidden"]})
+
+        ws.merge_range(
+            "H5:M5",
+            '=IF(AND(D5=FALSE,G5=FALSE),"👀 Đang hiển thị đầy đủ — Tích 1-click vào ô Che Nghĩa hoặc Che Từ bên trái để dò bài!",IF(D5=TRUE,"🙈 ĐANG CHE NGHĨA — Hãy tự nhớ nghĩa Tiếng Việt!","🙈 ĐANG CHE TỪ — Hãy nhìn nghĩa đoán lại từ vựng!"))',
+            fmt["tip_bar"],
+        )
     else:
         ws.merge_range("B5:C5", "🙈 Che Nghĩa:", fmt["ctrl_label"])
         ws.write_string("D5", "TẮT", fmt["ctrl_input"])
@@ -782,6 +818,9 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
     if edition == "pro_macro":
         ws.conditional_format("F8:G250", {"type": "formula", "criteria": f"='{SH_STATS}'!$AB$18=TRUE", "format": fmt["cf_hide_white"]})
         ws.conditional_format("C8:D250", {"type": "formula", "criteria": f"='{SH_STATS}'!$AB$19=TRUE", "format": fmt["cf_hide_white"]})
+    elif edition == "excel_universal_offline":
+        ws.conditional_format("F8:G250", {"type": "formula", "criteria": "=$D$5=TRUE", "format": fmt["cf_hide_white"]})
+        ws.conditional_format("C8:D250", {"type": "formula", "criteria": "=$G$5=TRUE", "format": fmt["cf_hide_white"]})
     else:
         ws.conditional_format("F8:G250", {"type": "formula", "criteria": '=$D$5="ĐANG BẬT"', "format": fmt["cf_hide_white"]})
         ws.conditional_format("C8:D250", {"type": "formula", "criteria": '=$G$5="ĐANG BẬT"', "format": fmt["cf_hide_white"]})
@@ -1628,7 +1667,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     for r in range(13, 26):
         ws.set_row(r, 31)
     ws.merge_range("B11:D19", "", fmt["card_body_center"])
-    if edition != "pro_macro":
+    if edition not in ("pro_macro", "excel_universal_offline"):
         h_buf = png_bytes_96dpi(hero_sprite, 260, 260)
         ws.insert_image("B11", "hero_pet.png", {"image_data": h_buf, "x_offset": 40, "y_offset": 14, "x_scale": 1.0, "y_scale": 1.0})
 
@@ -1676,6 +1715,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.merge_range("K15:L15", "Nghĩa Tiếng Việt", fmt["tbl_hdr"])
     ws.write("M15", "Trạng thái", fmt["tbl_hdr"])
 
+    use_form_cb = edition in ("pro_macro", "excel_universal_offline")
     for i in range(10):
         r = 15 + i
         ex_r = r + 1
@@ -1684,7 +1724,11 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         f_w = fmt["tbl_word_alt"] if alt else fmt["tbl_word"]
         f_c = fmt["tbl_center_alt"] if alt else fmt["tbl_center"]
         f_t = fmt["tbl_cell_alt"] if alt else fmt["tbl_cell"]
-        ws.insert_checkbox(r, 5, i < daily_target, fmt["tbl_check"])
+        if use_form_cb:
+            # Pure boolean + ;;; hidden number format -> overlaid cleanly with Form Control CheckBox (Excel 2016-365)!
+            ws.write_boolean(r, 5, i < daily_target, fmt["tbl_check_hidden"])
+        else:
+            ws.insert_checkbox(r, 5, i < daily_target, fmt["tbl_check"])
         ws.merge_range(r, 6, r, 7, item["word"], f_w)
         if edition == "pro_macro":
             ws.merge_range(r, 8, r, 9, item["phonetic"], f_c)
@@ -1703,8 +1747,8 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         "input_title": "Chọn từ cần ôn hoặc gõ tay",
         "input_message": "Chọn từ 'Đang ôn'/'Mới học' trong kho (tự điền phiên âm & nghĩa) hoặc gõ tay từ mới!",
     })
-    # ZERO dropdown arrows on F16:F25! Native 1-Click Sunflower-Garden Pastel Checkboxes!
-    ws.conditional_format("F16:F25", {"type": "formula", "criteria": "=F16=TRUE", "format": fmt["cf_check_on"]})
+    # Sunflower-Garden Pastel Checkboxes (Form Controls on 2016-365 / Native Checkboxes on Google Sheets!)
+    ws.conditional_format("F16:F25", {"type": "formula", "criteria": "=F16=TRUE", "format": fmt["cf_check_on_hidden"] if use_form_cb else fmt["cf_check_on"]})
     ws.conditional_format("G16:L25", {"type": "formula", "criteria": "=$F16=TRUE", "format": fmt["cf_row_on"]})
     ws.conditional_format("M16:M25", {"type": "text", "criteria": "containing", "value": "Đã thuộc", "format": fmt["cf_status_done"]})
     ws.conditional_format("M16:M25", {"type": "text", "criteria": "containing", "value": "Chưa ôn", "format": fmt["cf_status_todo"]})
@@ -1732,7 +1776,10 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         f_c = fmt["tbl_center_alt"] if alt else fmt["tbl_center"]
         f_w = fmt["tbl_word_alt"] if alt else fmt["tbl_word"]
         f_t = fmt["tbl_cell_alt"] if alt else fmt["tbl_cell"]
-        ws.insert_checkbox(r, 1, False, fmt["tbl_check"])
+        if use_form_cb:
+            ws.write_boolean(r, 1, False, fmt["tbl_check_hidden"])
+        else:
+            ws.insert_checkbox(r, 1, False, fmt["tbl_check"])
         ws.merge_range(r, 2, r, 3, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$C$8:$C$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_w)
         ws.merge_range(r, 4, r, 6, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$D$8:$D$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_c)
         ws.merge_range(r, 7, r, 10, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$F$8:$F$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_t)
@@ -1745,7 +1792,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         "input_title": "Cập nhật nhanh Mức nhớ",
         "input_message": "Chọn Mới học / Đang ôn / Thuộc lòng (bản Pro Macro tự đồng bộ ngược về Kho Từ Vựng!)",
     })
-    ws.conditional_format("B30:B35", {"type": "formula", "criteria": "=B30=TRUE", "format": fmt["cf_check_on"]})
+    ws.conditional_format("B30:B35", {"type": "formula", "criteria": "=B30=TRUE", "format": fmt["cf_check_on_hidden"] if use_form_cb else fmt["cf_check_on"]})
     ws.conditional_format("C30:P35", {"type": "formula", "criteria": "=$B30=TRUE", "format": fmt["cf_row_on"]})
     ws.conditional_format("Q30:S35", {"type": "cell", "criteria": "==", "value": '"Mới học"', "format": fmt["cf_new"]})
     ws.conditional_format("Q30:S35", {"type": "cell", "criteria": "==", "value": '"Đang ôn"', "format": fmt["cf_review"]})
@@ -1790,6 +1837,48 @@ def build_history_sheet(ws, theme, vocab_rows):
 
 
 # =============================================================================
+# SYSTEM SHEET 5 (ONLY IN OFFLINE .xlsx): `_PetFrames` (xlSheetVeryHidden!)
+# Enables 6-stage dynamic pet growth & 100% celebration via Linked Picture!
+# =============================================================================
+def build_pet_frames_sheet(wb, ws_pf, theme, sh_dash):
+    ws_pf.hide_gridlines(2)
+    ws_pf.set_column(0, 0, 3)
+    ws_pf.set_column(1, 1, 36)  # ~200pt wide uniform white square frame B2:B7
+    ws_pf.set_column(2, 2, 3)
+    ws_pf.set_column(3, 3, 14)
+
+    white_cell = wb.add_format({"bg_color": "#FFFFFF", "align": "center", "valign": "vcenter"})
+    hdr_cell = wb.add_format({"font_name": FONT_BODY, "font_size": 9, "bold": True, "align": "center"})
+    idx_cell = wb.add_format({"font_name": FONT_BODY, "font_size": 10, "bold": True, "align": "center"})
+
+    ws_pf.write_string("B1", "Pet_Frames_6Stages", hdr_cell)
+    ws_pf.write_string("D1", "Stage_Idx_1to6", hdr_cell)
+
+    stage_files = [
+        "stage_0_sleep.png",
+        "stage_1_wakeup.png",
+        "stage_2_study.png",
+        "stage_3_confident.png",
+        "stage_4_crowned.png",
+        "stage_5_celebrate.png",
+    ]
+    for i, fname in enumerate(stage_files):
+        r = 1 + i  # Excel rows 2..7
+        ws_pf.set_row(r, 190)
+        ws_pf.write_blank(r, 1, None, white_cell)
+        img_buf = png_bytes_96dpi(theme["sprite_dir"] / fname, 232, 232)
+        ws_pf.insert_image(r, 1, f"pf_{i}.png", {"image_data": img_buf, "x_offset": 18, "y_offset": 10, "x_scale": 1.0, "y_scale": 1.0})
+
+    # Stage Index 1..6 driven live from % Daily Completion ('🐱/🐶 Dashboard'!$C$21):
+    #   0% -> 1 | 1–25% -> 2 | 26–50% -> 3 | 51–75% -> 4 | 76–99% -> 5 | 100% -> 6
+    pct_ref = f"'{sh_dash}'!$C$21"
+    idx_formula = f"=IF({pct_ref}>=1,6,IF({pct_ref}>0.75,5,IF({pct_ref}>0.5,4,IF({pct_ref}>0.25,3,IF({pct_ref}>0,2,1)))))"
+    ws_pf.write_formula("D2", idx_formula, idx_cell, 6)
+    wb.define_name("CurrentPetImg", "=INDEX(_PetFrames!$B$2:$B$7,_PetFrames!$D$2)")
+    ws_pf.very_hidden()
+
+
+# =============================================================================
 # MASTER BUILDER FOR ALL 40 WORKBOOKS (10 THEMES x 4 EDITIONS)
 # =============================================================================
 def build_single_workbook(theme, edition, out_path: Path):
@@ -1801,7 +1890,7 @@ def build_single_workbook(theme, edition, out_path: Path):
     wb.set_properties({
         "title": f"Vocabulary Tracker for Everyone by Dyu — {theme['en_name']}",
         "author": "Dyu (Than Trong Duy)",
-        "comments": f"Edition: {edition} | Theme: {theme['vn_name']} | 4 Visible Sheets + Native Checkboxes",
+        "comments": f"Edition: {edition} | Theme: {theme['vn_name']} | 4 Visible Sheets + Universal 1-Click Checkboxes",
     })
 
     if edition == "pro_macro":
@@ -1816,6 +1905,7 @@ def build_single_workbook(theme, edition, out_path: Path):
     ws_vocab = wb.add_worksheet(SH_VOCAB)
     ws_stats = wb.add_worksheet(SH_STATS)
     ws_hist = None
+    ws_pf = None
 
     if edition == "pro_macro":
         ws_hist = wb.add_worksheet("_History")
@@ -1825,6 +1915,8 @@ def build_single_workbook(theme, edition, out_path: Path):
         ws_vocab.set_vba_name("Sheet3")
         ws_stats.set_vba_name("Sheet4")
         ws_hist.set_vba_name("Sheet5")
+    elif edition == "excel_universal_offline":
+        ws_pf = wb.add_worksheet("_PetFrames")
 
     build_vocab_sheet(wb, ws_vocab, theme, fmt, vocab_rows, edition, sh_dash, is_mobile=is_mobile)
     build_stats_sheet(wb, ws_stats, theme, fmt, sh_dash, edition, is_mobile=is_mobile)
@@ -1832,6 +1924,8 @@ def build_single_workbook(theme, edition, out_path: Path):
     build_guide_sheet(wb, ws_guide, theme, fmt, edition, sh_dash, is_mobile=is_mobile)
     if ws_hist is not None:
         build_history_sheet(ws_hist, theme, vocab_rows)
+    if ws_pf is not None:
+        build_pet_frames_sheet(wb, ws_pf, theme, sh_dash)
 
     ws_guide.activate()
 

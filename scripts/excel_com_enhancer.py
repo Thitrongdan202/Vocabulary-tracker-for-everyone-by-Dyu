@@ -130,6 +130,64 @@ def add_pill_row(ws, addr: str, specs: list, inset: float, gap: float, max_h: fl
         x += bw + gap
 
 
+def add_form_checkboxes(ws, coords: list, on_action: str = "") -> int:
+    """Place clean, flat 1-click Form Control CheckBoxes centered over `;;;` boolean cells (Excel 2016–365!)."""
+    cb_w, cb_h = 13.5, 13.5
+    added = 0
+    for row_1, col_1 in coords:
+        cell = ws.Cells(row_1, col_1)
+        cur_val = bool(cell.Value)
+        left = float(cell.Left) + max(0.5, (float(cell.Width) - cb_w) / 2.0)
+        top = float(cell.Top) + max(0.5, (float(cell.Height) - cb_h) / 2.0)
+        cb = ws.CheckBoxes().Add(left, top, cb_w, cb_h)
+        cb.Caption = ""
+        cb.Display3DShading = False
+        cb.Placement = 1  # xlMoveAndSize
+        cb.LinkedCell = cell.Address  # $F$16 etc. (set BEFORE setting cb.Value!)
+        cb.Value = 1 if cur_val else -4146  # xlOn=1, xlOff=-4146
+        if on_action:
+            cb.OnAction = on_action
+        added += 1
+    return added
+
+
+def add_linked_pet_hero(ws_dash, ws_pf):
+    """Copy `_PetFrames!B2` and Paste(Link=True) as `PET_LINKED_HERO` driven by `=CurrentPetImg`!"""
+    ws_pf.Visible = -1  # Briefly visible so Range.Copy() + Linked Paste succeeds cleanly
+    ws_pf.Activate()
+    ws_pf.Range("B2").Copy()
+
+    ws_dash.Activate()
+    pic = ws_dash.Pictures().Paste(Link=True)
+    pic.Formula = "=CurrentPetImg"
+    pic.Name = "PET_LINKED_HERO"
+    pic.Placement = 1  # xlMoveAndSize
+    try:
+        pic.ShapeRange.Line.Visible = 0  # Remove any Linked Picture frame border
+    except Exception:
+        pass
+
+    # Fit inside Dashboard `B11:D19` preserving exact aspect ratio of `_PetFrames!B2`
+    stage_box = ws_dash.Range("B11:D19")
+    pad = 8.0
+    max_w = float(stage_box.Width) - 2.0 * pad
+    max_h = float(stage_box.Height) - 2.0 * pad
+    src_ratio = float(ws_pf.Range("B2").Width) / max(1.0, float(ws_pf.Range("B2").Height))
+    tgt_h = max_h
+    tgt_w = tgt_h * src_ratio
+    if tgt_w > max_w:
+        tgt_w = max_w
+        tgt_h = tgt_w / src_ratio
+    pic.Width = tgt_w
+    pic.Height = tgt_h
+    pic.Left = float(stage_box.Left) + (float(stage_box.Width) - tgt_w) / 2.0
+    pic.Top = float(stage_box.Top) + (float(stage_box.Height) - tgt_h) / 2.0
+
+    # Deeply hide `_PetFrames` so users only ever see the 4 clean sheets!
+    ws_pf.Visible = 2  # xlSheetVeryHidden
+    return pic
+
+
 def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
     wb = excel.Workbooks.Open(str(fpath))
     try:
@@ -186,7 +244,11 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
         if wb.Sheets.Count >= 5:
             wb.Sheets(5).Visible = 2
 
-        # 4. Named Sprite Stack SPR_HERO_S0..S5 directly from Astra's 640x640 transparent PNGs!
+        # 4. Universal 1-click Form Control CheckBoxes over F16:F25 & B30:B35 (works in Excel 2016-365!)
+        dash_cb_coords = [(r, 6) for r in range(16, 26)] + [(r, 2) for r in range(30, 36)]
+        add_form_checkboxes(ws_dash, dash_cb_coords, on_action="OnDashCheckBoxClick")
+
+        # 5. Named Sprite Stack SPR_HERO_S0..S5 directly from Astra's 640x640 transparent PNGs!
         stage_box = ws_dash.Range("B11:D19")
         pad = 10.0
         side = min(stage_box.Width - 2 * pad, stage_box.Height - 2 * pad)
@@ -220,7 +282,9 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
     try:
         ws_guide = wb.Sheets(1)
         ws_dash = wb.Sheets(2)
+        ws_vocab = wb.Sheets(3)
         ws_stats = wb.Sheets(4)
+        ws_pf = wb.Worksheets("_PetFrames")
 
         bgr_soft = hex_to_bgr(theme["bg_soft"])
         bgr_act = hex_to_bgr(theme["accent_light"])
@@ -233,9 +297,9 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
         off_pills = [
             {"name": "PILL_OFF_1", "text": "✨ Universal Offline", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
             {"name": "PILL_OFF_2", "text": "🎯 Mục tiêu 6–10 ở J8", "weight": 1.06, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_OFF_3", "text": "✔ Tích 1-click ở cột F", "weight": 1.06, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_OFF_3", "text": "☑ Tích 1-click mọi Office", "weight": 1.08, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
             {"name": "PILL_OFF_4", "text": "📚 4 Sheet gọn sạch", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_OFF_5", "text": "🐾 Thuần Công Thức", "weight": 1.04, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_OFF_5", "text": "🐾 Tự lớn 6 mốc", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
         ]
         add_pill_row(ws_dash, "B9:S9", off_pills, inset=7.0, gap=10.0, max_h=27.0, fsize=10.0)
 
@@ -250,6 +314,14 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
             {"name": "PILL_ST_3", "text": "📊 Tự tính đúng lịch 5 Tuần & Biểu đồ", "weight": 1.15, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
         ]
         add_pill_row(ws_stats, "B5:K5", off_stats_pills, inset=8.0, gap=12.0, max_h=27.0, fsize=10.0)
+
+        # 1-Click Form Control CheckBoxes on Dashboard (F16:F25 + B30:B35) AND Vocab Flashcards (D5, G5)!
+        dash_cb_coords = [(r, 6) for r in range(16, 26)] + [(r, 2) for r in range(30, 36)]
+        add_form_checkboxes(ws_dash, dash_cb_coords)
+        add_form_checkboxes(ws_vocab, [(5, 4), (5, 7)])
+
+        # Live 6-stage Dynamic Linked Picture (=CurrentPetImg) with zero Macro!
+        add_linked_pet_hero(ws_dash, ws_pf)
 
         ws_guide.Activate()
         excel.CalculateFull()

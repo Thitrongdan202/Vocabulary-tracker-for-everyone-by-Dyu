@@ -75,8 +75,8 @@ Mỗi file trong cả **40 workbook** hiển thị đúng **4 sheet gọn sạch
 
 | Phiên Bản | Thư Mục & Định Dạng | Dành Cho Ai? | Tính Năng Nổi Bật |
 | :--- | :--- | :--- | :--- |
-| **1. Excel Pro Macro** | `templates/pro_macro/` (`.xlsm`) | Excel Desktop (hỗ trợ VBA) | **12 nút bo tròn pastel** gồm **`🎲 Đổ Xúc Xắc` (Fisher-Yates)**, **Native 1-click Checkbox**, **liên kết 2 chiều `Kho ↔ Dashboard` & tự động đẩy `Mới học → Đang ôn`**, **tự động Save & Load** Ngày/Tháng, thông báo ăn mừng **góc trái trên** không che bảng! |
-| **2. Excel Universal Offline** | `templates/excel_universal_offline/` (`.xlsx`) | Mọi bản Excel Windows / Mac | 100% công thức chuẩn, **Native 1-click Checkbox**, cột `Từ vựng` vừa chọn Dropdown vừa gõ tay tự điền Phiên âm/Nghĩa & thanh lọc Tháng/Năm/Tuần động, chạy offline không báo Macro. |
+| **1. Excel Pro Macro** | `templates/pro_macro/` (`.xlsm`) | Excel Desktop (2016 / 2019 / 2021 / 365) | **12 nút bo tròn pastel**, **Form CheckBox 1-click tương thích mọi đời Excel**, **`🎲 Đổ Xúc Xắc` (Fisher-Yates)**, **liên kết 2 chiều `Kho ↔ Dashboard` & tự động đẩy `Mới học → Đang ôn`**, **tự động Save & Load** Ngày/Tháng & mưa hạt ăn mừng góc trái trên! |
+| **2. Excel Universal Offline** | `templates/excel_universal_offline/` (`.xlsx`) | Mọi bản Excel 2016 / 2019 / 2021 / 365 (Win & Mac) | **Form Control CheckBox 1-click (ẩn `TRUE`/`FALSE` bằng `;;;`)**, **Linked Picture (`CurrentPetImg`) giúp mèo/cún tự đổi qua 6 mốc không cần Macro**, 2 ô tích **Flashcard `Che Nghĩa` / `Che Từ`** 1-click, chạy offline 100% công thức chuẩn. |
 | **3. Google Sheets Edition** | `templates/google_sheets_edition/` (`.xlsx`) | Google Sheets Desktop | Tối ưu import lên Google Drive với **Native Checkbox 1-chạm** & vùng lọc từ chưa thuộc sẵn sàng (kèm [`GoogleAppsScript_SaveHistory.gs`](./vba_scripts/GoogleAppsScript_SaveHistory.gs) có sẵn menu **`🎲 Đổ Xúc Xắc`**!). |
 | **4. Mobile Portrait Sheets** | `templates/mobile_portrait_sheets/` (`.xlsx`) | Điện thoại & iPad (Google Sheets App) | Bố cục 1 cột dọc bo tròn, font chữ to rõ (`12–22pt`), **Checkbox 1-chạm** tích 6–10 từ/ngày bằng 1 tay siêu mượt. |
 

@@ -393,9 +393,11 @@ Private Sub SyncOneDashRowToVocab(ByVal wsDash As Worksheet, ByVal rowNum As Lon
 
     foundRow = FindVocabRow(wsVoc, wTxt)
     If foundRow > 0 Then
+        Dim prevLvl As String
+        prevLvl = Trim$(CStr(wsVoc.Cells(foundRow, 10).Value2))
         If isDone Then
             wsVoc.Cells(foundRow, 10).Value = lblMaster
-            If incReviewOnCheck Then
+            If incReviewOnCheck And StrComp(prevLvl, lblMaster, vbTextCompare) <> 0 Then
                 wsVoc.Cells(foundRow, 11).Value = CLng(Val(wsVoc.Cells(foundRow, 11).Value2)) + 1
             ElseIf CLng(Val(wsVoc.Cells(foundRow, 11).Value2)) < 1 Then
                 wsVoc.Cells(foundRow, 11).Value = 1
@@ -718,8 +720,28 @@ Private Sub CompleteSRSRow(ByVal wsDash As Worksheet, ByVal rowNum As Long, ByVa
 End Sub
 
 ' =============================================================================
-' DASHBOARD EVENTS (SINGLE-CLICK EXCEL 365 + LEGACY EXCEL + HYBRID DROPDOWN!)
+' DASHBOARD EVENTS (FORM CHECKBOX 2016-365 + SELECTION + CHANGE!)
 ' =============================================================================
+Public Sub OnDashCheckBoxClick()
+    On Error GoTo Cleanup
+    If gBusy Then Exit Sub
+    Dim wsDash As Worksheet, callerName As String
+    Dim cb As CheckBox, linkRng As Range
+
+    Set wsDash = GetDash()
+    callerName = CStr(Application.Caller)
+    If Len(callerName) = 0 Then Exit Sub
+    Set cb = wsDash.CheckBoxes(callerName)
+    If cb Is Nothing Then Exit Sub
+    If Len(Trim$(cb.LinkedCell)) > 0 Then
+        Set linkRng = wsDash.Range(cb.LinkedCell)
+    Else
+        Set linkRng = cb.TopLeftCell
+    End If
+    HandleDashChange wsDash, linkRng
+Cleanup:
+End Sub
+
 Public Sub HandleDashSelectionClick(ByVal wsDash As Worksheet, ByVal Target As Range)
     If gBusy Then Exit Sub
     If Target.CountLarge > 1 Then Exit Sub
