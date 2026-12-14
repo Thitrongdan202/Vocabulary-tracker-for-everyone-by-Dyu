@@ -586,17 +586,17 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
         ws.set_row(r, 21)
     ws.merge_range(
         "B11:E19",
-        f"1. Chuyển sang tab {sh_dash}.\n"
-        f"2. Chọn ô 'Mục tiêu (6–10)' tại J8 (mặc định 8 từ/ngày — có thể đổi từ 6 đến 10 từ).\n"
-        f"3. Nhấn 1 click vào ô tích pastel chuẩn đẹp (không mũi tên xổ xuống) để đánh dấu từng từ thuộc.\n"
+        f"1. Chuyển sang tab {sh_dash}, chọn 'Mục tiêu (6–10)' ở J8.\n"
+        f"2. Bấm nút [🎲 Đổ Xúc Xắc] để rút ngẫu nhiên 10 từ cần ôn, hoặc chọn từ ở Dropdown / gõ tay trực tiếp.\n"
+        f"3. Nhấn 1 click vào ô tích pastel chuẩn đẹp: từ chuyển 'Đã thuộc' ở cả Dashboard lẫn Kho Từ Vựng (bỏ tích -> 'Chưa ôn').\n"
         f"4. Bấm [Hôm qua] • [Hôm nay] • [Ngày mai] để tự lưu & nạp dữ liệu từng ngày mượt mà!",
         fmt["card_body"],
     )
     ws.merge_range(
         "G11:J19",
-        f"1. Mỗi lần tích 1 từ, thanh tiến độ, biểu đồ Donut và hình ảnh {pet} lập tức tiến hóa qua 6 mốc (0% → 100%).\n"
-        f"2. Chạm 100% mục tiêu ngày với [FX: BẬT], {pet} nhảy ăn mừng cùng mưa hạt pastel lung linh!\n"
-        f"3. Trong bảng Từ cần ôn SRS: tích 1-click cột 'Đã ôn' hoặc đổi 'Mức nhớ' để tự đẩy lịch ôn +1/+3/+7/+14 ngày!",
+        f"1. Tích 1-click giúp {pet} tiến hóa qua 6 mốc (0% → 100%); chạm 100% sẽ hiện thẻ ăn mừng gọn ở GÓC TRÁI TRÊN (không che bảng).\n"
+        f"2. Vòng đời 3 cấp: 'Mới học' → 'Đang ôn' → 'Thuộc lòng'. Khi học hết nhóm 'Đang ôn', hệ thống tự đẩy 10 từ 'Mới học' lên 'Đang ôn'!\n"
+        f"3. Bảng SRS: tích 1-click 'Đã ôn' hoặc đổi 'Mức ôn ▼' để tự đẩy lịch ôn +1/+3/+7/+14 ngày!",
         fmt["card_body"],
     )
 
@@ -661,10 +661,10 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
     ws.freeze_panes(7, 2)
     ws.set_zoom(95 if not is_mobile else 100)
 
-    col_w = [2.5, 6, 22, 22, 16, 34, 46, 17, 14, 14, 8, 15, 19, 9, 12]
+    col_w = [2.5, 6, 22, 22, 16, 34, 46, 17, 14, 14, 8, 15, 19, 9, 12, 9, 9]
     for idx, w in enumerate(col_w):
         ws.set_column(idx, idx, w)
-    ws.set_column(13, 14, 9, None, {"hidden": True})  # Hidden SRS_Rank (N) & LastReviewDate (O)
+    ws.set_column(13, 16, 9, None, {"hidden": True})  # Hidden: N=SRS_Rank, O=LastReviewDate, P=Pool_Order, Q=Pool_Rank
 
     ws.set_row(0, 10)
     ws.set_row(1, 34)
@@ -704,7 +704,8 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
     headers = [
         "STT", "Từ vựng", "Phiên âm\n(IPA/Pinyin/Romaji)", "Từ loại",
         "Nghĩa Tiếng Việt", "Ví dụ thực tế", "Chủ đề", "Ngày học",
-        "Mức độ nhớ", "Lần ôn", "Ngày ôn\ntiếp theo", "Trạng thái ôn", "SRS_Rank", "LastReviewDate",
+        "Mức ôn", "Lần ôn", "Ngày ôn\ntiếp theo", "Trạng thái ôn",
+        "SRS_Rank", "LastReviewDate", "Pool_Order", "Pool_Rank",
     ]
     for idx, h in enumerate(headers):
         ws.write(6, 1 + idx, h, fmt["tbl_hdr"])
@@ -740,11 +741,21 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
 
         srs_f = f'=IF(I{ex_r}="","",IF(J{ex_r}="Thuộc lòng",IF(O{ex_r}="",I{ex_r},O{ex_r})+14,IF(J{ex_r}="Mới học",IF(O{ex_r}="",I{ex_r},O{ex_r})+1,IF(K{ex_r}>=2,IF(O{ex_r}="",I{ex_r},O{ex_r})+7,IF(O{ex_r}="",I{ex_r},O{ex_r})+3))))'
         ws.write_formula(r, 11, srs_f, f_dt)
-        st_f = f'=IF(C{ex_r}="","",IF(J{ex_r}="Thuộc lòng","★ Đã thuộc",IF(L{ex_r}<=\'{sh_dash}\'!$G$8,"🔔 Cần ôn hôm nay","⏳ Sắp tới")))'
+        if is_mobile:
+            d_w_rng, d_c_rng, d_dt_ref = f"'{sh_dash}'!$C$34:$C$43", f"'{sh_dash}'!$B$34:$B$43", f"'{sh_dash}'!$D$8"
+        else:
+            d_w_rng, d_c_rng, d_dt_ref = f"'{sh_dash}'!$G$16:$G$25", f"'{sh_dash}'!$F$16:$F$25", f"'{sh_dash}'!$G$8"
+        # 2-Way live status synced straight to Dashboard checkboxes!
+        st_f = f'=IF(C{ex_r}="","",IF(OR(J{ex_r}="Thuộc lòng",COUNTIFS({d_w_rng},C{ex_r},{d_c_rng},TRUE)>0),"★ Đã thuộc",IF(COUNTIFS({d_w_rng},C{ex_r},{d_c_rng},FALSE)>0,"✎ Chưa ôn",IF(L{ex_r}<={d_dt_ref},"🔔 Cần ôn hôm nay","⏳ Chưa ôn"))))'
         ws.write_formula(r, 12, st_f, f_ctr)
-        rk_f = f'=IF(AND(C{ex_r}<>"",L{ex_r}<=\'{sh_dash}\'!$G$8,J{ex_r}<>"Thuộc lòng"),COUNTIFS($L$8:L{ex_r},"<="&\'{sh_dash}\'!$G$8,$C$8:C{ex_r},"<>",$J$8:J{ex_r},"<>Thuộc lòng"),"")'
+        rk_f = f'=IF(AND(C{ex_r}<>"",L{ex_r}<={d_dt_ref},J{ex_r}<>"Thuộc lòng"),COUNTIFS($L$8:L{ex_r},"<="&{d_dt_ref},$C$8:C{ex_r},"<>",$J$8:J{ex_r},"<>Thuộc lòng"),"")'
         ws.write_formula(r, 13, rk_f, f_ctr)
         ws.write_blank(r, 14, None, fmt["calc_date"])
+        # Dynamic unmastered pool order: Đang ôn FIRST (row 8..250), then Mới học (1008..1250)!
+        po_f = f'=IF(OR(C{ex_r}="",J{ex_r}="Thuộc lòng"),"",IF(J{ex_r}="Đang ôn",ROW(),1000+ROW()))'
+        pr_f = f'=IF(P{ex_r}="","",COUNTIF($P$8:$P$250,"<="&P{ex_r}))'
+        ws.write_formula(r, 15, po_f, fmt["calc_cell"])
+        ws.write_formula(r, 16, pr_f, fmt["calc_cell"])
 
     # Clean, locale-proof Data Validation Dropdowns referencing hidden lookup lists on Sheet 4!
     ws.data_validation("E8:E250", {
@@ -762,8 +773,8 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
     ws.data_validation("J8:J250", {
         "validate": "list",
         "source": f"='{SH_STATS}'!$AE$2:$AE$4",
-        "input_title": "Mức độ nhớ",
-        "input_message": "Mới học (+1 ngày) • Đang ôn (+3/+7 ngày) • Thuộc lòng (+14 ngày)",
+        "input_title": "Mức ôn (3 cấp)",
+        "input_message": "Mới học (chờ ôn) • Đang ôn (ưu tiên Dashboard/Xúc Xắc) • Thuộc lòng (+14 ngày)",
     })
 
     if edition == "pro_macro":
@@ -778,7 +789,7 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
     ws.conditional_format("J8:J250", {"type": "cell", "criteria": "==", "value": '"Thuộc lòng"', "format": fmt["cf_master"]})
     ws.conditional_format("M8:M250", {"type": "text", "criteria": "containing", "value": "Cần ôn", "format": fmt["cf_due"]})
     ws.conditional_format("M8:M250", {"type": "text", "criteria": "containing", "value": "Đã thuộc", "format": fmt["cf_master"]})
-    ws.conditional_format("M8:M250", {"type": "text", "criteria": "containing", "value": "Sắp tới", "format": fmt["cf_upcoming"]})
+    ws.conditional_format("M8:M250", {"type": "text", "criteria": "containing", "value": "Chưa ôn", "format": fmt["cf_status_todo"]})
 
 
 # =============================================================================
@@ -794,8 +805,8 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     col_w = [3, 14, 15, 14, 13, 13, 21, 15, 13, 15, 24, 3]
     for idx, w in enumerate(col_w):
         ws.set_column(idx, idx, w)
-    # Hidden helper zone Cols N..AI (indices 13..34) cleanly outside user view!
-    ws.set_column(13, 34, 13, None, {"hidden": True})
+    # Hidden helper zone Cols N..AJ (indices 13..35) cleanly outside user view!
+    ws.set_column(13, 35, 13, None, {"hidden": True})
 
     paint_canvas(ws, 36, len(col_w), fmt["canvas"])
 
@@ -930,6 +941,10 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
         (29, "MSG_SRS_DONE", "★ Đã ôn SRS (+1 lượt) & cập nhật lịch ôn mới!"),
         (30, "MSG_MONTH_SWITCH", "📊 Đã tự lưu & chuyển sang Tháng:"),
         (31, "SH_VOCAB_NAME", SH_VOCAB),
+        (32, "MSG_DICE_FULL", "🎲 Đã rút ngẫu nhiên 10 từ cần ôn — bấm lại để đổi bộ khác!"),
+        (33, "MSG_DICE_PARTIAL", "🎲 Đã giữ các từ đã thuộc & đổi mới các dòng chưa tích!"),
+        (34, "MSG_PROMOTE_PRE", "🌱 Xong đợt ôn! Đã tự động đẩy"),
+        (35, "MSG_PROMOTE_POST", "từ 'Mới học' sang 'Đang ôn'!"),
     ]
     for row_1, key, val in vba_cfg:
         ws.write_string(row_1 - 1, 26, key, fmt["calc_cell"])
@@ -975,6 +990,11 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
             ws.write_formula(r, 34, f"=IF(AH{ex_r}>0,1,0)", fmt["calc_cell"])
         else:
             ws.write_formula(r, 34, f"=IF(AH{ex_r}>0,AI{ex_r-1}+1,0)", fmt["calc_cell"])
+
+    # Col AJ (35), rows 2..41: Dynamic Unmastered Dropdown Pool (Đang ôn FIRST, then Mới học — ZERO extra tabs!)
+    ws.write_string(0, 35, "Unmastered_Pool", fmt["calc_cell"])
+    for idx in range(1, 41):
+        ws.write_formula(idx, 35, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$C$8:$C$250,MATCH({idx},\'{SH_VOCAB}\'!$Q$8:$Q$250,0)),"")', fmt["calc_cell"])
 
     # ------------------------------------------------------------------
     # VISIBLE MONTHLY/WEEKLY SUMMARY KPIS (Rows 7..9 -> values at Row 8!)
@@ -1275,7 +1295,7 @@ def create_theme_charts(wb, theme):
         style_chart_common(c3, theme, "🌌 Tốc độ hoàn thành 5 tuần")
         c3.set_legend({"none": True})
         c3.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8.5, "color": dark}})
-        c3.set_y_axis({"min": 0, "max": 1.8, "num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "num_format": "0%", "major_gridlines": {"visible": True, "line": {"color": "#ECE6F7"}}})
+        c3.set_y_axis({"min": 0, "num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "num_format": "0%", "major_gridlines": {"visible": True, "line": {"color": "#ECE6F7"}}})
         return [c1, c2, c3]
 
     if prof == "munchkin":
@@ -1484,23 +1504,33 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
 
         ws.set_row(30, 12)
         ws.set_row(31, 30)
-        ws.merge_range("B32:E32", "🎯 TÍCH 6–10 TỪ VỰNG HÔM NAY", fmt["card_title"])
+        ws.merge_range("B32:E32", "🎯 TÍCH 6–10 TỪ HÔM NAY (Chọn Dropdown / Gõ tay)", fmt["card_title"])
         ws.set_row(32, 40)
         ws.write("B33", "Tích", fmt["tbl_hdr"])
-        ws.write("C33", "Từ vựng", fmt["tbl_hdr"])
+        ws.write("C33", "Từ vựng ▼", fmt["tbl_hdr"])
         ws.write("D33", "Phiên âm", fmt["tbl_hdr"])
         ws.write("E33", "Nghĩa Tiếng Việt", fmt["tbl_hdr"])
 
         for i in range(10):
             r = 33 + i
+            ex_r = r + 1
             ws.set_row(r, 46)
             item = vocab_rows[i]
             alt = (i % 2 == 1)
             ws.insert_checkbox(r, 1, i < daily_target, fmt["tbl_check"])
             ws.write_string(r, 2, item["word"], fmt["tbl_word_alt"] if alt else fmt["tbl_word"])
-            ws.write_string(r, 3, item["phonetic"], fmt["tbl_center_alt"] if alt else fmt["tbl_center"])
-            ws.write_string(r, 4, item["meaning"], fmt["tbl_cell_alt"] if alt else fmt["tbl_cell"])
-        # ZERO dropdown arrows! Native 1-tap checkboxes with Sunflower-Garden pastel styling!
+            ws.write_formula(r, 3, f'=IF(C{ex_r}="","",IFERROR(INDEX(\'{SH_VOCAB}\'!$D$8:$D$250,MATCH(C{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,0)),""))', fmt["tbl_center_alt"] if alt else fmt["tbl_center"], item["phonetic"])
+            ws.write_formula(r, 4, f'=IF(C{ex_r}="","",IFERROR(INDEX(\'{SH_VOCAB}\'!$F$8:$F$250,MATCH(C{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,0)),""))', fmt["tbl_cell_alt"] if alt else fmt["tbl_cell"], item["meaning"])
+        # Hybrid Dropdown (Đang ôn -> Mới học) + Free Manual Typing (show_error=False)!
+        ws.data_validation("C34:C43", {
+            "validate": "list",
+            "source": f"='{SH_STATS}'!$AJ$2:$AJ$41",
+            "error_type": "information",
+            "show_error": False,
+            "input_title": "Chọn từ cần ôn hoặc gõ tay",
+            "input_message": "Chọn từ 'Đang ôn'/'Mới học' trong kho hoặc gõ trực tiếp từ mới!",
+        })
+        # ZERO dropdown arrows on checkbox col! Native 1-tap checkboxes with Sunflower-Garden pastel styling!
         ws.conditional_format("B34:B43", {"type": "formula", "criteria": "=B34=TRUE", "format": fmt["cf_check_on"]})
         ws.conditional_format("C34:E43", {"type": "formula", "criteria": "=$B34=TRUE", "format": fmt["cf_row_on"]})
 
@@ -1628,12 +1658,16 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.conditional_format("C26", {"type": "formula", "criteria": "=$C$21>=0.85", "format": fmt["cf_stage_on"]})
     ws.conditional_format("D26", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_on"]})
 
-    # Middle Panel (F14:M25): Daily 6-10 Word Checklist with HABIT-TRACKER PASTEL CHECKBOXES!
-    ws.set_row(13, 28)
-    ws.merge_range("F14:M14", f"🎯 MỤC TIÊU TỪ VỰNG HÔM NAY (Tích đủ 6–10 từ để {pet} ăn mừng!)", fmt["card_title"])
+    # Middle Panel (F14:M25): Daily 6-10 Word Checklist with 🎲 Đổ Xúc Xắc + Hybrid Dropdown/Manual Input!
+    ws.set_row(13, 32)
+    if edition in ("pro_macro", "excel_universal_offline"):
+        ws.merge_range("F14:K14", "🎯 MỤC TIÊU TỪ VỰNG HÔM NAY (Chọn Dropdown / Gõ tay)", fmt["card_title"])
+        ws.merge_range("L14:M14", "", fmt["pill_tray"])
+    else:
+        ws.merge_range("F14:M14", "🎯 MỤC TIÊU TỪ VỰNG HÔM NAY (Chọn Dropdown / Gõ tay / Menu 🎲 Đổ Xúc Xắc)", fmt["card_title"])
     ws.set_row(14, 30)
     ws.write("F15", "Tích", fmt["tbl_hdr"])
-    ws.merge_range("G15:H15", "Từ vựng", fmt["tbl_hdr"])
+    ws.merge_range("G15:H15", "Từ vựng ▼", fmt["tbl_hdr"])
     ws.merge_range("I15:J15", "Phiên âm", fmt["tbl_hdr"])
     ws.merge_range("K15:L15", "Nghĩa Tiếng Việt", fmt["tbl_hdr"])
     ws.write("M15", "Trạng thái", fmt["tbl_hdr"])
@@ -1648,30 +1682,43 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         f_t = fmt["tbl_cell_alt"] if alt else fmt["tbl_cell"]
         ws.insert_checkbox(r, 5, i < daily_target, fmt["tbl_check"])
         ws.merge_range(r, 6, r, 7, item["word"], f_w)
-        ws.merge_range(r, 8, r, 9, item["phonetic"], f_c)
-        ws.merge_range(r, 10, r, 11, item["meaning"], f_t)
-        ws.write_formula(r, 12, f'=IF(F{ex_r}=TRUE,"★ Đã thuộc","✎ Đang học")', f_c)
+        if edition == "pro_macro":
+            ws.merge_range(r, 8, r, 9, item["phonetic"], f_c)
+            ws.merge_range(r, 10, r, 11, item["meaning"], f_t)
+        else:
+            ws.merge_range(r, 8, r, 9, f'=IF(G{ex_r}="","",IFERROR(INDEX(\'{SH_VOCAB}\'!$D$8:$D$250,MATCH(G{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,0)),""))', f_c)
+            ws.merge_range(r, 10, r, 11, f'=IF(G{ex_r}="","",IFERROR(INDEX(\'{SH_VOCAB}\'!$F$8:$F$250,MATCH(G{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,0)),""))', f_t)
+        ws.write_formula(r, 12, f'=IF(G{ex_r}="","",IF(F{ex_r}=TRUE,"★ Đã thuộc","✎ Chưa ôn"))', f_c)
 
+    # Hybrid Dropdown (Đang ôn -> Mới học) + Free Manual Typing (show_error=False!) on Word Column G16:G25!
+    ws.data_validation("G16:G25", {
+        "validate": "list",
+        "source": f"='{SH_STATS}'!$AJ$2:$AJ$41",
+        "error_type": "information",
+        "show_error": False,
+        "input_title": "Chọn từ cần ôn hoặc gõ tay",
+        "input_message": "Chọn từ 'Đang ôn'/'Mới học' trong kho (tự điền phiên âm & nghĩa) hoặc gõ tay từ mới!",
+    })
     # ZERO dropdown arrows on F16:F25! Native 1-Click Sunflower-Garden Pastel Checkboxes!
     ws.conditional_format("F16:F25", {"type": "formula", "criteria": "=F16=TRUE", "format": fmt["cf_check_on"]})
     ws.conditional_format("G16:L25", {"type": "formula", "criteria": "=$F16=TRUE", "format": fmt["cf_row_on"]})
     ws.conditional_format("M16:M25", {"type": "text", "criteria": "containing", "value": "Đã thuộc", "format": fmt["cf_status_done"]})
-    ws.conditional_format("M16:M25", {"type": "text", "criteria": "containing", "value": "Đang học", "format": fmt["cf_status_todo"]})
+    ws.conditional_format("M16:M25", {"type": "text", "criteria": "containing", "value": "Chưa ôn", "format": fmt["cf_status_todo"]})
 
     # Right Top Panel (O14:S25): Chart 1 (Donut / Gauge / Progress Ring / Dual Donut)
     ws.insert_chart("O14", c1, {"x_offset": 4, "y_offset": 2, "x_scale": 0.96, "y_scale": 1.32})
 
-    # Middle-Bottom Panel (B28:S35): SRS Review Queue with 1-Click 'Đã ôn' + Quick 'Mức nhớ' Dropdown!
+    # Middle-Bottom Panel (B28:S35): SRS Review Queue with 1-Click 'Đã ôn' + Quick 'Mức ôn' Dropdown!
     ws.set_row(26, 12)
     ws.set_row(27, 28)
-    ws.merge_range("B28:S28", "🔔 TỪ CẦN ÔN HÔM NAY — TÍCH 1-CLICK 'ĐÃ ÔN' HOẶC ĐỔI 'MỨC NHỚ' ĐỂ ĐẨY LỊCH SRS (+1/+3/+7/+14 NGÀY)", fmt["card_title"])
+    ws.merge_range("B28:S28", "🔔 TỪ CẦN ÔN HÔM NAY — TÍCH 1-CLICK 'ĐÃ ÔN' HOẶC ĐỔI 'MỨC ÔN' ĐỂ ĐẨY LỊCH SRS (+1/+3/+7/+14 NGÀY)", fmt["card_title"])
     ws.set_row(28, 30)
     ws.write("B29", "Đã ôn", fmt["tbl_hdr"])
     ws.merge_range("C29:D29", "Từ vựng", fmt["tbl_hdr"])
     ws.merge_range("E29:G29", "Phiên âm", fmt["tbl_hdr"])
     ws.merge_range("H29:K29", "Nghĩa Tiếng Việt", fmt["tbl_hdr"])
     ws.merge_range("L29:P29", "Ví dụ thực tế", fmt["tbl_hdr"])
-    ws.merge_range("Q29:S29", "Mức nhớ ▼", fmt["tbl_hdr"])
+    ws.merge_range("Q29:S29", "Mức ôn ▼", fmt["tbl_hdr"])
 
     for i in range(6):
         r = 29 + i

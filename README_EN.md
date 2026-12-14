@@ -9,7 +9,7 @@
 [![Templates](https://img.shields.io/badge/Templates-10%20Themes%20%C3%97%204%20Editions-5A9B67?style=for-the-badge)](#-choose-your-edition--download)
 [![4 Sheets Clean](https://img.shields.io/badge/Architecture-4%20Clean%20Sheets-7E6BC4?style=for-the-badge)](#-clean-4-sheet-architecture-no-_database)
 
-*Unified under a single master layout featuring **crisp anime landscape banners**, **60 high-res 640×640 chibi pet sprites**, **1-click native pastel checkboxes inspired by Sunflower Garden (zero dropdown arrows)**, **11 sleek rounded pill buttons**, **4 clean visible sheets**, dynamic Month/Year/Week analytics, and smooth Auto-Save & Load!*
+*Unified under a single master layout featuring **crisp anime landscape banners**, **60 high-res 640×640 chibi pet sprites**, **1-click native pastel checkboxes**, a repeatable **Fisher-Yates `🎲 Đổ Xúc Xắc` randomizer button**, **2-way `Vocab Bank ↔ Dashboard` SRS lifecycle with auto-promote**, **4 clean visible sheets**, and a **top-left celebration toast** that never overlaps data tables!*
 
 </div>
 
@@ -65,8 +65,8 @@
 
 Every single one of the **40 workbooks** exposes strictly **4 clean visible tabs** (no exposed `_Database` tab; `.xlsm` uses a deeply hidden `xlSheetVeryHidden` `_History` store for instant day/month Auto-Save & Load):
 1. **`📖 Hướng Dẫn` (Quick Guide — Always Tab #1)**: Full-width anime scenery header + 4 clear setup cards + 6-stage pet evolution gallery + VietQR Monster card.
-2. **`🐱/🐶 Dashboard`**: Sleek rounded pastel action bar, 5 high-contrast KPI cards, 6-stage pet evolution & 100% celebration card, **daily 6–10 word checklist with 1-click native pastel checkboxes (zero dropdown arrows)**, live SRS review table with **1-click `Đã ôn` checkboxes + quick `Mức nhớ` dropdowns**, and unique 3-chart suite.
-3. **`📚 Kho Từ Vựng` (Central Vocab Bank)**: 40 rich multilingual sample words *(IELTS / HSK / JLPT / Conversation)*, **standardized dropdowns** (`Từ loại`, `Chủ đề`, `Mức độ nhớ`) with harmonized theme-pastel Conditional Formatting, automatic **Spaced Repetition (`+1 / +3 / +7 / +14` days)**, and 1-click **Flashcard `Che Nghĩa` / `Che Từ`** pills.
+2. **`🐱/🐶 Dashboard`**: Sleek rounded pastel action bar + standout **`🎲 Đổ Xúc Xắc` (Dice Roll)** button (Fisher-Yates shuffle prioritizing active `Đang ôn` words, keeping checked words on partial days and rolling a fresh 10-word round at 0% or 100%), **hybrid Dropdown + free manual word input** with auto-filled Phonetic & Meaning, 5 high-contrast KPI cards, 6-stage pet evolution with **top-left celebration toast (zero table overlap)**, live SRS review queue, and unique 3-chart suite.
+3. **`📚 Kho Từ Vựng` (2-Way Synced Vocab Bank)**: 40 rich multilingual sample words *(IELTS / HSK / JLPT / Conversation)*, **3-stage `Mức ôn` lifecycle** (`Mới học → Đang ôn → Thuộc lòng`) synced 2-way with Dashboard checkboxes + **Auto-Promote pipeline** (automatically promotes up to 10 `Mới học` words to `Đang ôn` once the active review batch hits 0), standardized dropdowns, automatic SRS dates (`+1 / +3 / +7 / +14` days), and 1-click **Flashcard `Che Nghĩa` / `Che Từ`** pills.
 4. **`📊 Thống Kê Tuần & Tháng` (Dynamic Weekly & Monthly Stats)**: Interactive **Month / Year / Week Filter** + `[ ◀ Tháng trước ] • [ 📅 Tháng này ] • [ Tháng sau ▶ ]` rounded buttons (smooth Auto-Save & Load), 5 dynamic period KPIs, **exact calendar 5-week breakdown** (`01–07`, `08–14`, `15–21`, `22–28`, `29–end`) with Rank S/A/B/C, 6 unlockable achievement badges (`★ Đã mở khóa` cleanly on 1 line), and live 5-week progress chart!
 
 ---
@@ -75,9 +75,9 @@ Every single one of the **40 workbooks** exposes strictly **4 clean visible tabs
 
 | Edition | Folder & Format | Best For | Highlights |
 | :--- | :--- | :--- | :--- |
-| **1. Excel Pro Macro** | `templates/pro_macro/` (`.xlsm`) | Excel Desktop (VBA enabled) | **11 rounded pastel buttons**, **1-click native checkboxes** (Excel 365 + legacy 1-click), 1-click SRS sync, smooth **Auto-Save & Load** across days/months, `<5ms` sprite switching & 100% celebration FX! |
-| **2. Excel Universal Offline** | `templates/excel_universal_offline/` (`.xlsx`) | Any Windows/Mac Excel | 100% pure classic formulas, **native 1-click checkboxes**, dynamic Month/Year/Week filters, zero macros & zero security prompts. |
-| **3. Google Sheets Edition** | `templates/google_sheets_edition/` (`.xlsx`) | Google Sheets Desktop | Clean 4-sheet import with **native 1-tap checkboxes** (includes optional [`GoogleAppsScript_SaveHistory.gs`](./vba_scripts/GoogleAppsScript_SaveHistory.gs)). |
+| **1. Excel Pro Macro** | `templates/pro_macro/` (`.xlsm`) | Excel Desktop (VBA enabled) | **12 rounded pastel buttons** including repeatable **`🎲 Đổ Xúc Xắc` (Fisher-Yates)**, **1-click native checkboxes**, **2-way Vocab ↔ Dashboard sync + Auto-Promote**, smooth **Auto-Save & Load**, and **top-left celebration FX**! |
+| **2. Excel Universal Offline** | `templates/excel_universal_offline/` (`.xlsx`) | Any Windows/Mac Excel | 100% classic formulas, **native 1-click checkboxes**, hybrid Dropdown + manual word input with auto-filled Phonetic/Meaning, dynamic Month/Year/Week filters, zero macros. |
+| **3. Google Sheets Edition** | `templates/google_sheets_edition/` (`.xlsx`) | Google Sheets Desktop | Clean 4-sheet import with **native 1-tap checkboxes** & unmastered word pool (includes [`GoogleAppsScript_SaveHistory.gs`](./vba_scripts/GoogleAppsScript_SaveHistory.gs) with built-in **`🎲 Đổ Xúc Xắc`** menu!). |
 | **4. Mobile Portrait Sheets** | `templates/mobile_portrait_sheets/` (`.xlsx`) | Smartphones & iPads | Single-column rounded vertical card layout, large readable fonts, **1-tap native checkboxes** for one-handed daily word check-offs. |
 
 ### 🔗 Direct Downloads (All 10 Themes × 4 Editions = 40 Files)

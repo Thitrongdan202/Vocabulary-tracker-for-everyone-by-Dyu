@@ -617,8 +617,8 @@ def build_vocab_rows(theme: dict, today: date):
     schedule = [
         # --- TODAY (8 mastered -> 8/8 = 100%, + 2 unchecked ready on Dashboard) ---
         *[(0, "Thuộc lòng", 2) for _ in range(8)],
-        (0, "Mới học", 0),
-        (0, "Mới học", 0),
+        (0, "Đang ôn", 0),   # Unchecked on Dashboard -> Mức ôn = Đang ôn, Trạng thái ôn = Chưa ôn
+        (0, "Đang ôn", 0),   # Unchecked on Dashboard -> Mức ôn = Đang ôn, Trạng thái ôn = Chưa ôn
         # --- Recent days -1..-5 (keep streak alive + SRS due today!) ---
         (1, "Mới học", 0),   # SRS +1 = today (DUE)
         (2, "Mới học", 0),   # SRS +1 = yesterday (DUE)
@@ -626,19 +626,19 @@ def build_vocab_rows(theme: dict, today: date):
         (3, "Đang ôn", 1),   # SRS +3 = today (DUE) -> actually day -3 is Week 5; let's count cleanly!
         (4, "Đang ôn", 1),   # SRS +3 = yesterday (DUE)
         (5, "Đang ôn", 1),   # SRS +3 = -2d (DUE)
-        (6, "Thuộc lòng", 3),
+        (6, "Mới học", 0),   # Queued Mới học
         (7, "Đang ôn", 2),   # SRS +7 = today (DUE)
         (8, "Đang ôn", 2),   # SRS +7 = yesterday (DUE)
-        (9, "Thuộc lòng", 3),
+        (9, "Mới học", 0),   # Queued Mới học
         (10, "Thuộc lòng", 3),
         (11, "Thuộc lòng", 3),
         # --- Week 3 (days -17..-12: 7 words) ---
-        (12, "Thuộc lòng", 4),
+        (12, "Mới học", 0),  # Queued Mới học
         (13, "Thuộc lòng", 3),
-        (14, "Thuộc lòng", 4),
+        (14, "Mới học", 0),  # Queued Mới học
         (15, "Đang ôn", 2),
-        (16, "Thuộc lòng", 3),
-        (17, "Thuộc lòng", 4),
+        (16, "Mới học", 0),  # Queued Mới học
+        (17, "Mới học", 0),  # Queued Mới học
         (17, "Thuộc lòng", 3),
         # --- Week 2 (days -23..-18: 6 words) ---
         (18, "Thuộc lòng", 3),

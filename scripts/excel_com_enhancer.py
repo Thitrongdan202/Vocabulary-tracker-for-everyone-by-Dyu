@@ -158,6 +158,15 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
         ]
         add_pill_row(ws_dash, "B9:S9", dash_pills, inset=7.0, gap=11.0, max_h=27.0, fsize=10.5)
 
+        # 2b. Dashboard L14:M14 — Standout 🎲 Đổ Xúc Xắc Rounded Rectangle Pill right beside Daily Goal Table!
+        bgr_accent = hex_to_bgr(theme["accent"])
+        bgr_accent_dk = hex_to_bgr(theme["accent_dark"])
+        bgr_white = 0xFFFFFF
+        dice_pill = [
+            {"name": "BTN_ROLL_DICE", "text": "🎲 Đổ Xúc Xắc", "weight": 1.0, "fill": bgr_accent, "border": bgr_accent_dk, "font": bgr_white, "action": "BtnRollDice"},
+        ]
+        add_pill_row(ws_dash, "L14:M14", dice_pill, inset=4.0, gap=0.0, max_h=26.0, fsize=10.5)
+
         # 3. Vocab Row 5 — 2 sleek rounded Flashcard pills
         vocab_pills = [
             {"name": "BTN_HIDE_MEANING", "text": "🙈 Che Nghĩa: TẮT", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnToggleHideMeaning"},
@@ -229,6 +238,11 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
             {"name": "PILL_OFF_5", "text": "🐾 Thuần Công Thức", "weight": 1.04, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
         ]
         add_pill_row(ws_dash, "B9:S9", off_pills, inset=7.0, gap=10.0, max_h=27.0, fsize=10.0)
+
+        off_dice = [
+            {"name": "PILL_DICE_HINT", "text": "🎲 Dropdown / Gõ tay", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
+        ]
+        add_pill_row(ws_dash, "L14:M14", off_dice, inset=4.0, gap=0.0, max_h=25.0, fsize=9.5)
 
         off_stats_pills = [
             {"name": "PILL_ST_1", "text": "📅 Chọn Tháng & Năm tại C4 – E4", "weight": 1.1, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
