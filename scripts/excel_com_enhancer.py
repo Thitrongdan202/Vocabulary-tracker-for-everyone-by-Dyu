@@ -1,0 +1,251 @@
+"""
+excel_com_enhancer.py (v3.0 — Unified 10 Themes: 01-05 Cats & 06-10 Dogs)
+Post-processes all 10 pro_macro (.xlsm) and 10 excel_universal_offline (.xlsx) workbooks via Excel COM:
+  1. Fits Astra's crisp anime landscape banners edge-to-edge into Guide (G1:N6) & Dashboard (F1:S6)
+     with exact center-crop aspect ratio (READ-ONLY on assets/, uses temp file in system temp!).
+  2. Injects Astra's 8 sleek pastel Rounded Rectangle Pill Buttons (Be Vietnam Pro, crisp centered text,
+     ZERO clipping, ZERO grey Form Controls!):
+       - Dashboard B9:S9: [◀ Hôm qua] [📅 Hôm nay] [Ngày mai ▶] [✨ FX: BẬT] [↩ Undo] [🎉 Thử Ăn Mừng]
+       - Vocab B5:G5:     [🙈 Che Nghĩa: TẮT] [🙈 Che Từ: TẮT]
+  3. Embeds Astra's 640x640 transparent sprites as pre-placed named stack SPR_HERO_S0..S5 inside B11:D19!
+"""
+
+import tempfile
+from pathlib import Path
+from PIL import Image
+import win32com.client
+
+from vocab_data import THEMES
+
+ROOT = Path(r"D:\Excel-tracker")
+
+
+def hex_to_bgr(hex_str: str, fallback: int = 0x8A6BD9) -> int:
+    s = hex_str.strip().lstrip("#")
+    if len(s) != 6:
+        return fallback
+    r, g, b = int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
+    return r + (g << 8) + (b << 16)
+
+
+def add_cropped_banner(ws, img_path: Path, rng_addr: str, name: str, tmp_dir: Path):
+    """Center-crop Astra's anime scenery banner to exact target cell range aspect ratio."""
+    rng = ws.Range(rng_addr)
+    pad = 1.5
+    left, top = rng.Left + pad, rng.Top + pad
+    w, h = rng.Width - 2 * pad, rng.Height - 2 * pad
+
+    im = Image.open(img_path).convert("RGB")
+    iw, ih = im.size
+    target_ar = w / h
+    cur_ar = iw / ih
+    if cur_ar > target_ar:
+        new_w = int(ih * target_ar)
+        x0 = (iw - new_w) // 2
+        im = im.crop((x0, 0, x0 + new_w, ih))
+    else:
+        new_h = int(iw / target_ar)
+        y0 = (ih - new_h) // 2
+        im = im.crop((0, y0, iw, y0 + new_h))
+
+    # High-res 2x target pixels for razor-sharp rendering
+    out_w = max(800, int(w * 2.2))
+    out_h = max(180, int(h * 2.2))
+    im = im.resize((out_w, out_h), Image.Resampling.LANCZOS)
+    tmp_png = tmp_dir / f"{name}.png"
+    im.save(tmp_png, "PNG", optimize=True)
+
+    pic = ws.Shapes.AddPicture(str(tmp_png), 0, -1, left, top, w, h)
+    pic.Name = name
+    pic.Placement = 1
+    return pic
+
+
+def add_pill_shape(
+    ws,
+    name: str,
+    text: str,
+    left: float,
+    top: float,
+    width: float,
+    height: float,
+    fill_bgr: int,
+    border_bgr: int,
+    font_bgr: int,
+    on_action: str = "",
+    font_size: float = 10.0,
+):
+    """Sleek Astra-standard pastel Rounded Rectangle Pill Button (msoShapeRoundedRectangle = 5)."""
+    shp = ws.Shapes.AddShape(5, left, top, width, height)
+    shp.Name = name
+    shp.LockAspectRatio = 0
+    try:
+        shp.Adjustments[1] = 0.44
+    except Exception:
+        pass
+    shp.Fill.Solid()
+    shp.Fill.ForeColor.RGB = fill_bgr
+    shp.Line.Visible = -1
+    shp.Line.ForeColor.RGB = border_bgr
+    shp.Line.Weight = 0.9
+
+    shp.TextFrame.HorizontalAlignment = -4108  # xlCenter
+    shp.TextFrame.VerticalAlignment = -4108
+    tf2 = shp.TextFrame2
+    tf2.AutoSize = 0
+    tf2.WordWrap = 0
+    tf2.VerticalAnchor = 3  # msoAnchorMiddle
+    tf2.MarginLeft = 4
+    tf2.MarginRight = 4
+    tf2.MarginTop = 0
+    tf2.MarginBottom = 0
+
+    tr = tf2.TextRange
+    tr.Text = text
+    tr.ParagraphFormat.Alignment = 2  # msoAlignCenter
+    tr.Font.Name = "Be Vietnam Pro"
+    tr.Font.Size = font_size
+    tr.Font.Bold = -1
+    tr.Font.Fill.ForeColor.RGB = font_bgr
+
+    if on_action:
+        shp.OnAction = on_action
+    shp.Placement = 1
+    return shp
+
+
+def add_pill_row(ws, addr: str, specs: list, inset: float, gap: float, max_h: float, fsize: float):
+    tray = ws.Range(addr)
+    h = min(max_h, tray.Height - 5.0)
+    y = tray.Top + (tray.Height - h) / 2.0
+    total_w = sum(s["weight"] for s in specs)
+    unit = (tray.Width - 2 * inset - gap * (len(specs) - 1)) / total_w
+    x = tray.Left + inset
+    for s in specs:
+        bw = unit * s["weight"]
+        add_pill_shape(
+            ws, s["name"], s["text"], x, y, bw, h,
+            s["fill"], s["border"], s["font"], s.get("action", ""), font_size=fsize,
+        )
+        x += bw + gap
+
+
+def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
+    wb = excel.Workbooks.Open(str(fpath))
+    try:
+        ws_guide = wb.Sheets(1)
+        ws_dash = wb.Sheets(2)
+        ws_vocab = wb.Sheets(3)
+
+        bgr_soft = hex_to_bgr(theme["bg_soft"])
+        bgr_act = hex_to_bgr(theme["accent_light"])
+        bgr_line = hex_to_bgr(theme["accent"])
+        bgr_ink = hex_to_bgr(theme["text_dark"])
+
+        # 1. Exact edge-to-edge Astra anime landscape banners on Guide & Dashboard
+        add_cropped_banner(ws_guide, theme["banner_path"], "G1:N6", "GuideBanner", tmp_dir)
+        add_cropped_banner(ws_dash, theme["banner_path"], "F1:S6", "DashBanner", tmp_dir)
+
+        # 2. Dashboard Row 9 — 6 sleek rounded pastel pills (Be Vietnam Pro 10.5pt, spacious!)
+        dash_pills = [
+            {"name": "BTN_PREV_DAY", "text": "◀ Hôm qua", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnPrevDay"},
+            {"name": "BTN_TODAY", "text": "📅 Hôm nay", "weight": 1.04, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnToday"},
+            {"name": "BTN_NEXT_DAY", "text": "Ngày mai ▶", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnNextDay"},
+            {"name": "BTN_FX_TOGGLE", "text": "✨ FX: BẬT", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnToggleFX"},
+            {"name": "BTN_UNDO", "text": "↩ Undo", "weight": 0.88, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnUndoLast"},
+            {"name": "BTN_DEMO_FX", "text": "🎉 Thử Ăn Mừng", "weight": 1.24, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnDemoCelebrate"},
+        ]
+        add_pill_row(ws_dash, "B9:S9", dash_pills, inset=7.0, gap=11.0, max_h=27.0, fsize=10.5)
+
+        # 3. Vocab Row 5 — 2 sleek rounded Flashcard pills (completing all 8 buttons!)
+        vocab_pills = [
+            {"name": "BTN_HIDE_MEANING", "text": "🙈 Che Nghĩa: TẮT", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnToggleHideMeaning"},
+            {"name": "BTN_HIDE_WORD", "text": "🙈 Che Từ: TẮT", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnToggleHideWord"},
+        ]
+        add_pill_row(ws_vocab, "B5:G5", vocab_pills, inset=6.0, gap=10.0, max_h=28.0, fsize=10.5)
+
+        # 4. Named Sprite Stack SPR_HERO_S0..S5 directly from Astra's 640x640 transparent PNGs!
+        stage_box = ws_dash.Range("B11:D19")
+        pad = 10.0
+        side = min(stage_box.Width - 2 * pad, stage_box.Height - 2 * pad)
+        pl = stage_box.Left + (stage_box.Width - side) / 2.0
+        pt = stage_box.Top + (stage_box.Height - side) / 2.0
+
+        stage_files = [
+            "stage_0_sleep.png",
+            "stage_1_wakeup.png",
+            "stage_2_study.png",
+            "stage_3_confident.png",
+            "stage_4_crowned.png",
+            "stage_5_celebrate.png",
+        ]
+        for st, fname in enumerate(stage_files):
+            img_path = str(theme["sprite_dir"] / fname)
+            pic = ws_dash.Shapes.AddPicture(img_path, 0, -1, pl, pt, side, side)
+            pic.Name = f"SPR_HERO_S{st}"
+            pic.Visible = -1 if st == 5 else 0
+            pic.Placement = 1
+
+        ws_guide.Activate()
+        excel.CalculateFull()
+        wb.Save()
+    finally:
+        wb.Close(False)
+
+
+def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
+    wb = excel.Workbooks.Open(str(fpath))
+    try:
+        ws_guide = wb.Sheets(1)
+        ws_dash = wb.Sheets(2)
+
+        bgr_soft = hex_to_bgr(theme["bg_soft"])
+        bgr_act = hex_to_bgr(theme["accent_light"])
+        bgr_line = hex_to_bgr(theme["accent"])
+        bgr_ink = hex_to_bgr(theme["text_dark"])
+
+        add_cropped_banner(ws_guide, theme["banner_path"], "G1:N6", "GuideBanner", tmp_dir)
+        add_cropped_banner(ws_dash, theme["banner_path"], "F1:S6", "DashBanner", tmp_dir)
+
+        off_pills = [
+            {"name": "PILL_OFF_1", "text": "✨ Universal Offline", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_OFF_2", "text": "🎯 Mục tiêu 6–10 ở J8", "weight": 1.06, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_OFF_3", "text": "☑ Tích từ ở cột F", "weight": 1.02, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_OFF_4", "text": "📚 4 Sheet gọn sạch", "weight": 1.02, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_OFF_5", "text": "🐾 Thuần Công Thức", "weight": 1.06, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
+        ]
+        add_pill_row(ws_dash, "B9:S9", off_pills, inset=7.0, gap=10.0, max_h=27.0, fsize=10.0)
+
+        ws_guide.Activate()
+        excel.CalculateFull()
+        wb.Save()
+    finally:
+        wb.Close(False)
+
+
+def main():
+    excel = win32com.client.DispatchEx("Excel.Application")
+    excel.Visible = False
+    excel.DisplayAlerts = False
+    excel.ScreenUpdating = False
+    excel.AutomationSecurity = 3
+
+    with tempfile.TemporaryDirectory(prefix="vocab_banners_") as td:
+        tmp_dir = Path(td)
+        try:
+            print("=== ENHANCING ALL 20 DESKTOP EXCEL WORKBOOKS (10 PRO + 10 OFFLINE) VIA COM ===")
+            for theme in THEMES:
+                pro_p = ROOT / "templates" / "pro_macro" / f"{theme['file_stem']}_ProMacro.xlsm"
+                enhance_pro_macro(excel, theme, pro_p, tmp_dir)
+                print(f"  [PRO {theme['num']:02d}/10]     Banners + 8 Pills + SPR_HERO_S0..S5 -> {pro_p.name}")
+
+                off_p = ROOT / "templates" / "excel_universal_offline" / f"{theme['file_stem']}_UniversalOffline.xlsx"
+                enhance_universal_offline(excel, theme, off_p, tmp_dir)
+                print(f"  [OFFLINE {theme['num']:02d}/10] Banners + Pastel Pills              -> {off_p.name}")
+            print("Done! All 20 desktop workbooks enhanced cleanly via Excel COM.")
+        finally:
+            excel.Quit()
+
+
+if __name__ == "__main__":
+    main()
