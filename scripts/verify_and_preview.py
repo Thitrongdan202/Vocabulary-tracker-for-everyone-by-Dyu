@@ -10,6 +10,7 @@ verify_and_preview.py (v3.0 — 10 Themes x 4 Editions = 40 Clean 4-Sheet Workbo
    and Mobile Portrait into previews/.
 """
 
+import argparse
 import time
 from pathlib import Path
 from PIL import Image, ImageGrab
@@ -63,6 +64,12 @@ def capture_range_png(ws, rng_addr: str, out_path: Path, retries=5):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--min-num", type=int, default=1)
+    parser.add_argument("--max-num", type=int, default=999)
+    args = parser.parse_args()
+    selected = [t for t in THEMES if args.min_num <= t["num"] <= args.max_num]
+
     excel = win32com.client.DispatchEx("Excel.Application")
     excel.Visible = False
     excel.DisplayAlerts = False
@@ -76,12 +83,13 @@ def main():
         ("mobile_portrait_sheets", "xlsx", "MobilePortrait"),
     ]
 
+    total_expected = len(selected) * 4
     total_errors = 0
     checked = 0
 
     try:
-        print("=== AUDITING ALL 40 CLEAN 4-SHEET WORKBOOKS IN MICROSOFT EXCEL 16.0 ===")
-        for theme in THEMES:
+        print(f"=== AUDITING {total_expected} CLEAN 4-SHEET WORKBOOKS IN MICROSOFT EXCEL 16.0 ===")
+        for theme in selected:
             for folder, ext, suffix in editions:
                 fpath = ROOT / "templates" / folder / f"{theme['file_stem']}_{suffix}.{ext}"
                 wb = excel.Workbooks.Open(str(fpath), ReadOnly=True)
@@ -161,7 +169,7 @@ def main():
                     total_errors += len(wb_errs)
                     print(f"  [FAIL] {fpath.name}: {len(wb_errs)} errors -> {wb_errs[:5]}")
                 else:
-                    print(f"  [OK {checked:02d}/40] {fpath.name:54s} | 4-Sheets | Done={k_done:.0f} Due={k_due:.0f} Pct={k_pct:.0%}")
+                    print(f"  [OK {checked:02d}/{total_expected}] {fpath.name:54s} | 4-Sheets | Done={k_done:.0f} Due={k_due:.0f} Pct={k_pct:.0%}")
 
                 # Render crisp PNG previews from ProMacro (.xlsm) for ALL 10 themes!
                 if folder == "pro_macro":
@@ -194,7 +202,7 @@ def main():
 
                 wb.Close(False)
 
-        print(f"\nAUDIT SUMMARY: {checked}/40 workbooks checked, {total_errors} formula errors.")
+        print(f"\nAUDIT SUMMARY: {checked}/{total_expected} workbooks checked, {total_errors} formula errors.")
     finally:
         excel.Quit()
 

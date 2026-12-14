@@ -10,6 +10,7 @@ Post-processes all 10 pro_macro (.xlsm) and 10 excel_universal_offline (.xlsx) w
   3. Embeds Astra's 640x640 transparent sprites as pre-placed named stack SPR_HERO_S0..S5 inside B11:D19!
 """
 
+import argparse
 import tempfile
 from pathlib import Path
 from PIL import Image
@@ -304,6 +305,12 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--min-num", type=int, default=1)
+    parser.add_argument("--max-num", type=int, default=999)
+    args = parser.parse_args()
+    selected = [t for t in THEMES if args.min_num <= t["num"] <= args.max_num]
+
     excel = win32com.client.DispatchEx("Excel.Application")
     excel.Visible = False
     excel.DisplayAlerts = False
@@ -313,16 +320,16 @@ def main():
     with tempfile.TemporaryDirectory(prefix="vocab_banners_") as td:
         tmp_dir = Path(td)
         try:
-            print("=== ENHANCING ALL 20 DESKTOP EXCEL WORKBOOKS (10 PRO + 10 OFFLINE) VIA COM ===")
-            for theme in THEMES:
+            print(f"=== ENHANCING {len(selected)*2} DESKTOP EXCEL WORKBOOKS ({len(selected)} PRO + {len(selected)} OFFLINE) VIA COM ===")
+            for idx, theme in enumerate(selected, start=1):
                 pro_p = ROOT / "templates" / "pro_macro" / f"{theme['file_stem']}_ProMacro.xlsm"
                 enhance_pro_macro(excel, theme, pro_p, tmp_dir)
-                print(f"  [PRO {theme['num']:02d}/10]     Banners + 8 Pills + SPR_HERO_S0..S5 -> {pro_p.name}")
+                print(f"  [PRO {theme['num']:02d} ({idx:02d}/{len(selected)})]     Banners + 12 Pills + SPR_HERO_S0..S5 -> {pro_p.name}")
 
                 off_p = ROOT / "templates" / "excel_universal_offline" / f"{theme['file_stem']}_UniversalOffline.xlsx"
                 enhance_universal_offline(excel, theme, off_p, tmp_dir)
-                print(f"  [OFFLINE {theme['num']:02d}/10] Banners + Pastel Pills              -> {off_p.name}")
-            print("Done! All 20 desktop workbooks enhanced cleanly via Excel COM.")
+                print(f"  [OFFLINE {theme['num']:02d} ({idx:02d}/{len(selected)})] Banners + CheckBoxes + LinkedPet    -> {off_p.name}")
+            print(f"Done! All {len(selected)*2} desktop workbooks enhanced cleanly via Excel COM.")
         finally:
             excel.Quit()
 

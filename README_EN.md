@@ -2,14 +2,14 @@
 
 # 🐾 Vocabulary Tracker for Everyone by Dyu
 
-**10 Exclusive Pastel Excel & Google Sheets Templates for Mastering 6–10 Words/Day — 5 Chibi Cats (`01`–`05`) & 5 Japanese Dogs (`06`–`10`)**
+**20 Exclusive Pastel Excel & Google Sheets Templates for Mastering 6–10 Words/Day — 5 Chibi Cats (`01`–`05`) • 5 Japanese Dogs (`06`–`10`) • 3 Capybaras (`11`–`13`) • 4 Bears & Panda (`14`–`17`) • Bunny, Penguin & Seal (`18`–`20`)**
 
 [![English](https://img.shields.io/badge/Language-English-4A9FD6?style=for-the-badge)](./README_EN.md)
 [![Tiếng Việt](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-Ti%E1%BA%BFng%20Vi%E1%BB%87t-D96B8A?style=for-the-badge)](./README.md)
-[![Templates](https://img.shields.io/badge/Templates-10%20Themes%20%C3%97%204%20Editions-5A9B67?style=for-the-badge)](#-choose-your-edition--download)
+[![Templates](https://img.shields.io/badge/Templates-20%20Themes%20%C3%97%204%20Editions-5A9B67?style=for-the-badge)](#-choose-your-edition--download)
 [![4 Sheets Clean](https://img.shields.io/badge/Architecture-4%20Clean%20Sheets-7E6BC4?style=for-the-badge)](#-clean-4-sheet-architecture-no-_database)
 
-*Unified under a single master layout featuring **crisp anime landscape banners**, **60 high-res 2D hand-drawn chibi cat & Japanese dog sprites**, **handwritten `Dancing Script` + `Mali` paired with `Be Vietnam Pro` typography**, **1-click native pastel checkboxes**, a repeatable **Fisher-Yates `🎲 Đổ Xúc Xắc` randomizer button**, **2-way `Vocab Bank ↔ Dashboard` SRS lifecycle with auto-promote**, **4 clean visible sheets**, and a **top-left celebration toast** that never overlaps data tables!*
+*Unified under a single master layout featuring **crisp anime landscape banners**, **120 high-res 2D hand-drawn chibi sprites** (Cats, Japanese Dogs, Capybaras, Bears, Bunny, Penguin & Seal), **handwritten `Dancing Script` + `Mali` paired with `Be Vietnam Pro` typography**, **1-click pastel checkboxes** (Excel 2016–365 Form CheckBoxes + Google Sheets Native Checkboxes), **macro-free 6-stage Linked Picture pet evolution**, repeatable **Fisher-Yates `🎲 Đổ Xúc Xắc` dice roller**, **2-way `Vocab Bank ↔ Dashboard` sync with Auto-Promote**, **4 clean visible sheets**, and a **top-left celebration toast** that never overlaps data tables!*
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ## ⚡ Fuel Dyu with a Can of Monster!
 
-> Everything in this open-source collection is crafted and shared **100% free for everyone**. If these 10 cat & Japanese dog trackers bring a smile to your daily vocabulary study routine, feel free to treat Dyu to a Monster energy drink! 💖
+> Everything in this open-source collection is crafted and shared **100% free for everyone**. If these **20 adorable trackers** bring joy to your daily IELTS / HSK / JLPT / TOPIK / conversation study routine, feel free to treat Dyu to a Monster energy drink! 💖
 
 <div align="center">
 
@@ -53,6 +53,37 @@
 
 ---
 
+## 🍊 Collection 11–13: 3 Cozy Chibi Capybaras
+
+| # | Capybara Theme & Anime Scenery | Signature 3-Chart Suite & 100% Celebration FX | Live Pro Macro Preview |
+| :-: | :--- | :--- | :---: |
+| **11** | **🍊 Yuzu Onsen Capybara**<br>Scene: Autumn Yuzu Onsen Spa | • **Donut Ring** daily completion<br>• **30-Day Smooth Area** cumulative words<br>• **Horizontal Bar** top topics<br>• 🎉 *Celebration:* Warm bubbles & golden yuzu | <img src="./previews/11_Yuzu_Onsen_Capybara_preview.png" alt="11 Yuzu Onsen Capybara" width="460" /> |
+| **12** | **🧺 Matcha Picnic Capybara**<br>Scene: Sunlit Matcha Meadow Picnic | • **Stacked Column** New vs Reviewed (14d)<br>• **Radial Gauge** monthly progress<br>• **Mini Column Bars** 7-day study intensity<br>• 🎉 *Celebration:* Four-leaf clovers & white daisies | <img src="./previews/12_Matcha_Picnic_Capybara_preview.png" alt="12 Matcha Picnic Capybara" width="460" /> |
+| **13** | **🌅 Sunset Beach Capybara**<br>Scene: Coral Sunset Beach Cove | • **Combo Column + Line** Daily vs KPI<br>• **100% Stacked Bar** New / Review / Mastered<br>• **Donut** daily goal<br>• 🎉 *Celebration:* Starfish & sunset bubbles | <img src="./previews/13_Sunset_Beach_Capybara_preview.png" alt="13 Sunset Beach Capybara" width="460" /> |
+
+---
+
+## 🐼 Collection 14–17: 4 Adorable Bears (Panda • Lotso • Caramel • Polar)
+
+| # | Bear Theme & Anime Scenery | Signature 3-Chart Suite & 100% Celebration FX | Live Pro Macro Preview |
+| :-: | :--- | :--- | :---: |
+| **14** | **🐼 Bamboo Mochi Panda**<br>Scene: Serene Bamboo Grove Sanctuary | • **Filled Radar** 5 parts of speech<br>• **Smooth Line** 5-week completion<br>• **Progress Ring** daily goal<br>• 🎉 *Celebration:* Bamboo leaves & tiny blossoms | <img src="./previews/14_Bamboo_Mochi_Panda_preview.png" alt="14 Bamboo Mochi Panda" width="460" /> |
+| **15** | **🍓 Berry Plush Lotso**<br>Scene: Berry Plush Bakery Parlour | • **Clustered Bar** This vs Last Week<br>• **Area Spline** 14-day review rhythm<br>• **Dual Donut** Daily & Monthly goals<br>• 🎉 *Celebration:* Pink strawberries, ribbons & hearts | <img src="./previews/15_Berry_Plush_Lotso_preview.png" alt="15 Berry Plush Lotso" width="460" /> |
+| **16** | **🧸 Caramel Latte Bear**<br>Scene: Cozy Caramel Croissant Cafe | • **Horizontal Stacked Bar** Progress per topic<br>• **Line with Markers** 30-day cumulative curve<br>• **Donut Ring** daily goal<br>• 🎉 *Celebration:* Golden stars, croissants & hearts | <img src="./previews/16_Caramel_Latte_Bear_preview.png" alt="16 Caramel Latte Bear" width="460" /> |
+| **17** | **❄️ Aurora Polar Bear**<br>Scene: Shimmering Aurora Ice Valley | • **Clustered Column** New words vs Daily Target<br>• **Radial Gauge** Overall Mastery %<br>• **Horizontal Bar** Parts of speech<br>• 🎉 *Celebration:* Aurora ribbons & crystal snowflakes | <img src="./previews/17_Aurora_Polar_Bear_preview.png" alt="17 Aurora Polar Bear" width="460" /> |
+
+---
+
+## 🐰 Collection 18–20: Bunny, Penguin & Pearl Seal
+
+| # | Theme & Anime Scenery | Signature 3-Chart Suite & 100% Celebration FX | Live Pro Macro Preview |
+| :-: | :--- | :--- | :---: |
+| **18** | **🐰 Peachy Clover Bunny**<br>Scene: Peachy Blossom Clover Hill | • **Stacked Area** Mastered vs Learning cumulative<br>• **Donut Ring** daily completion<br>• **Sparkline Column** 7-day cadence<br>• 🎉 *Celebration:* Peach blossoms & pastel butterflies | <img src="./previews/18_Peachy_Clover_Bunny_preview.png" alt="18 Peachy Clover Bunny" width="460" /> |
+| **19** | **🐧 Starry Ice Penguin**<br>Scene: Starry Blue Iceberg Night | • **Combo Bar + Target Line** 5 weeks vs KPI<br>• **Filled Radar** 5 study topics<br>• **Donut Ring** daily goal<br>• 🎉 *Celebration:* Blue shooting stars & music notes | <img src="./previews/19_Starry_Ice_Penguin_preview.png" alt="19 Starry Ice Penguin" width="460" /> |
+| **20** | **🦭 Milky Pearl Seal**<br>Scene: Milky Pearl Shell Cove | • **100% Stacked Column** Weekly mastery mix<br>• **Smooth Line** 30-day cumulative curve<br>• **Dual Donut** Daily & Monthly goals<br>• 🎉 *Celebration:* Pearl bubbles & pastel seashells | <img src="./previews/20_Milky_Pearl_Seal_preview.png" alt="20 Milky Pearl Seal" width="460" /> |
+
+---
+
 ## ✨ Clean 4-Sheet Architecture (NO `_Database`)
 
 <div align="center">
@@ -63,7 +94,7 @@
 
 </div>
 
-Every single one of the **40 workbooks** exposes strictly **4 clean visible tabs** (no exposed `_Database` tab; `.xlsm` uses a deeply hidden `xlSheetVeryHidden` `_History` store for instant day/month Auto-Save & Load):
+Every single one of the **80 workbooks (20 Themes × 4 Editions)** exposes strictly **4 clean visible tabs** (no exposed `_Database` tab; `.xlsm` uses a deeply hidden `xlSheetVeryHidden` `_History` store and Offline uses `_PetFrames` for macro-free 6-stage pet updates):
 1. **`📖 Hướng Dẫn` (Quick Guide — Always Tab #1)**: Full-width anime scenery header + 4 clear setup cards + 6-stage pet evolution gallery + VietQR Monster card.
 2. **`🐱/🐶 Dashboard`**: Sleek rounded pastel action bar + standout **`🎲 Đổ Xúc Xắc` (Dice Roll)** button (Fisher-Yates shuffle prioritizing active `Đang ôn` words, keeping checked words on partial days and rolling a fresh 10-word round at 0% or 100%), **hybrid Dropdown + free manual word input** with auto-filled Phonetic & Meaning, 5 high-contrast KPI cards, 6-stage pet evolution with **top-left celebration toast (zero table overlap)**, live SRS review queue, and unique 3-chart suite.
 3. **`📚 Kho Từ Vựng` (2-Way Synced Vocab Bank)**: 40 rich multilingual sample words *(IELTS / HSK / JLPT / Conversation)*, **3-stage `Mức ôn` lifecycle** (`Mới học → Đang ôn → Thuộc lòng`) synced 2-way with Dashboard checkboxes + **Auto-Promote pipeline** (automatically promotes up to 10 `Mới học` words to `Đang ôn` once the active review batch hits 0), standardized dropdowns, automatic SRS dates (`+1 / +3 / +7 / +14` days), and 1-click **Flashcard `Che Nghĩa` / `Che Từ`** pills.
@@ -80,7 +111,7 @@ Every single one of the **40 workbooks** exposes strictly **4 clean visible tabs
 | **3. Google Sheets Edition** | `templates/google_sheets_edition/` (`.xlsx`) | Google Sheets Desktop | Clean 4-sheet import with **native 1-tap checkboxes** & unmastered word pool (includes [`GoogleAppsScript_SaveHistory.gs`](./vba_scripts/GoogleAppsScript_SaveHistory.gs) with built-in **`🎲 Đổ Xúc Xắc`** menu!). |
 | **4. Mobile Portrait Sheets** | `templates/mobile_portrait_sheets/` (`.xlsx`) | Smartphones & iPads | Single-column rounded vertical card layout, large readable fonts, **1-tap native checkboxes** for one-handed daily word check-offs. |
 
-### 🔗 Direct Downloads (All 10 Themes × 4 Editions = 40 Files)
+### 🔗 Direct Downloads (All 20 Themes × 4 Editions = 80 Files)
 
 - **01. 🍓 Strawberry Mochi Calico:** [Pro Macro](templates/pro_macro/01_Strawberry_Mochi_Calico_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/01_Strawberry_Mochi_Calico_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/01_Strawberry_Mochi_Calico_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/01_Strawberry_Mochi_Calico_MobilePortrait.xlsx)
 - **02. 🍵 Matcha Cream Ragdoll:** [Pro Macro](templates/pro_macro/02_Matcha_Cream_Ragdoll_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/02_Matcha_Cream_Ragdoll_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/02_Matcha_Cream_Ragdoll_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/02_Matcha_Cream_Ragdoll_MobilePortrait.xlsx)
@@ -92,9 +123,19 @@ Every single one of the **40 workbooks** exposes strictly **4 clean visible tabs
 - **08. 🍵 Matcha Japanese Spitz:** [Pro Macro](templates/pro_macro/08_Matcha_Japanese_Spitz_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/08_Matcha_Japanese_Spitz_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/08_Matcha_Japanese_Spitz_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/08_Matcha_Japanese_Spitz_MobilePortrait.xlsx)
 - **09. 🍁 Maple Chin Pup:** [Pro Macro](templates/pro_macro/09_Maple_Chin_Pup_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/09_Maple_Chin_Pup_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/09_Maple_Chin_Pup_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/09_Maple_Chin_Pup_MobilePortrait.xlsx)
 - **10. ❄️ Snow Hokkaido Ken:** [Pro Macro](templates/pro_macro/10_Snow_Hokkaido_Ken_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/10_Snow_Hokkaido_Ken_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/10_Snow_Hokkaido_Ken_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/10_Snow_Hokkaido_Ken_MobilePortrait.xlsx)
+- **11. 🍊 Yuzu Onsen Capybara:** [Pro Macro](templates/pro_macro/11_Yuzu_Onsen_Capybara_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/11_Yuzu_Onsen_Capybara_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/11_Yuzu_Onsen_Capybara_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/11_Yuzu_Onsen_Capybara_MobilePortrait.xlsx)
+- **12. 🧺 Matcha Picnic Capybara:** [Pro Macro](templates/pro_macro/12_Matcha_Picnic_Capybara_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/12_Matcha_Picnic_Capybara_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/12_Matcha_Picnic_Capybara_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/12_Matcha_Picnic_Capybara_MobilePortrait.xlsx)
+- **13. 🌅 Sunset Beach Capybara:** [Pro Macro](templates/pro_macro/13_Sunset_Beach_Capybara_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/13_Sunset_Beach_Capybara_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/13_Sunset_Beach_Capybara_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/13_Sunset_Beach_Capybara_MobilePortrait.xlsx)
+- **14. 🐼 Bamboo Mochi Panda:** [Pro Macro](templates/pro_macro/14_Bamboo_Mochi_Panda_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/14_Bamboo_Mochi_Panda_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/14_Bamboo_Mochi_Panda_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/14_Bamboo_Mochi_Panda_MobilePortrait.xlsx)
+- **15. 🍓 Berry Plush Lotso:** [Pro Macro](templates/pro_macro/15_Berry_Plush_Lotso_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/15_Berry_Plush_Lotso_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/15_Berry_Plush_Lotso_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/15_Berry_Plush_Lotso_MobilePortrait.xlsx)
+- **16. 🧸 Caramel Latte Bear:** [Pro Macro](templates/pro_macro/16_Caramel_Latte_Bear_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/16_Caramel_Latte_Bear_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/16_Caramel_Latte_Bear_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/16_Caramel_Latte_Bear_MobilePortrait.xlsx)
+- **17. ❄️ Aurora Polar Bear:** [Pro Macro](templates/pro_macro/17_Aurora_Polar_Bear_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/17_Aurora_Polar_Bear_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/17_Aurora_Polar_Bear_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/17_Aurora_Polar_Bear_MobilePortrait.xlsx)
+- **18. 🐰 Peachy Clover Bunny:** [Pro Macro](templates/pro_macro/18_Peachy_Clover_Bunny_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/18_Peachy_Clover_Bunny_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/18_Peachy_Clover_Bunny_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/18_Peachy_Clover_Bunny_MobilePortrait.xlsx)
+- **19. 🐧 Starry Ice Penguin:** [Pro Macro](templates/pro_macro/19_Starry_Ice_Penguin_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/19_Starry_Ice_Penguin_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/19_Starry_Ice_Penguin_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/19_Starry_Ice_Penguin_MobilePortrait.xlsx)
+- **20. 🦭 Milky Pearl Seal:** [Pro Macro](templates/pro_macro/20_Milky_Pearl_Seal_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/20_Milky_Pearl_Seal_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/20_Milky_Pearl_Seal_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/20_Milky_Pearl_Seal_MobilePortrait.xlsx)
 
 ---
 
 <div align="center">
-Made with 💖, anime scenery, kawaii cats & Japanese dogs, and Monster energy by <b>Dyu (Thân Trọng Duy)</b>
+Made with 💖, anime scenery, 20 kawaii companions (cats, Japanese dogs, capybaras, bears, bunny, penguin & seal), and Monster energy by <b>Dyu (Thân Trọng Duy)</b>
 </div>

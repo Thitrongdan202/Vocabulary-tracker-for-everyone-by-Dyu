@@ -18,6 +18,7 @@ STRICT RULES ENFORCED:
   - Widened Badge Status col so '✅ Đã mở khóa' always stays cleanly on 1 single line!
 """
 
+import argparse
 import io
 from datetime import date, timedelta
 from pathlib import Path
@@ -855,8 +856,8 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     col_w = [3, 14, 15, 14, 13, 13, 21, 15, 13, 15, 24, 3]
     for idx, w in enumerate(col_w):
         ws.set_column(idx, idx, w)
-    # Hidden helper zone Cols N..AJ (indices 13..35) cleanly outside user view!
-    ws.set_column(13, 35, 13, None, {"hidden": True})
+    # Hidden helper zone Cols N..AS (indices 13..44) cleanly outside user view!
+    ws.set_column(13, 45, 13, None, {"hidden": True})
 
     paint_canvas(ws, 36, len(col_w), fmt["canvas"])
 
@@ -1046,6 +1047,42 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     ws.write_string(0, 35, "Unmastered_Pool", fmt["calc_cell"])
     for idx in range(1, 41):
         ws.write_formula(idx, 35, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$C$8:$C$250,MATCH({idx},\'{SH_VOCAB}\'!$Q$8:$Q$250,0)),"")', fmt["calc_cell"])
+
+    # Cols AK..AM (36..38), rows 2..7: Topic Mastery Breakdown (Theme 16 Stacked Bar)
+    ws.write_string(0, 36, "Topic_Mastered", fmt["calc_cell"])
+    ws.write_string(0, 37, "Topic_Review", fmt["calc_cell"])
+    ws.write_string(0, 38, "Topic_New", fmt["calc_cell"])
+    for idx in range(1, 7):
+        ex_r = idx + 1
+        ws.write_formula(idx, 36, f'=COUNTIFS(\'{SH_VOCAB}\'!$H$8:$H$250,$U{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng")', fmt["calc_cell"])
+        ws.write_formula(idx, 37, f'=COUNTIFS(\'{SH_VOCAB}\'!$H$8:$H$250,$U{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Đang ôn")', fmt["calc_cell"])
+        ws.write_formula(idx, 38, f'=COUNTIFS(\'{SH_VOCAB}\'!$H$8:$H$250,$U{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Mới học")', fmt["calc_cell"])
+
+    # Col AN (39), rows 2..4: Overall Mastery Radial Gauge (Theme 17)
+    ws.write_string(0, 39, "Mastery_Gauge", fmt["calc_cell"])
+    ws.write_formula(1, 39, f'=IFERROR(COUNTIF(\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng")/COUNTA(\'{SH_VOCAB}\'!$C$8:$C$250),0)', fmt["calc_pct"])
+    ws.write_formula(2, 39, "=MAX(0,1-AN2)", fmt["calc_pct"])
+    ws.write_number(3, 39, 1.0, fmt["calc_pct"])
+
+    # Cols AO..AP (40..41), rows 2..31: 30-Day Cumulative Mastered vs Learning (Theme 18 Stacked Area)
+    ws.write_string(0, 40, "Cum_Mastered", fmt["calc_cell"])
+    ws.write_string(0, 41, "Cum_Learning", fmt["calc_cell"])
+    for i in range(30):
+        r = 1 + i
+        ex_r = r + 1
+        ws.write_formula(r, 40, f'=COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,"<="&N{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng")', fmt["calc_cell"])
+        ws.write_formula(r, 41, f'=COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,"<="&N{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"<>Thuộc lòng",\'{SH_VOCAB}\'!$C$8:$C$250,"<>")', fmt["calc_cell"])
+
+    # Cols AQ..AS (42..44), rows 13..17: 5-Week Mastery Split (Theme 20 100% Stacked Column)
+    ws.write_string(0, 42, "Wk_New", fmt["calc_cell"])
+    ws.write_string(0, 43, "Wk_Rev", fmt["calc_cell"])
+    ws.write_string(0, 44, "Wk_Mas", fmt["calc_cell"])
+    for w_idx in range(5):
+        r = 12 + w_idx
+        ex_r = r + 1
+        ws.write_formula(r, 42, f'=IF($C{ex_r}="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$C{ex_r},\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$D{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Mới học"))', fmt["calc_cell"])
+        ws.write_formula(r, 43, f'=IF($C{ex_r}="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$C{ex_r},\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$D{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Đang ôn"))', fmt["calc_cell"])
+        ws.write_formula(r, 44, f'=IF($C{ex_r}="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$C{ex_r},\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$D{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng"))', fmt["calc_cell"])
 
     # ------------------------------------------------------------------
     # VISIBLE MONTHLY/WEEKLY SUMMARY KPIS (Rows 7..9 -> values at Row 8!)
@@ -1415,7 +1452,278 @@ def create_theme_charts(wb, theme):
         c3.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}})
         return [c1, c2, c3]
 
-    # shorthair / snow hokkaido: Dual Donut + Clustered Bar (This vs Last Week) + Area Spline SRS
+    if prof == "caramel":
+        c1 = wb.add_chart({"type": "doughnut"})
+        c1.set_hole_size(64)
+        c1.add_series({
+            "name": "Mục tiêu ngày",
+            "categories": [SH_STATS, 1, 22, 2, 22],
+            "values": [SH_STATS, 1, 23, 2, 23],
+            "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
+            "data_labels": {
+                "percentage": True,
+                "custom": [
+                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
+                    {"delete": True},
+                ],
+            },
+        })
+        style_chart_common(c1, theme, "🧸 Hoàn thành mục tiêu ngày")
+
+        c2 = wb.add_chart({"type": "line"})
+        c2.add_series({
+            "name": "Tổng từ tích lũy",
+            "categories": [SH_STATS, 1, 14, 30, 14],
+            "values": [SH_STATS, 1, 17, 30, 17],
+            "line": {"color": accent, "width": 2.4},
+            "marker": {"type": "circle", "size": 5, "fill": {"color": sec}, "border": {"color": accent}},
+        })
+        style_chart_common(c2, theme, "☕ Nhịp tích lũy 30 ngày (Markers)")
+        c2.set_legend({"none": True})
+        c2.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "interval_unit": 5})
+        c2.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#EFE5DC"}}})
+
+        c3 = wb.add_chart({"type": "bar", "subtype": "stacked"})
+        c3.add_series({
+            "name": "Thuộc lòng",
+            "categories": [SH_STATS, 1, 20, 6, 20],
+            "values": [SH_STATS, 1, 36, 6, 36],
+            "fill": {"color": accent},
+            "border": {"none": True},
+        })
+        c3.add_series({
+            "name": "Đang ôn",
+            "categories": [SH_STATS, 1, 20, 6, 20],
+            "values": [SH_STATS, 1, 37, 6, 37],
+            "fill": {"color": sec},
+            "border": {"none": True},
+        })
+        c3.add_series({
+            "name": "Mới học",
+            "categories": [SH_STATS, 1, 20, 6, 20],
+            "values": [SH_STATS, 1, 38, 6, 38],
+            "fill": {"color": ter},
+            "border": {"none": True},
+        })
+        style_chart_common(c3, theme, "🥐 Tiến độ từng chủ đề")
+        c3.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#EFE5DC"}}})
+        c3.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8.5, "color": dark}})
+        return [c1, c2, c3]
+
+    if prof == "aurora":
+        c1 = wb.add_chart({"type": "doughnut"})
+        c1.set_hole_size(62)
+        c1.set_rotation(270)
+        c1.add_series({
+            "name": "Tỷ lệ Thuộc lòng",
+            "categories": [SH_STATS, 5, 22, 7, 22],
+            "values": [SH_STATS, 1, 39, 3, 39],
+            "points": [
+                {"fill": {"color": accent}},
+                {"fill": {"color": soft}},
+                {"fill": {"none": True}, "border": {"none": True}},
+            ],
+        })
+        style_chart_common(c1, theme, "🌌 Radial Gauge — Tỷ lệ thuộc lòng")
+        c1.set_legend({"none": True})
+
+        c2 = wb.add_chart({"type": "column", "subtype": "clustered"})
+        c2.add_series({
+            "name": "Từ mới",
+            "categories": [SH_STATS, 17, 14, 30, 14],
+            "values": [SH_STATS, 17, 15, 30, 15],
+            "fill": {"color": accent},
+            "border": {"none": True},
+        })
+        c2.add_series({
+            "name": "Mục tiêu/ngày",
+            "categories": [SH_STATS, 17, 14, 30, 14],
+            "values": [SH_STATS, 17, 19, 30, 19],
+            "fill": {"color": sec},
+            "border": {"none": True},
+        })
+        style_chart_common(c2, theme, "❄️ Từ mới vs Mục tiêu ngày (14 ngày)")
+        c2.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}})
+        c2.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#E2EFF2"}}})
+
+        c3 = wb.add_chart({"type": "bar"})
+        c3.add_series({
+            "name": "Số từ",
+            "categories": [SH_STATS, 9, 20, 13, 20],
+            "values": [SH_STATS, 9, 21, 13, 21],
+            "fill": {"color": ter},
+            "border": {"none": True},
+            "data_labels": {"value": True, "font": {"name": FONT_BODY, "size": 8.5, "bold": True, "color": dark}},
+        })
+        style_chart_common(c3, theme, "💎 Phân bố theo Từ loại")
+        c3.set_legend({"none": True})
+        c3.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#E2EFF2"}}})
+        c3.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8.5, "color": dark}})
+        return [c1, c2, c3]
+
+    if prof == "bunny":
+        c1 = wb.add_chart({"type": "doughnut"})
+        c1.set_hole_size(64)
+        c1.add_series({
+            "name": "Mục tiêu ngày",
+            "categories": [SH_STATS, 1, 22, 2, 22],
+            "values": [SH_STATS, 1, 23, 2, 23],
+            "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
+            "data_labels": {
+                "percentage": True,
+                "custom": [
+                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
+                    {"delete": True},
+                ],
+            },
+        })
+        style_chart_common(c1, theme, "🌸 Hoàn thành mục tiêu ngày")
+
+        c2 = wb.add_chart({"type": "area", "subtype": "stacked"})
+        c2.add_series({
+            "name": "Đã thuộc lòng",
+            "categories": [SH_STATS, 1, 14, 30, 14],
+            "values": [SH_STATS, 1, 40, 30, 40],
+            "fill": {"color": accent},
+            "border": {"color": accent, "width": 1.6},
+        })
+        c2.add_series({
+            "name": "Đang ôn & Mới học",
+            "categories": [SH_STATS, 1, 14, 30, 14],
+            "values": [SH_STATS, 1, 41, 30, 41],
+            "fill": {"color": sec},
+            "border": {"color": sec, "width": 1.6},
+        })
+        style_chart_common(c2, theme, "🍀 Tích lũy: Thuộc lòng vs Đang học")
+        c2.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "interval_unit": 5})
+        c2.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#F5EAE4"}}})
+
+        c3 = wb.add_chart({"type": "column"})
+        c3.add_series({
+            "name": "7 ngày qua",
+            "categories": [SH_STATS, 24, 14, 30, 14],
+            "values": [SH_STATS, 24, 15, 30, 15],
+            "fill": {"color": ter},
+            "border": {"none": True},
+            "gap": 110,
+            "data_labels": {"value": True, "font": {"name": FONT_BODY, "size": 8.5, "bold": True, "color": dark}},
+        })
+        style_chart_common(c3, theme, "✨ Sparkline Column — 7 ngày qua")
+        c3.set_legend({"none": True})
+        c3.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8.5, "color": dark}})
+        c3.set_y_axis({"visible": False, "major_gridlines": {"visible": False}})
+        return [c1, c2, c3]
+
+    if prof == "penguin":
+        c1 = wb.add_chart({"type": "doughnut"})
+        c1.set_hole_size(66)
+        c1.add_series({
+            "name": "Mục tiêu ngày",
+            "categories": [SH_STATS, 1, 22, 2, 22],
+            "values": [SH_STATS, 1, 23, 2, 23],
+            "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
+            "data_labels": {
+                "percentage": True,
+                "custom": [
+                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
+                    {"delete": True},
+                ],
+            },
+        })
+        style_chart_common(c1, theme, "🌠 Tỷ lệ hoàn thành ngày")
+
+        c2 = wb.add_chart({"type": "column"})
+        c2.add_series({
+            "name": "Từ mới trong tuần",
+            "categories": [SH_STATS, 12, 1, 16, 1],
+            "values": [SH_STATS, 12, 4, 16, 4],
+            "fill": {"color": sec},
+            "border": {"none": True},
+        })
+        line_p = wb.add_chart({"type": "line"})
+        line_p.add_series({
+            "name": "Mục tiêu tuần",
+            "categories": [SH_STATS, 12, 1, 16, 1],
+            "values": [SH_STATS, 12, 6, 16, 6],
+            "line": {"color": accent, "width": 2.4, "dash_type": "dash"},
+            "marker": {"type": "circle", "size": 5, "fill": {"color": accent}},
+        })
+        c2.combine(line_p)
+        style_chart_common(c2, theme, "🐧 5 Tuần Thực Học vs Đường KPI")
+        c2.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8.5, "color": dark}})
+        c2.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#E3EEF8"}}})
+
+        c3 = wb.add_chart({"type": "radar", "subtype": "filled"})
+        c3.add_series({
+            "name": "5 chủ đề học",
+            "categories": [SH_STATS, 1, 20, 5, 20],
+            "values": [SH_STATS, 1, 21, 5, 21],
+            "fill": {"color": soft, "transparency": 25},
+            "border": {"color": accent, "width": 2.2},
+        })
+        style_chart_common(c3, theme, "🎵 Radar 5 Chủ Đề Học")
+        c3.set_legend({"none": True})
+        return [c1, c2, c3]
+
+    if prof == "seal":
+        c1 = wb.add_chart({"type": "doughnut"})
+        c1.set_hole_size(48)
+        c1.add_series({
+            "name": "Mục tiêu Ngày",
+            "categories": [SH_STATS, 1, 22, 2, 22],
+            "values": [SH_STATS, 1, 23, 2, 23],
+            "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
+        })
+        c1.add_series({
+            "name": "Mục tiêu Tháng",
+            "categories": [SH_STATS, 1, 22, 2, 22],
+            "values": [SH_STATS, 1, 24, 2, 24],
+            "points": [{"fill": {"color": sec}}, {"fill": {"color": "#E6F2F2"}}],
+        })
+        style_chart_common(c1, theme, "🐚 Dual Donut — Ngày & Tháng")
+
+        c2 = wb.add_chart({"type": "column", "subtype": "percent_stacked"})
+        c2.add_series({
+            "name": "Mới học",
+            "categories": [SH_STATS, 12, 1, 16, 1],
+            "values": [SH_STATS, 12, 42, 16, 42],
+            "fill": {"color": ter},
+            "border": {"none": True},
+        })
+        c2.add_series({
+            "name": "Đang ôn",
+            "categories": [SH_STATS, 12, 1, 16, 1],
+            "values": [SH_STATS, 12, 43, 16, 43],
+            "fill": {"color": sec},
+            "border": {"none": True},
+        })
+        c2.add_series({
+            "name": "Thuộc lòng",
+            "categories": [SH_STATS, 12, 1, 16, 1],
+            "values": [SH_STATS, 12, 44, 16, 44],
+            "fill": {"color": accent},
+            "border": {"none": True},
+        })
+        style_chart_common(c2, theme, "🫧 Mức độ nhớ theo 5 tuần (100%)")
+        c2.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8.5, "color": dark}})
+        c2.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#E2EFF3"}}})
+
+        c3 = wb.add_chart({"type": "line"})
+        c3.add_series({
+            "name": "Tổng từ tích lũy",
+            "categories": [SH_STATS, 1, 14, 30, 14],
+            "values": [SH_STATS, 1, 17, 30, 17],
+            "line": {"color": accent, "width": 2.6},
+            "marker": {"type": "circle", "size": 4, "fill": {"color": sec}, "border": {"color": accent}},
+            "smooth": True,
+        })
+        style_chart_common(c3, theme, "🌊 Đường cong tích lũy từ 30 ngày")
+        c3.set_legend({"none": True})
+        c3.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "interval_unit": 5})
+        c3.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#E2EFF3"}}})
+        return [c1, c2, c3]
+
+    # shorthair / snow hokkaido / berry plush lotso: Dual Donut + Clustered Bar + Area Spline
     c1 = wb.add_chart({"type": "doughnut"})
     c1.set_hole_size(48)
     c1.add_series({
@@ -1956,10 +2264,20 @@ def build_single_workbook(theme, edition, out_path: Path):
 
 
 def main():
-    print("1/2 Compiling unified 4-sheet VBA binary (vbaProject.bin)...")
-    compile_vba_project(VBA_DIR, VBA_BIN)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--min-num", type=int, default=1)
+    parser.add_argument("--max-num", type=int, default=999)
+    args = parser.parse_args()
 
-    print("2/2 Building all 40 clean 4-sheet workbooks (10 themes x 4 editions, LOCKED Astra assets)...")
+    selected = [t for t in THEMES if args.min_num <= t["num"] <= args.max_num]
+    if args.min_num <= 10 or not VBA_BIN.exists():
+        print("1/2 Compiling unified 4-sheet VBA binary (vbaProject.bin)...")
+        compile_vba_project(VBA_DIR, VBA_BIN)
+    else:
+        print("1/2 Using existing locked vbaProject.bin (keeping 01-10 untouched)...")
+
+    total_expected = len(selected) * 4
+    print(f"2/2 Building {total_expected} clean 4-sheet workbooks (themes {args.min_num:02d}-{max(t['num'] for t in selected):02d} x 4 editions, LOCKED Astra assets)...")
     editions = [
         ("pro_macro", "xlsm", "ProMacro"),
         ("excel_universal_offline", "xlsx", "UniversalOffline"),
@@ -1968,13 +2286,13 @@ def main():
     ]
 
     count = 0
-    for theme in THEMES:
+    for theme in selected:
         for folder, ext, suffix in editions:
             fname = f"{theme['file_stem']}_{suffix}.{ext}"
             out_path = ROOT / "templates" / folder / fname
             build_single_workbook(theme, folder, out_path)
             count += 1
-            print(f"  [{count:02d}/40] {out_path.relative_to(ROOT)}")
+            print(f"  [{count:02d}/{total_expected}] {out_path.relative_to(ROOT)}")
 
     print(f"Done! Built all {count} clean 4-sheet workbooks in {ROOT / 'templates'}")
 

@@ -23,12 +23,13 @@ PIPELINE = [
 
 
 def main():
+    extra_args = sys.argv[1:]
     for script in PIPELINE:
-        print(f"\n{'='*60}\nRunning {script}...\n{'='*60}")
-        res = subprocess.run([sys.executable, str(SCRIPTS / script)], check=False)
+        print(f"\n{'='*60}\nRunning {script} {' '.join(extra_args)}...\n{'='*60}")
+        res = subprocess.run([sys.executable, str(SCRIPTS / script), *extra_args], check=False)
         if res.returncode != 0:
             raise SystemExit(f"Pipeline stopped: {script} exited with code {res.returncode}")
-    print("\nALL DONE! All 40 workbooks built, enhanced, audited (0 errors), and previewed cleanly.")
+    print("\nALL DONE! Workbooks built, enhanced, audited (0 errors), and previewed cleanly.")
 
 
 if __name__ == "__main__":

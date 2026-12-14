@@ -2,14 +2,14 @@
 
 # 🐾 Vocabulary Tracker for Everyone by Dyu
 
-**Trọn Bộ 10 Template Excel & Google Sheets Học 6–10 Từ Vựng/Ngày — 5 Bé Mèo Chibi (`01`–`05`) & 5 Bé Cún Nhật Bản (`06`–`10`)**
+**Trọn Bộ 20 Template Excel & Google Sheets Học 6–10 Từ Vựng/Ngày — 5 Bé Mèo (`01`–`05`) • 5 Bé Cún Nhật (`06`–`10`) • 3 Capybara (`11`–`13`) • 4 Bé Gấu (`14`–`17`) • Thỏ, Cánh Cụt & Hải Cẩu (`18`–`20`)**
 
 [![Tiếng Việt](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-Ti%E1%BA%BFng%20Vi%E1%BB%87t-D96B8A?style=for-the-badge)](./README.md)
 [![English](https://img.shields.io/badge/Language-English-4A9FD6?style=for-the-badge)](./README_EN.md)
-[![Templates](https://img.shields.io/badge/Templates-10%20Ch%E1%BB%A7%20%C4%90%E1%BB%81%20%C3%97%204%20Bi%E1%BA%BFn%20Th%E1%BB%83-5A9B67?style=for-the-badge)](#-chọn-phiên-bản-phù-hợp-với-bạn--tải-về)
+[![Templates](https://img.shields.io/badge/Templates-20%20Ch%E1%BB%A7%20%C4%90%E1%BB%81%20%C3%97%204%20Bi%E1%BA%BFn%20Th%E1%BB%83-5A9B67?style=for-the-badge)](#-chọn-phiên-bản-phù-hợp-với-bạn--tải-về)
 [![4 Sheets Clean](https://img.shields.io/badge/C%E1%BA%A5u%20Tr%C3%BAc-4%20Sheet%20G%E1%BB%8Dn%20S%E1%BA%A1ch-7E6BC4?style=for-the-badge)](#-cấu-trúc-4-sheet-gọn-sạch-không-_database)
 
-*Thiết kế đồng nhất theo khung Master Layout chuẩn mực với **tranh phong cảnh anime sắc nét**, **trọn bộ 60 sprite mèo & cún Nhật chibi vẽ tay 2D độ phân giải cao**, **hệ font viết tay `Dancing Script` + `Mali` phối `Be Vietnam Pro` chuẩn dấu tiếng Việt**, **ô tích Native Checkbox 1-click chuẩn pastel dịu**, **nút `🎲 Đổ Xúc Xắc` xáo trộn từ cần ôn Fisher-Yates**, **liên kết 2 chiều `Kho Từ Vựng ↔ Dashboard` tự động đẩy `Mới học → Đang ôn`**, **4 sheet hiển thị gọn sạch** và thông báo ăn mừng gọn đẹp ở **góc trái trên**!*
+*Thiết kế đồng nhất theo khung Master Layout chuẩn mực với **tranh phong cảnh anime sắc nét**, **trọn bộ 120 sprite chibi vẽ tay 2D độ phân giải cao** (Mèo, Cún Nhật, Capybara, Gấu, Thỏ, Chim cánh cụt & Hải cẩu), **hệ font viết tay `Dancing Script` + `Mali` phối `Be Vietnam Pro` chuẩn dấu tiếng Việt**, **ô tích 1-click chuẩn pastel dịu** (Form Control CheckBox 2016–365 trên Excel & Native Checkbox trên Google Sheets), **Linked Picture tự tiến hóa 6 mốc không cần Macro**, **nút `🎲 Đổ Xúc Xắc` Fisher-Yates**, **liên kết 2 chiều `Kho Từ Vựng ↔ Dashboard` tự đẩy `Mới học → Đang ôn`**, **4 sheet hiển thị gọn sạch** và thông báo ăn mừng gọn đẹp ở **góc trái trên**!*
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ## ⚡ Tiếp Năng Lượng Cho Dyu 1 Lon Monster Nhé!
 
-> Dự án được xây dựng và chia sẻ **miễn phí 100% cho cộng đồng**. Nếu bộ 10 template mèo & cún nhỏ xinh này giúp bạn có thêm động lực chinh phục từ vựng IELTS / HSK / JLPT / Giao tiếp mỗi ngày, bạn có thể mời Dyu 1 lon Monster để tiếp tục sáng tạo thêm nhiều dự án mở nhé! 💖
+> Dự án được xây dựng và chia sẻ **miễn phí 100% cho cộng đồng**. Nếu bộ **20 template** nhỏ xinh này giúp bạn có thêm động lực chinh phục từ vựng IELTS / HSK / JLPT / TOPIK / Giao tiếp mỗi ngày, bạn có thể mời Dyu 1 lon Monster để tiếp tục sáng tạo thêm nhiều dự án mở nhé! 💖
 
 <div align="center">
 
@@ -53,6 +53,37 @@
 
 ---
 
+## 🍊 Bộ Sưu Tập 11–13: 3 Bé Capybara Chibi Chill Hết Nấc
+
+| # | Bộ Template Capybara & Phong Cảnh Anime | Cụm Biểu Đồ Đặc Trưng & Hiệu Ứng 100% | Ảnh Preview Thực Tế |
+| :-: | :--- | :--- | :---: |
+| **11** | **🍊 Yuzu Onsen Capybara**<br>*Capybara Suối Yuzu*<br>Cảnh nền: Suối nước nóng Yuzu mùa thu | • **Donut Ring** mục tiêu ngày<br>• **Smooth Area** tích lũy 30 ngày<br>• **Horizontal Bar** top chủ đề<br>• 🎉 *Ăn mừng:* Bong bóng ấm & trái yuzu vàng | <img src="./previews/11_Yuzu_Onsen_Capybara_preview.png" alt="11 Yuzu Onsen Capybara" width="460" /> |
+| **12** | **🧺 Matcha Picnic Capybara**<br>*Capybara Picnic Thảo Nguyên*<br>Cảnh nền: Thảm picnic giữa đồng cỏ xanh mát | • **Stacked Column** Mới vs Ôn 14 ngày<br>• **Radial Gauge** mục tiêu tháng<br>• **Mini Bars** 7 ngày qua<br>• 🎉 *Ăn mừng:* Cỏ bốn lá & hoa cúc trắng | <img src="./previews/12_Matcha_Picnic_Capybara_preview.png" alt="12 Matcha Picnic Capybara" width="460" /> |
+| **13** | **🌅 Sunset Beach Capybara**<br>*Capybara Biển Hoàng Hôn*<br>Cảnh nền: Bãi biển san hô ánh tím hoàng hôn | • **Combo Column + Line** Từ/ngày vs KPI<br>• **100% Stacked Bar** Mới / Ôn / Thuộc<br>• **Donut** mục tiêu ngày<br>• 🎉 *Ăn mừng:* Sao biển & bong bóng hoàng hôn | <img src="./previews/13_Sunset_Beach_Capybara_preview.png" alt="13 Sunset Beach Capybara" width="460" /> |
+
+---
+
+## 🐼 Bộ Sưu Tập 14–17: 4 Bé Gấu Dễ Thương (Panda • Lotso • Caramel • Polar)
+
+| # | Bộ Template Gấu & Phong Cảnh Anime | Cụm Biểu Đồ Đặc Trưng & Hiệu Ứng 100% | Ảnh Preview Thực Tế |
+| :-: | :--- | :--- | :---: |
+| **14** | **🐼 Bamboo Mochi Panda**<br>*Gấu Trúc Mochi Rừng Trúc*<br>Cảnh nền: Vườn trúc xanh mát buổi sớm mai | • **Radar Chart** cân bằng 5 loại từ<br>• **Smooth Line** 5 tuần<br>• **Progress Ring** tiến độ ngày<br>• 🎉 *Ăn mừng:* Lá trúc non & hoa mai nhỏ | <img src="./previews/14_Bamboo_Mochi_Panda_preview.png" alt="14 Bamboo Mochi Panda" width="460" /> |
+| **15** | **🍓 Berry Plush Lotso**<br>*Gấu Dâu Bông Mâm Xôi*<br>Cảnh nền: Tiệm gấu bông dâu kem ngọt ngào | • **Clustered Bar** Tuần này vs Tuần trước<br>• **Area Spline** nhịp ôn 14 ngày<br>• **Dual Donut** Ngày & Tháng<br>• 🎉 *Ăn mừng:* Trái dâu hồng, ruy băng & tim | <img src="./previews/15_Berry_Plush_Lotso_preview.png" alt="15 Berry Plush Lotso" width="460" /> |
+| **16** | **🧸 Caramel Latte Bear**<br>*Gấu Nâu Cà Phê Caramel*<br>Cảnh nền: Quán cà phê bánh sừng bò ấm áp | • **Stacked Bar ngang** Tiến độ từng chủ đề<br>• **Line with Markers** 30 ngày<br>• **Donut Ring** mục tiêu ngày<br>• 🎉 *Ăn mừng:* Sao vàng, bánh sừng bò & tim ấm | <img src="./previews/16_Caramel_Latte_Bear_preview.png" alt="16 Caramel Latte Bear" width="460" /> |
+| **17** | **❄️ Aurora Polar Bear**<br>*Gấu Bắc Cực Đêm Cực Quang*<br>Cảnh nền: Bầu trời cực quang xanh tím lấp lánh | • **Clustered Column** Từ mới vs Mục tiêu ngày<br>• **Radial Gauge** Tỷ lệ thuộc lòng<br>• **Horizontal Bar** Phân bố từ loại<br>• 🎉 *Ăn mừng:* Dải cực quang & tuyết pha lê | <img src="./previews/17_Aurora_Polar_Bear_preview.png" alt="17 Aurora Polar Bear" width="460" /> |
+
+---
+
+## 🐰 Bộ Sưu Tập 18–20: Thỏ Hồng, Chim Cánh Cụt & Hải Cẩu Ngọc Trai
+
+| # | Bộ Template Động Vật & Phong Cảnh Anime | Cụm Biểu Đồ Đặc Trưng & Hiệu Ứng 100% | Ảnh Preview Thực Tế |
+| :-: | :--- | :--- | :---: |
+| **18** | **🐰 Peachy Clover Bunny**<br>*Thỏ Hồng Đồng Cỏ Ba Lá*<br>Cảnh nền: Đồi hoa đào và cỏ ba lá pastel | • **Stacked Area** Mới học vs Đã thuộc tích lũy<br>• **Donut Ring** mục tiêu ngày<br>• **Sparkline Column** 7 ngày qua<br>• 🎉 *Ăn mừng:* Cánh hoa đào & bướm pastel | <img src="./previews/18_Peachy_Clover_Bunny_preview.png" alt="18 Peachy Clover Bunny" width="460" /> |
+| **19** | **🐧 Starry Ice Penguin**<br>*Cánh Cụt Băng Đêm Sao*<br>Cảnh nền: Đêm băng xanh lấp lánh mưa sao băng | • **Combo Bar + Target Line** 5 tuần vs KPI<br>• **Radar Chart** 5 chủ đề học<br>• **Donut Ring** mục tiêu ngày<br>• 🎉 *Ăn mừng:* Mưa sao băng xanh & nốt nhạc | <img src="./previews/19_Starry_Ice_Penguin_preview.png" alt="19 Starry Ice Penguin" width="460" /> |
+| **20** | **🦭 Milky Pearl Seal**<br>*Hải Cẩu Ngọc Trai Biển*<br>Cảnh nền: Vịnh biển ngọc trai xanh dịu êm | • **100% Stacked Column** Mức nhớ theo tuần<br>• **Smooth Line** Tích lũy từ 30 ngày<br>• **Dual Donut** Ngày & Tháng<br>• 🎉 *Ăn mừng:* Bong bóng ngọc trai & vỏ sò | <img src="./previews/20_Milky_Pearl_Seal_preview.png" alt="20 Milky Pearl Seal" width="460" /> |
+
+---
+
 ## ✨ Cấu Trúc 4 Sheet Gọn Sạch (Không `_Database`)
 
 <div align="center">
@@ -63,7 +94,7 @@
 
 </div>
 
-Mỗi file trong cả **40 workbook** hiển thị đúng **4 sheet gọn sạch** (không để lộ tab `_Database` thừa; riêng bản `.xlsm` có sheet hệ thống `_History` ẩn sâu `xlSheetVeryHidden` để tự lưu & nạp tức thì từng ngày/tháng):
+Mỗi file trong cả **80 workbook (20 chủ đề × 4 biến thể)** hiển thị đúng **4 sheet gọn sạch** (không để lộ tab `_Database` thừa; riêng bản `.xlsm` có `_History` và bản Offline có `_PetFrames` ẩn sâu `xlSheetVeryHidden` để tự lưu & nạp tức thì hoặc đổi 6 mốc ảnh không cần Macro):
 1. **`📖 Hướng Dẫn`** *(luôn đặt đầu tiên #1)*: Banner phong cảnh sắc nét + 4 thẻ hướng dẫn ngắn gọn + dải 6 khoảnh khắc tiến hóa của bé mèo/cún + thẻ VietQR Monster.
 2. **`🐱/🐶 Dashboard`**: Thanh nút bo tròn pastel (`◀ Hôm qua`, `📅 Hôm nay`, `Ngày mai ▶`, `✨ FX: BẬT`, `↩ Undo`, `🎉 Thử Ăn Mừng`), nút nổi bật **`🎲 Đổ Xúc Xắc`** (thuật toán **Fisher-Yates** rút ngẫu nhiên 10 từ cần ôn lặp lại vô hạn — giữ nguyên từ đã tích khi dở chừng, đổ mới cả 10 dòng khi bắt đầu vòng mới), **cột `Từ vựng ▼` vừa chọn Dropdown từ chưa thuộc vừa gõ tay tự do kèm tự điền Phiên âm & Nghĩa**, 5 thẻ KPI, khung tiến hóa 6 mốc + **thông báo ăn mừng góc trái trên không che bảng**, bảng **Từ cần ôn SRS 1-click `Đã ôn`** và cụm 3 biểu đồ đặc trưng.
 3. **`📚 Kho Từ Vựng`** *(Liên kết 2 chiều với Dashboard)*: Có sẵn **40 từ vựng mẫu** đa ngoại ngữ *(IELTS / HSK / JLPT / Giao tiếp)*, **vòng đời 3 cấp `Mức ôn`** (`Mới học → Đang ôn → Thuộc lòng`) tự động đồng bộ `Đã thuộc`/`Chưa ôn` theo ô tích Dashboard và **tự đẩy tối đa 10 từ `Mới học` sang `Đang ôn`** ngay khi hoàn thành hết đợt ôn cũ; dropdown chuẩn hóa (`Từ loại`, `Chủ đề`, `Mức ôn`), tự tính lịch SRS (`+1 / +3 / +7 / +14` ngày) và 2 nút **Flashcard `Che Nghĩa` / `Che Từ`**.
@@ -80,7 +111,7 @@ Mỗi file trong cả **40 workbook** hiển thị đúng **4 sheet gọn sạch
 | **3. Google Sheets Edition** | `templates/google_sheets_edition/` (`.xlsx`) | Google Sheets Desktop | Tối ưu import lên Google Drive với **Native Checkbox 1-chạm** & vùng lọc từ chưa thuộc sẵn sàng (kèm [`GoogleAppsScript_SaveHistory.gs`](./vba_scripts/GoogleAppsScript_SaveHistory.gs) có sẵn menu **`🎲 Đổ Xúc Xắc`**!). |
 | **4. Mobile Portrait Sheets** | `templates/mobile_portrait_sheets/` (`.xlsx`) | Điện thoại & iPad (Google Sheets App) | Bố cục 1 cột dọc bo tròn, font chữ to rõ (`12–22pt`), **Checkbox 1-chạm** tích 6–10 từ/ngày bằng 1 tay siêu mượt. |
 
-### 🔗 Tải nhanh toàn bộ 10 bộ template (40 file)
+### 🔗 Tải nhanh toàn bộ 20 bộ template (80 file)
 
 - **01. 🍓 Strawberry Mochi Calico:** [Pro Macro](templates/pro_macro/01_Strawberry_Mochi_Calico_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/01_Strawberry_Mochi_Calico_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/01_Strawberry_Mochi_Calico_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/01_Strawberry_Mochi_Calico_MobilePortrait.xlsx)
 - **02. 🍵 Matcha Cream Ragdoll:** [Pro Macro](templates/pro_macro/02_Matcha_Cream_Ragdoll_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/02_Matcha_Cream_Ragdoll_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/02_Matcha_Cream_Ragdoll_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/02_Matcha_Cream_Ragdoll_MobilePortrait.xlsx)
@@ -92,9 +123,19 @@ Mỗi file trong cả **40 workbook** hiển thị đúng **4 sheet gọn sạch
 - **08. 🍵 Matcha Japanese Spitz:** [Pro Macro](templates/pro_macro/08_Matcha_Japanese_Spitz_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/08_Matcha_Japanese_Spitz_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/08_Matcha_Japanese_Spitz_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/08_Matcha_Japanese_Spitz_MobilePortrait.xlsx)
 - **09. 🍁 Maple Chin Pup:** [Pro Macro](templates/pro_macro/09_Maple_Chin_Pup_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/09_Maple_Chin_Pup_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/09_Maple_Chin_Pup_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/09_Maple_Chin_Pup_MobilePortrait.xlsx)
 - **10. ❄️ Snow Hokkaido Ken:** [Pro Macro](templates/pro_macro/10_Snow_Hokkaido_Ken_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/10_Snow_Hokkaido_Ken_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/10_Snow_Hokkaido_Ken_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/10_Snow_Hokkaido_Ken_MobilePortrait.xlsx)
+- **11. 🍊 Yuzu Onsen Capybara:** [Pro Macro](templates/pro_macro/11_Yuzu_Onsen_Capybara_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/11_Yuzu_Onsen_Capybara_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/11_Yuzu_Onsen_Capybara_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/11_Yuzu_Onsen_Capybara_MobilePortrait.xlsx)
+- **12. 🧺 Matcha Picnic Capybara:** [Pro Macro](templates/pro_macro/12_Matcha_Picnic_Capybara_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/12_Matcha_Picnic_Capybara_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/12_Matcha_Picnic_Capybara_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/12_Matcha_Picnic_Capybara_MobilePortrait.xlsx)
+- **13. 🌅 Sunset Beach Capybara:** [Pro Macro](templates/pro_macro/13_Sunset_Beach_Capybara_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/13_Sunset_Beach_Capybara_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/13_Sunset_Beach_Capybara_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/13_Sunset_Beach_Capybara_MobilePortrait.xlsx)
+- **14. 🐼 Bamboo Mochi Panda:** [Pro Macro](templates/pro_macro/14_Bamboo_Mochi_Panda_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/14_Bamboo_Mochi_Panda_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/14_Bamboo_Mochi_Panda_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/14_Bamboo_Mochi_Panda_MobilePortrait.xlsx)
+- **15. 🍓 Berry Plush Lotso:** [Pro Macro](templates/pro_macro/15_Berry_Plush_Lotso_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/15_Berry_Plush_Lotso_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/15_Berry_Plush_Lotso_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/15_Berry_Plush_Lotso_MobilePortrait.xlsx)
+- **16. 🧸 Caramel Latte Bear:** [Pro Macro](templates/pro_macro/16_Caramel_Latte_Bear_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/16_Caramel_Latte_Bear_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/16_Caramel_Latte_Bear_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/16_Caramel_Latte_Bear_MobilePortrait.xlsx)
+- **17. ❄️ Aurora Polar Bear:** [Pro Macro](templates/pro_macro/17_Aurora_Polar_Bear_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/17_Aurora_Polar_Bear_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/17_Aurora_Polar_Bear_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/17_Aurora_Polar_Bear_MobilePortrait.xlsx)
+- **18. 🐰 Peachy Clover Bunny:** [Pro Macro](templates/pro_macro/18_Peachy_Clover_Bunny_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/18_Peachy_Clover_Bunny_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/18_Peachy_Clover_Bunny_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/18_Peachy_Clover_Bunny_MobilePortrait.xlsx)
+- **19. 🐧 Starry Ice Penguin:** [Pro Macro](templates/pro_macro/19_Starry_Ice_Penguin_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/19_Starry_Ice_Penguin_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/19_Starry_Ice_Penguin_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/19_Starry_Ice_Penguin_MobilePortrait.xlsx)
+- **20. 🦭 Milky Pearl Seal:** [Pro Macro](templates/pro_macro/20_Milky_Pearl_Seal_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/20_Milky_Pearl_Seal_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/20_Milky_Pearl_Seal_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/20_Milky_Pearl_Seal_MobilePortrait.xlsx)
 
 ---
 
 <div align="center">
-Made with 💖, anime scenery, kawaii cats & Japanese dogs, and Monster energy by <b>Dyu (Thân Trọng Duy)</b>
+Made with 💖, anime scenery, 20 kawaii companions (cats, Japanese dogs, capybaras, bears, bunny, penguin & seal), and Monster energy by <b>Dyu (Thân Trọng Duy)</b>
 </div>
