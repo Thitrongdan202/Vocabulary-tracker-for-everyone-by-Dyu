@@ -12,6 +12,7 @@ Post-processes all 10 pro_macro (.xlsm) and 10 excel_universal_offline (.xlsx) w
 
 import argparse
 import tempfile
+import time
 from pathlib import Path
 from PIL import Image
 import win32com.client
@@ -154,12 +155,12 @@ def add_form_checkboxes(ws, coords: list, on_action: str = "") -> int:
 
 def add_pastel_shape_checkboxes(ws, theme: dict, day_coords: list, srs_coords: list, on_action: str = "ToggleVocabCheck") -> int:
     """
-    Create custom 17.5x17.5pt Rounded Rectangle CheckBox Shapes (Habit Tracker aesthetic)
+    Create sleek 13.5x13.5pt Rounded Rectangle CheckBox Shapes (Habit Tracker aesthetic)
     centered over `;;;` boolean cells in ProMacro:
-      - Unchecked (FALSE): #FFFFFF fill, 1.25pt dusty pastel border, empty text
-      - Checked   (TRUE):  theme accent fill & border, bold crisp white ✓ centered!
+      - Unchecked (FALSE): #FFFFFF fill, 1.0pt dusty pastel border, empty text
+      - Checked   (TRUE):  theme accent fill & border, bold crisp white ✓ (9pt) centered!
     """
-    cb_sz = 17.5
+    cb_sz = 13.5
     bgr_white = 0xFFFFFF
     bgr_accent = hex_to_bgr(theme["accent"])
     bgr_box_off = hex_to_bgr(theme["check_box"])
@@ -178,7 +179,7 @@ def add_pastel_shape_checkboxes(ws, theme: dict, day_coords: list, srs_coords: l
         shp.Name = shp_name
         shp.LockAspectRatio = -1
         try:
-            shp.Adjustments[1] = 0.22
+            shp.Adjustments[1] = 0.25
         except Exception:
             pass
         shp.Placement = 1  # xlMoveAndSize
@@ -186,7 +187,7 @@ def add_pastel_shape_checkboxes(ws, theme: dict, day_coords: list, srs_coords: l
         shp.Fill.Solid()
         shp.Fill.ForeColor.RGB = bgr_accent if is_chk else bgr_white
         shp.Line.Visible = -1
-        shp.Line.Weight = 1.25
+        shp.Line.Weight = 1.0
         shp.Line.ForeColor.RGB = bgr_accent if is_chk else bgr_box_off
 
         shp.TextFrame.HorizontalAlignment = -4108
@@ -204,7 +205,7 @@ def add_pastel_shape_checkboxes(ws, theme: dict, day_coords: list, srs_coords: l
         tr.Text = "\u2713" if is_chk else ""
         tr.ParagraphFormat.Alignment = 2
         tr.Font.Name = "Be Vietnam Pro"
-        tr.Font.Size = 11.5
+        tr.Font.Size = 9.0
         tr.Font.Bold = -1
         tr.Font.Fill.ForeColor.RGB = bgr_white
 
@@ -214,85 +215,55 @@ def add_pastel_shape_checkboxes(ws, theme: dict, day_coords: list, srs_coords: l
     return added
 
 
-def add_celebration_banner_and_sparks(ws_dash, theme: dict):
+def add_pet_halo_fx(ws_dash, theme: dict, pl: float, pt: float, side: float):
     """
-    Pre-place permanent CELEB_BANNER right at B10:D10 (Pet Frame header bar, BELOW Rows 1-6
-    Title Plaque) and 10 lightweight hidden FX_SPARK_1..10 shapes inside B11:D19 so hitting 100%
-    never stutters via AddShape/DeleteShape churn!
+    Pre-place ONE Zero-Lag celebratory pastel halo frame (`FX_PET_HALO`) locked strictly inside
+    the Pet Frame (`B11:D19`) around `SPR_HERO_S5` — ZERO overlap with `B10:D10` header or Row 9!
     """
-    bgr_light = hex_to_bgr(theme["accent_light"])
-    bgr_accent = hex_to_bgr(theme["accent"])
-    bgr_ink = hex_to_bgr(theme["text_dark"])
-    bgr_sec = hex_to_bgr(theme["secondary"])
-    bgr_ter = hex_to_bgr(theme["tertiary"])
+    box = ws_dash.Range("B11:D19")
+    pad = 4.0
+    hx = float(box.Left) + pad
+    hy = float(box.Top) + pad
+    hw = float(box.Width) - 2.0 * pad
+    hh = float(box.Height) - 2.0 * pad
 
-    hdr = ws_dash.Range("B10:D10")
-    cb = ws_dash.Shapes.AddShape(5, float(hdr.Left) + 1.0, float(hdr.Top) - 1.5, float(hdr.Width) - 2.0, 33.0)
-    cb.Name = "CELEB_BANNER"
+    halo = ws_dash.Shapes.AddShape(5, hx, hy, hw, hh)  # msoShapeRoundedRectangle
+    halo.Name = "FX_PET_HALO"
     try:
-        cb.Adjustments[1] = 0.28
+        halo.Adjustments[1] = 0.12
     except Exception:
         pass
-    cb.Fill.Solid()
-    cb.Fill.ForeColor.RGB = bgr_light
-    cb.Line.Visible = -1
-    cb.Line.Weight = 1.5
-    cb.Line.ForeColor.RGB = bgr_accent
-    cb.Placement = 1
-
-    tf2 = cb.TextFrame2
-    tf2.WordWrap = -1
-    tf2.VerticalAnchor = 3
-    tf2.MarginLeft = 6
-    tf2.MarginRight = 6
-    tf2.MarginTop = 2
-    tf2.MarginBottom = 2
-    tr = tf2.TextRange
-    tr.Text = f"🎉 CHÚC MỪNG! Đạt 100% hôm nay — {theme['vn_name']} đang ăn mừng!"
-    tr.ParagraphFormat.Alignment = 2
-    tr.Font.Name = "Be Vietnam Pro"
-    tr.Font.Size = 8.8
-    tr.Font.Bold = -1
-    tr.Font.Fill.ForeColor.RGB = bgr_ink
-    cb.Visible = -1  # Initial workbook starts at 8/8 = 100%
-
-    box = ws_dash.Range("B11:D19")
-    bx, by, bw, bh = float(box.Left), float(box.Top), float(box.Width), float(box.Height)
-    pal = [bgr_accent, bgr_sec, bgr_ter, bgr_light, 0x70E0FF]
-    coords = [
-        (0.14, 0.16), (0.30, 0.10), (0.50, 0.14), (0.70, 0.10), (0.86, 0.16),
-        (0.12, 0.42), (0.88, 0.42), (0.18, 0.68), (0.82, 0.68), (0.50, 0.78),
-    ]
-    for k, (rx, ry) in enumerate(coords, start=1):
-        mso_type = 21 if (k % 2 == 0) else 92  # msoShapeHeart=21, msoShape5pointStar=92
-        sz = 10.5 if (k % 3 == 0) else 8.5
-        sp = ws_dash.Shapes.AddShape(mso_type, bx + bw * rx - sz / 2.0, by + bh * ry - sz / 2.0, sz, sz)
-        sp.Name = f"FX_SPARK_{k}"
-        sp.Fill.Solid()
-        sp.Fill.ForeColor.RGB = pal[(k - 1) % len(pal)]
-        sp.Line.Visible = 0
-        sp.Placement = 1
-        sp.Visible = 0
+    halo.Fill.Visible = 0  # Transparent interior so pet art shines through
+    halo.Line.Visible = -1
+    halo.Line.Weight = 2.25
+    halo.Line.DashStyle = 4  # msoLineDash / soft festive dashed halo
+    halo.Line.ForeColor.RGB = hex_to_bgr(theme["accent"])
+    try:
+        halo.Glow.Radius = 6.0
+        halo.Glow.Color.RGB = hex_to_bgr(theme["accent_light"])
+        halo.Glow.Transparency = 0.35
+    except Exception:
+        pass
+    halo.Placement = 1
+    halo.Visible = -1  # Initial state is 8/8 = 100% with FX: BẬT
 
 
 def fix_donut_center_textbox(ws_dash, ws_stats, theme: dict):
     """
     Disable ALL Donut slice data labels and embed a crisp formula-linked transparent TextBox
-    (`DONUT_PCT_LBL`) dead-center inside Chart 1's hollow white center!
+    (`DONUT_PCT_LBL`) dead-center inside Chart 1's hollow white center (always live Today %)!
     """
     if ws_dash.ChartObjects().Count < 1:
         return
     ch_obj = ws_dash.ChartObjects(1)
     ch = ch_obj.Chart
 
-    # Remove any slice data labels on all series
     for s_idx in range(1, ch.SeriesCollection().Count + 1):
         try:
             ch.SeriesCollection(s_idx).HasDataLabels = False
         except Exception:
             pass
 
-    # Clean up prior DONUT_PCT_LBL if present
     for k in range(ch.Shapes.Count, 0, -1):
         try:
             if ch.Shapes(k).Name == "DONUT_PCT_LBL":
@@ -301,20 +272,14 @@ def fix_donut_center_textbox(ws_dash, ws_stats, theme: dict):
             pass
 
     prof = theme["chart_profile"]
-    if prof == "ragdoll":
-        target_formula = f"='{ws_stats.Name}'!$Y$2"
+    target_formula = f"='{ws_dash.Name}'!$C$21"
+    if prof in ("ragdoll", "aurora"):
         y_ratio = 0.56
-        font_sz = 16.0
-    elif prof == "aurora":
-        target_formula = f"='{ws_stats.Name}'!$AN$2"
-        y_ratio = 0.56
-        font_sz = 16.0
+        font_sz = 17.0
     elif prof in ("shorthair", "seal"):
-        target_formula = f"='{ws_dash.Name}'!$C$21"
         y_ratio = 0.50
         font_sz = 16.0
     else:
-        target_formula = f"='{ws_dash.Name}'!$C$21"
         y_ratio = 0.50
         font_sz = 18.0
 
@@ -352,11 +317,21 @@ def fix_donut_center_textbox(ws_dash, ws_stats, theme: dict):
 def add_linked_pet_hero(ws_dash, ws_pf):
     """Copy `_PetFrames!B2` and Paste(Link=True) as `PET_LINKED_HERO` driven by `=CurrentPetImg`!"""
     ws_pf.Visible = -1  # Briefly visible so Range.Copy() + Linked Paste succeeds cleanly
-    ws_pf.Activate()
-    ws_pf.Range("B2").Copy()
-
-    ws_dash.Activate()
-    pic = ws_dash.Pictures().Paste(Link=True)
+    pic = None
+    last_err = None
+    for attempt in range(6):
+        try:
+            ws_pf.Activate()
+            ws_pf.Range("B2").Copy()
+            time.sleep(0.08 + attempt * 0.08)
+            ws_dash.Activate()
+            pic = ws_dash.Pictures().Paste(Link=True)
+            break
+        except Exception as e:
+            last_err = e
+            time.sleep(0.25)
+    if pic is None:
+        raise last_err
     pic.Formula = "=CurrentPetImg"
     pic.Name = "PET_LINKED_HERO"
     pic.Placement = 1  # xlMoveAndSize
@@ -409,7 +384,7 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
             {"name": "BTN_TODAY", "text": "📅 Hôm nay", "weight": 1.04, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnToday"},
             {"name": "BTN_NEXT_DAY", "text": "Ngày mai ▶", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnNextDay"},
             {"name": "BTN_FX_TOGGLE", "text": "✨ FX: BẬT", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnToggleFX"},
-            {"name": "BTN_UNDO", "text": "↩ Undo", "weight": 0.88, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnUndoLast"},
+            {"name": "BTN_UNDO", "text": "↺ Undo", "weight": 0.94, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnUndoLast"},
             {"name": "BTN_DEMO_FX", "text": "🎉 Thử Ăn Mừng", "weight": 1.24, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnDemoCelebrate"},
         ]
         add_pill_row(ws_dash, "B9:S9", dash_pills, inset=7.0, gap=11.0, max_h=27.0, fsize=10.5)
@@ -469,8 +444,8 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
             pic.Visible = -1 if st == 5 else 0
             pic.Placement = 1
 
-        # 6. Pre-placed Pet-Header Celebration Banner (B10:D10) & hidden FX sparks + Centered Donut TextBox!
-        add_celebration_banner_and_sparks(ws_dash, theme)
+        # 6. Zero-Lag Pet-Frame Halo FX (`FX_PET_HALO` strictly inside B11:D19) + Centered Donut TextBox!
+        add_pet_halo_fx(ws_dash, theme, pl, pt, side)
         fix_donut_center_textbox(ws_dash, ws_stats, theme)
 
         ws_guide.Activate()

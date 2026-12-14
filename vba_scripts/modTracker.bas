@@ -2,26 +2,19 @@ Attribute VB_Name = "modTracker"
 Option Explicit
 
 ' =============================================================================
-' Vocabulary Tracker for Everyone by Dyu -- Unified Ultra-Smooth Pro Engine (v5.0)
-' Works identically across ALL 20 templates (01-20)
-'   - Custom 1-Click Pastel Rounded-Rectangle CheckBox Shapes (CHK_DAY_1..10, CHK_SRS_1..6)
-'   - ZERO flicker: NO CalculateFull, NO ActiveSheet.Calculate, NO Chart.Refresh,
-'     NO DoEvents/Wait or heavy disk writes during normal word check-offs!
-'   - Pre-placed SPR_HERO_S0..S5, CELEB_BANNER (Col B:D Row 10 above Pet Frame),
-'     & FX_SPARK_1..10 (<0.75s celebrate burst ONLY on <100% -> 100% transition!)
-'   - Pure 100% ASCII source; reads all Vietnamese Unicode text & colors from Col AA:AB!
+' Vocabulary Tracker for Everyone by Dyu -- Zero-Lag Smooth Engine (v5.5)
+' Works identically across ALL 20 templates (01-20):
+'   - Sleek 13.5x13.5pt Pastel Rounded CheckBox Shapes (CHK_DAY_1..10, CHK_SRS_1..6)
+'   - ONE ScreenUpdating=False..True block per click; Calculation stays xlCalculationAutomatic!
+'   - ZERO loops / Sleep / DoEvents / Wait / CalculateFull / Chart.Refresh during clicks!
+'   - Zero-Lag Pet-Frame Halo FX (`FX_PET_HALO`) locked inside B11:D19 + optional
+'     non-blocking OnTime blink; NO banner covering B10:D10 or Row 9!
 ' =============================================================================
-
-#If Mac Then
-#ElseIf VBA7 Then
-Private Declare PtrSafe Sub ApiSleep Lib "kernel32" Alias "Sleep" (ByVal dwMilliseconds As Long)
-#Else
-Private Declare Sub ApiSleep Lib "kernel32" Alias "Sleep" (ByVal dwMilliseconds As Long)
-#End If
 
 Private Const MSO_ROUNDED_RECT As Long = 5
 Private Const MSO_FALSE As Long = 0
 Private Const MSO_TRUE As Long = -1
+Private Const XL_CALC_AUTO As Long = -4105
 Private Const XL_CALC_MANUAL As Long = -4135
 Private Const XL_SHEET_VERY_HIDDEN As Long = 2
 
@@ -35,6 +28,8 @@ Private gUndoMeans(1 To 10) As String
 Private gLastCelebratedDate As Long
 Private gToastDue As Double
 Private gToastActive As Boolean
+Private gHaloDue As Double
+Private gHaloStep As Long
 Private gBusy As Boolean
 Private gDiceSpin As Long
 Private gLastSpriteStage As Long
@@ -87,18 +82,6 @@ Private Function IsFXOn() As Boolean
     IsFXOn = (UCase$(Trim$(CStr(GetStats().Range("AB1").Value2))) <> "FALSE")
     On Error GoTo 0
 End Function
-
-Private Sub GentlePauseMs(ByVal ms As Long)
-    #If Mac Then
-        Dim t0 As Double, sec As Double
-        sec = CDbl(ms) / 1000#
-        t0 = Timer
-        Do While (Timer - t0) < sec
-        Loop
-    #Else
-        ApiSleep ms
-    #End If
-End Sub
 
 Private Function IsCheckedVal(ByVal v As Variant) As Boolean
     If IsError(v) Or IsEmpty(v) Then
@@ -176,7 +159,7 @@ Private Function FindVocabRow(ByVal wsVoc As Worksheet, ByVal wordText As String
 End Function
 
 ' =============================================================================
-' PASTEL ROUNDED CHECKBOX SHAPE SYNC (O(1) ZERO-FLICKER UPDATES)
+' PASTEL ROUNDED CHECKBOX SHAPE SYNC (13.5x13.5pt, O(1) ZERO-FLICKER!)
 ' =============================================================================
 Public Sub SyncOneCheckShape(ByVal wsDash As Worksheet, ByVal shpName As String, ByVal isChecked As Boolean)
     On Error GoTo SafeOut
@@ -219,10 +202,11 @@ Public Sub SyncAllCheckShapes(ByVal wsDash As Worksheet)
 End Sub
 
 ' =============================================================================
-' WORKBOOK INIT, AUTOSAVE & O(1) SPRITE + CELEBRATION BANNER SYNC (<1ms)
+' WORKBOOK INIT, AUTOSAVE & O(1) SPRITE + ZERO-LAG HALO SYNC (<1ms)
 ' =============================================================================
 Public Sub InitTrackerWorkbook()
     On Error Resume Next
+    If Application.Calculation <> XL_CALC_AUTO Then Application.Calculation = XL_CALC_AUTO
     Dim wsH As Worksheet, wsDash As Worksheet
     Set wsH = GetHistory()
     If Not wsH Is Nothing Then
@@ -245,25 +229,28 @@ Public Sub AutoSaveBeforeWorkbookSave()
     On Error GoTo 0
 End Sub
 
-Private Sub ApplyStageAndBannerVisibility(ByVal wsDash As Worksheet, ByVal st As Long, ByVal isFullDone As Boolean)
+Private Sub ApplyStageVisibility(ByVal wsDash As Worksheet, ByVal st As Long, ByVal isFullDone As Boolean)
     Dim k As Long, shp As Shape
     On Error Resume Next
-    If st <> gLastSpriteStage Then
+    If gLastSpriteStage < 0 Then
         For k = 0 To 5
             Set shp = wsDash.Shapes("SPR_HERO_S" & CStr(k))
-            If Not shp Is Nothing Then
-                shp.Visible = IIf(k = st, MSO_TRUE, MSO_FALSE)
-            End If
+            If Not shp Is Nothing Then shp.Visible = IIf(k = st, MSO_TRUE, MSO_FALSE)
         Next k
+        gLastSpriteStage = st
+    ElseIf st <> gLastSpriteStage Then
+        ' Flip ONLY the old sprite OFF and the new sprite ON!
+        wsDash.Shapes("SPR_HERO_S" & CStr(gLastSpriteStage)).Visible = MSO_FALSE
+        wsDash.Shapes("SPR_HERO_S" & CStr(st)).Visible = MSO_TRUE
         gLastSpriteStage = st
     End If
 
-    Dim cb As Shape
-    Set cb = wsDash.Shapes("CELEB_BANNER")
-    If Not cb Is Nothing Then
-        Dim targetVis As Long
-        targetVis = IIf(isFullDone, MSO_TRUE, MSO_FALSE)
-        If cb.Visible <> targetVis Then cb.Visible = targetVis
+    Dim halo As Shape
+    Set halo = wsDash.Shapes("FX_PET_HALO")
+    If Not halo Is Nothing Then
+        Dim wantHalo As Long
+        wantHalo = IIf(isFullDone And IsFXOn(), MSO_TRUE, MSO_FALSE)
+        If halo.Visible <> wantHalo Then halo.Visible = wantHalo
     End If
     On Error GoTo 0
 End Sub
@@ -278,7 +265,7 @@ Public Sub SyncPetSprite(ByVal allowCelebrate As Boolean, Optional ByVal prevDon
     targetCnt = GetDailyTarget(wsDash)
     st = ComputeStage0to5(doneCnt, targetCnt)
 
-    ApplyStageAndBannerVisibility wsDash, st, (doneCnt >= targetCnt)
+    ApplyStageVisibility wsDash, st, (doneCnt >= targetCnt)
 
     If allowCelebrate And (doneCnt >= targetCnt) And IsFXOn() Then
         Dim crossed100 As Boolean
@@ -287,7 +274,7 @@ Public Sub SyncPetSprite(ByVal allowCelebrate As Boolean, Optional ByVal prevDon
         If IsDate(wsDash.Range("G8").Value) Then curDtKey = CLng(CDate(wsDash.Range("G8").Value))
         If crossed100 And curDtKey <> gLastCelebratedDate Then
             gLastCelebratedDate = curDtKey
-            PlayFastCelebration wsDash
+            TriggerHaloPulse wsDash
         End If
     End If
 End Sub
@@ -320,11 +307,9 @@ Public Sub BtnUndoLast()
         Exit Sub
     End If
     Dim wsDash As Worksheet, i As Long
-    Dim prevCalc As Long
     Set wsDash = GetDash()
 
     gBusy = True
-    prevCalc = Application.Calculation
     Application.ScreenUpdating = False
     Application.EnableEvents = False
     Application.Calculation = XL_CALC_MANUAL
@@ -340,14 +325,13 @@ Public Sub BtnUndoLast()
         SyncOneCheckShape wsDash, "CHK_DAY_" & CStr(i), gUndoChecks(i)
     Next i
     SaveCurrentDayToHistory wsDash
-    Application.Calculation = prevCalc
+    Application.Calculation = XL_CALC_AUTO
     gLastSpriteStage = -1
     SyncPetSprite False
-    Application.ScreenUpdating = True
     ShowToast wsDash, GetMsg(15)
 
 Cleanup:
-    Application.Calculation = prevCalc
+    Application.Calculation = XL_CALC_AUTO
     Application.EnableEvents = True
     Application.ScreenUpdating = True
     gBusy = False
@@ -360,21 +344,19 @@ Public Function AutoPromoteNewWords() As Long
     Dim wsVoc As Worksheet
     Dim lastVoc As Long, r As Long
     Dim lblRev As String, lblNew As String
-    Dim revCount As Long, promoted As Long
+    Dim promoted As Long
     Dim arr As Variant
 
     Set wsVoc = GetVocab()
-    lblRev = GetMsg(27) ' "Dang on"
-    lblNew = GetMsg(25) ' "Moi hoc"
+    lblRev = GetMsg(27)
+    lblNew = GetMsg(25)
     lastVoc = wsVoc.Cells(wsVoc.Rows.Count, 3).End(xlUp).Row
     If lastVoc < 8 Then Exit Function
 
     arr = wsVoc.Range("C8:J" & CStr(lastVoc)).Value2
-    revCount = 0
     For r = 1 To UBound(arr, 1)
         If Len(Trim$(CStr(arr(r, 1)))) > 0 Then
             If StrComp(Trim$(CStr(arr(r, 8))), lblRev, vbTextCompare) = 0 Then
-                revCount = revCount + 1
                 AutoPromoteNewWords = 0
                 Exit Function
             End If
@@ -416,11 +398,7 @@ Private Sub SaveHistorySnapshotOnly(ByVal wsDash As Worksheet)
     Dim rowIdx As Long, i As Long
     Dim buf(1 To 1, 1 To 44) As Variant
 
-    If IsDate(wsDash.Range("G8").Value) Then
-        curDt = CDate(wsDash.Range("G8").Value)
-    Else
-        curDt = Date
-    End If
+    If IsDate(wsDash.Range("G8").Value) Then curDt = CDate(wsDash.Range("G8").Value) Else curDt = Date
     dtKey = Format$(curDt, "yyyy-mm-dd")
     targetCnt = GetDailyTarget(wsDash)
     doneCnt = GetDoneCount(wsDash)
@@ -456,8 +434,8 @@ Private Sub SyncOneDashRowToVocab(ByVal wsDash As Worksheet, ByVal rowNum As Lon
     If Len(wTxt) = 0 Then Exit Sub
 
     Set wsVoc = GetVocab()
-    lblMaster = GetMsg(24) ' Thuoc long
-    lblRev = GetMsg(27)    ' Dang on
+    lblMaster = GetMsg(24)
+    lblRev = GetMsg(27)
     isDone = IsCheckedVal(wsDash.Cells(rowNum, 6).Value2)
 
     foundRow = FindVocabRow(wsVoc, wTxt)
@@ -501,11 +479,7 @@ End Sub
 
 Public Sub SaveCurrentDayToHistory(ByVal wsDash As Worksheet)
     Dim curDt As Date, i As Long
-    If IsDate(wsDash.Range("G8").Value) Then
-        curDt = CDate(wsDash.Range("G8").Value)
-    Else
-        curDt = Date
-    End If
+    If IsDate(wsDash.Range("G8").Value) Then curDt = CDate(wsDash.Range("G8").Value) Else curDt = Date
     SaveHistorySnapshotOnly wsDash
     For i = 1 To 10
         SyncOneDashRowToVocab wsDash, 15 + i, curDt, False
@@ -600,7 +574,6 @@ End Function
 
 Public Sub BtnRollDice()
     Dim wsDash As Worksheet, wsVoc As Worksheet
-    Dim prevCalc As Long
     Dim r As Long, i As Long, lastVoc As Long
     Dim doneCnt As Long, targetCnt As Long, isPartial As Boolean
     Dim keepWords(1 To 10) As String, keepCnt As Long
@@ -623,7 +596,6 @@ Public Sub BtnRollDice()
     prevFirstWord = Trim$(CStr(wsDash.Cells(16, 7).Value2))
 
     gBusy = True
-    prevCalc = Application.Calculation
     Application.ScreenUpdating = False
     Application.EnableEvents = False
     Application.Calculation = XL_CALC_MANUAL
@@ -715,11 +687,9 @@ Public Sub BtnRollDice()
 
     gLastCelebratedDate = 0
     SaveHistorySnapshotOnly wsDash
-
-    Application.Calculation = prevCalc
+    Application.Calculation = XL_CALC_AUTO
     gLastSpriteStage = -1
     SyncPetSprite False
-    Application.ScreenUpdating = True
 
     If isPartial Then
         ShowToast wsDash, GetMsg(33)
@@ -728,7 +698,7 @@ Public Sub BtnRollDice()
     End If
 
 Cleanup:
-    Application.Calculation = prevCalc
+    Application.Calculation = XL_CALC_AUTO
     Application.EnableEvents = True
     Application.ScreenUpdating = True
     gBusy = False
@@ -790,8 +760,10 @@ Private Sub CompleteSRSRow(ByVal wsDash As Worksheet, ByVal rowNum As Long, ByVa
 End Sub
 
 ' =============================================================================
-' ULTRA-SMOOTH 1-CLICK CHECKBOX SHAPE HANDLER (`ToggleVocabCheck`)
-'   - Zero ScreenUpdating churn / Zero CalculateFull / Zero disk snapshot spam!
+' ZERO-LAG 1-CLICK CHECKBOX SHAPE HANDLER (`ToggleVocabCheck`)
+'   - ONE ScreenUpdating=False..True wrapper -> Excel repaints charts smoothly ONCE!
+'   - Keeps Application.Calculation = xlCalculationAutomatic ALWAYS!
+'   - Zero CalculateFull, zero Chart.Refresh, zero DoEvents/Sleep, zero disk spam!
 ' =============================================================================
 Public Sub ToggleVocabCheck()
     On Error GoTo Cleanup
@@ -799,14 +771,16 @@ Public Sub ToggleVocabCheck()
 
     Dim callerName As String, wsDash As Worksheet
     Dim idx As Long, rowNum As Long
-    Dim prevDone As Long, targetCnt As Long
-    Dim newVal As Boolean, curDt As Date, promo As Long
+    Dim prevDone As Long, newVal As Boolean
+    Dim curDt As Date, promo As Long
 
     callerName = CStr(Application.Caller)
     If Len(callerName) = 0 Then Exit Sub
     Set wsDash = GetDash()
 
     gBusy = True
+    If Application.Calculation <> XL_CALC_AUTO Then Application.Calculation = XL_CALC_AUTO
+    Application.ScreenUpdating = False
     Application.EnableEvents = False
 
     If IsDate(wsDash.Range("G8").Value) Then curDt = CDate(wsDash.Range("G8").Value) Else curDt = Date
@@ -818,7 +792,6 @@ Public Sub ToggleVocabCheck()
 
         CaptureUndo wsDash
         prevDone = GetDoneCount(wsDash)
-        targetCnt = GetDailyTarget(wsDash)
 
         newVal = Not IsCheckedVal(wsDash.Cells(rowNum, 6).Value2)
         wsDash.Cells(rowNum, 6).Value = newVal
@@ -829,36 +802,64 @@ Public Sub ToggleVocabCheck()
         promo = 0
         If newVal Then promo = AutoPromoteNewWords()
 
-        ' Enable events cleanly BEFORE possible <0.75s celebration transition
-        Application.EnableEvents = True
-        gBusy = False
-
         SyncPetSprite True, prevDone
         If promo > 0 Then ShowToast wsDash, GetMsg(34) & " " & CStr(promo) & " " & GetMsg(35)
-        Exit Sub
 
     ElseIf Left$(callerName, 8) = "CHK_SRS_" Then
         idx = CLng(Val(Mid$(callerName, 9)))
         If idx < 1 Or idx > 6 Then GoTo Cleanup
         rowNum = 29 + idx
         CompleteSRSRow wsDash, rowNum, "", promo
-        Application.EnableEvents = True
-        gBusy = False
         If promo > 0 Then
             ShowToast wsDash, GetMsg(34) & " " & CStr(promo) & " " & GetMsg(35)
         Else
             ShowToast wsDash, GetMsg(29)
         End If
-        Exit Sub
     End If
 
 Cleanup:
+    If Application.Calculation <> XL_CALC_AUTO Then Application.Calculation = XL_CALC_AUTO
     Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    gBusy = False
+End Sub
+
+Public Sub ToggleVocabRowDirect(ByVal rowNum As Long)
+    ' Clean helper allowing programmatic click tests of exact ToggleVocabCheck path
+    On Error GoTo Cleanup
+    If gBusy Then Exit Sub
+    If rowNum < 16 Or rowNum > 25 Then Exit Sub
+
+    Dim wsDash As Worksheet, prevDone As Long, newVal As Boolean
+    Dim curDt As Date, promo As Long
+    Set wsDash = GetDash()
+
+    gBusy = True
+    If Application.Calculation <> XL_CALC_AUTO Then Application.Calculation = XL_CALC_AUTO
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+
+    If IsDate(wsDash.Range("G8").Value) Then curDt = CDate(wsDash.Range("G8").Value) Else curDt = Date
+    CaptureUndo wsDash
+    prevDone = GetDoneCount(wsDash)
+    newVal = Not IsCheckedVal(wsDash.Cells(rowNum, 6).Value2)
+    wsDash.Cells(rowNum, 6).Value = newVal
+    SyncOneCheckShape wsDash, "CHK_DAY_" & CStr(rowNum - 15), newVal
+    If Not newVal Then gLastCelebratedDate = 0
+    SyncOneDashRowToVocab wsDash, rowNum, curDt, newVal
+    promo = 0
+    If newVal Then promo = AutoPromoteNewWords()
+    SyncPetSprite True, prevDone
+    If promo > 0 Then ShowToast wsDash, GetMsg(34) & " " & CStr(promo) & " " & GetMsg(35)
+
+Cleanup:
+    If Application.Calculation <> XL_CALC_AUTO Then Application.Calculation = XL_CALC_AUTO
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
     gBusy = False
 End Sub
 
 Public Sub OnDashCheckBoxClick()
-    ' Backwards-compatible fallback alias
     ToggleVocabCheck
 End Sub
 
@@ -880,6 +881,8 @@ End Sub
 Private Sub HandleLegacyToggleCell(ByVal wsDash As Worksheet, ByVal Target As Range)
     Dim prevDone As Long, newVal As Boolean, curDt As Date, promo As Long
     gBusy = True
+    If Application.Calculation <> XL_CALC_AUTO Then Application.Calculation = XL_CALC_AUTO
+    Application.ScreenUpdating = False
     Application.EnableEvents = False
     On Error GoTo Cleanup
 
@@ -895,21 +898,17 @@ Private Sub HandleLegacyToggleCell(ByVal wsDash As Worksheet, ByVal Target As Ra
         SyncOneDashRowToVocab wsDash, Target.Row, curDt, newVal
         promo = 0
         If newVal Then promo = AutoPromoteNewWords()
-        Application.EnableEvents = True
-        gBusy = False
         SyncPetSprite True, prevDone
         If promo > 0 Then ShowToast wsDash, GetMsg(34) & " " & CStr(promo) & " " & GetMsg(35)
-        Exit Sub
     ElseIf Not Intersect(Target, wsDash.Range("B30:B35")) Is Nothing Then
         CompleteSRSRow wsDash, Target.Row, "", promo
-        Application.EnableEvents = True
-        gBusy = False
         If promo > 0 Then ShowToast wsDash, GetMsg(34) & " " & CStr(promo) & " " & GetMsg(35) Else ShowToast wsDash, GetMsg(29)
-        Exit Sub
     End If
 
 Cleanup:
+    If Application.Calculation <> XL_CALC_AUTO Then Application.Calculation = XL_CALC_AUTO
     Application.EnableEvents = True
+    Application.ScreenUpdating = True
     gBusy = False
 End Sub
 
@@ -921,9 +920,10 @@ Public Sub HandleDashChange(ByVal wsDash As Worksheet, ByVal Target As Range)
 
     If IsDate(wsDash.Range("G8").Value) Then curDt = CDate(wsDash.Range("G8").Value) Else curDt = Date
 
-    ' Case 1: Daily 10-word Checklist (F16:F25) or Daily Target (J8)
     If Not Intersect(Target, wsDash.Range("F16:F25,J8")) Is Nothing Then
         gBusy = True
+        If Application.Calculation <> XL_CALC_AUTO Then Application.Calculation = XL_CALC_AUTO
+        Application.ScreenUpdating = False
         Application.EnableEvents = False
         On Error GoTo Cleanup
 
@@ -946,17 +946,14 @@ Public Sub HandleDashChange(ByVal wsDash As Worksheet, ByVal Target As Range)
         End If
         promo = 0
         If anyChecked Then promo = AutoPromoteNewWords()
-
-        Application.EnableEvents = True
-        gBusy = False
         SyncPetSprite True, prevDone
         If promo > 0 Then ShowToast wsDash, GetMsg(34) & " " & CStr(promo) & " " & GetMsg(35)
-        Exit Sub
+        GoTo Cleanup
     End If
 
-    ' Case 2: Hybrid Dropdown OR Manual Word Input in Dashboard Word Col (G16:G25)
     If Not Intersect(Target, wsDash.Range("G16:G25")) Is Nothing Then
         gBusy = True
+        Application.ScreenUpdating = False
         Application.EnableEvents = False
         On Error GoTo Cleanup
 
@@ -985,15 +982,13 @@ Public Sub HandleDashChange(ByVal wsDash As Worksheet, ByVal Target As Range)
                 End If
             End If
         Next cel
-        Application.EnableEvents = True
-        gBusy = False
         SyncPetSprite False
-        Exit Sub
+        GoTo Cleanup
     End If
 
-    ' Case 3: SRS Quick Review Checkbox (B30:B35)
     If Not Intersect(Target, wsDash.Range("B30:B35")) Is Nothing Then
         gBusy = True
+        Application.ScreenUpdating = False
         Application.EnableEvents = False
         On Error GoTo Cleanup
 
@@ -1005,15 +1000,13 @@ Public Sub HandleDashChange(ByVal wsDash As Worksheet, ByVal Target As Range)
                 promo = promo + pTmp
             End If
         Next cel
-        Application.EnableEvents = True
-        gBusy = False
         If promo > 0 Then ShowToast wsDash, GetMsg(34) & " " & CStr(promo) & " " & GetMsg(35) Else ShowToast wsDash, GetMsg(29)
-        Exit Sub
+        GoTo Cleanup
     End If
 
-    ' Case 4: SRS Quick Mastery Dropdown (Q30:S35)
     If Not Intersect(Target, wsDash.Range("Q30:S35")) Is Nothing Then
         gBusy = True
+        Application.ScreenUpdating = False
         Application.EnableEvents = False
         On Error GoTo Cleanup
 
@@ -1021,33 +1014,30 @@ Public Sub HandleDashChange(ByVal wsDash As Worksheet, ByVal Target As Range)
         chosenLvl = Trim$(CStr(cel.Value2))
         If Len(chosenLvl) > 0 Then
             CompleteSRSRow wsDash, cel.Row, chosenLvl, promo
-            Application.EnableEvents = True
-            gBusy = False
             If promo > 0 Then ShowToast wsDash, GetMsg(34) & " " & CStr(promo) & " " & GetMsg(35) Else ShowToast wsDash, GetMsg(29)
-            Exit Sub
         End If
         GoTo Cleanup
     End If
 
-    ' Case 5: Manual change on Dashboard Date cell (G8)
     If Not Intersect(Target, wsDash.Range("G8")) Is Nothing Then
         If IsDate(wsDash.Range("G8").Value) Then
             gBusy = True
+            Application.ScreenUpdating = False
             Application.EnableEvents = False
             On Error GoTo Cleanup
             LoadDayFromHistory wsDash, CDate(wsDash.Range("G8").Value)
             gLastCelebratedDate = 0
             gLastSpriteStage = -1
-            Application.EnableEvents = True
-            gBusy = False
             SyncPetSprite False
-            Exit Sub
+            GoTo Cleanup
         End If
     End If
     Exit Sub
 
 Cleanup:
+    If Application.Calculation <> XL_CALC_AUTO Then Application.Calculation = XL_CALC_AUTO
     Application.EnableEvents = True
+    Application.ScreenUpdating = True
     gBusy = False
 End Sub
 
@@ -1075,12 +1065,10 @@ End Sub
 
 Private Sub NavigateToDate(ByVal newDt As Date)
     Dim wsDash As Worksheet
-    Dim prevCalc As Long
     Set wsDash = GetDash()
 
     CaptureUndo wsDash
     gBusy = True
-    prevCalc = Application.Calculation
     Application.ScreenUpdating = False
     Application.EnableEvents = False
     Application.Calculation = XL_CALC_MANUAL
@@ -1092,13 +1080,12 @@ Private Sub NavigateToDate(ByVal newDt As Date)
     gLastCelebratedDate = 0
     gLastSpriteStage = -1
 
-    Application.Calculation = prevCalc
+    Application.Calculation = XL_CALC_AUTO
     SyncPetSprite False
-    Application.ScreenUpdating = True
     ShowToast wsDash, GetMsg(11) & " " & Format$(newDt, "dd/mm/yyyy")
 
 Cleanup:
-    Application.Calculation = prevCalc
+    Application.Calculation = XL_CALC_AUTO
     Application.EnableEvents = True
     Application.ScreenUpdating = True
     gBusy = False
@@ -1124,10 +1111,9 @@ Public Sub BtnPrevMonth()
 End Sub
 
 Public Sub BtnThisMonth()
-    Dim wsSt As Worksheet, prevCalc As Long
+    Dim wsSt As Worksheet
     Set wsSt = GetStats()
     gBusy = True
-    prevCalc = Application.Calculation
     Application.ScreenUpdating = False
     Application.EnableEvents = False
     Application.Calculation = XL_CALC_MANUAL
@@ -1137,12 +1123,11 @@ Public Sub BtnThisMonth()
     wsSt.Range("C4").Value = Month(Date)
     wsSt.Range("E4").Value = Year(Date)
     wsSt.Range("G4").Value = GetMsg(28)
-    Application.Calculation = prevCalc
-    Application.ScreenUpdating = True
+    Application.Calculation = XL_CALC_AUTO
     ShowToast wsSt, GetMsg(30) & " " & Format$(Month(Date), "00") & "/" & CStr(Year(Date))
 
 Cleanup:
-    Application.Calculation = prevCalc
+    Application.Calculation = XL_CALC_AUTO
     Application.EnableEvents = True
     Application.ScreenUpdating = True
     gBusy = False
@@ -1153,7 +1138,7 @@ Public Sub BtnNextMonth()
 End Sub
 
 Private Sub ShiftStatsMonth(ByVal deltaM As Long)
-    Dim wsSt As Worksheet, m As Long, y As Long, prevCalc As Long
+    Dim wsSt As Worksheet, m As Long, y As Long
     Set wsSt = GetStats()
 
     m = CLng(Val(wsSt.Range("C4").Value2))
@@ -1169,7 +1154,6 @@ Private Sub ShiftStatsMonth(ByVal deltaM As Long)
     End If
 
     gBusy = True
-    prevCalc = Application.Calculation
     Application.ScreenUpdating = False
     Application.EnableEvents = False
     Application.Calculation = XL_CALC_MANUAL
@@ -1178,12 +1162,11 @@ Private Sub ShiftStatsMonth(ByVal deltaM As Long)
     SaveHistorySnapshotOnly GetDash()
     wsSt.Range("C4").Value = m
     wsSt.Range("E4").Value = y
-    Application.Calculation = prevCalc
-    Application.ScreenUpdating = True
+    Application.Calculation = XL_CALC_AUTO
     ShowToast wsSt, GetMsg(30) & " " & Format$(m, "00") & "/" & CStr(y)
 
 Cleanup:
-    Application.Calculation = prevCalc
+    Application.Calculation = XL_CALC_AUTO
     Application.EnableEvents = True
     Application.ScreenUpdating = True
     gBusy = False
@@ -1197,6 +1180,7 @@ Public Sub BtnToggleFX()
     curOn = IsFXOn()
     GetStats().Range("AB1").Value = Not curOn
     SyncFXButtonStyle
+    SyncPetSprite False
     ShowToast GetDash(), IIf(Not curOn, GetMsg(12), GetMsg(13))
 End Sub
 
@@ -1264,20 +1248,54 @@ Public Sub BtnDemoCelebrate()
     Dim wsDash As Worksheet
     Set wsDash = GetDash()
     wsDash.Activate
-    SyncPetSprite False
-    PlayFastCelebration wsDash
+    TriggerHaloPulse wsDash
 End Sub
 
 ' =============================================================================
-' ULTRA-FAST CELEBRATION (<0.75s): PRE-PLACED CELEB_BANNER (B10:D10) & FX_SPARK_1..10
+' ZERO-LAG PET-FRAME HALO FX (NON-BLOCKING OnTime, ZERO LOOPS, ZERO OVERLAP!)
 ' =============================================================================
-Public Sub CleanupParticles(ByVal ws As Worksheet)
-    If ws Is Nothing Then Exit Sub
+Public Sub CancelHaloTimer()
     On Error Resume Next
-    Dim k As Long
-    For k = 1 To 10
-        ws.Shapes("FX_SPARK_" & CStr(k)).Visible = MSO_FALSE
-    Next k
+    If gHaloStep > 0 Then
+        Application.OnTime EarliestTime:=gHaloDue, Procedure:="StepHaloPulse", Schedule:=False
+        gHaloStep = 0
+    End If
+    On Error GoTo 0
+End Sub
+
+Public Sub TriggerHaloPulse(ByVal wsDash As Worksheet)
+    If Not IsFXOn() Then Exit Sub
+    On Error Resume Next
+    CancelHaloTimer
+    Dim halo As Shape
+    Set halo = wsDash.Shapes("FX_PET_HALO")
+    If halo Is Nothing Then Exit Sub
+    halo.Visible = MSO_TRUE
+    gHaloStep = 1
+    gHaloDue = Now + TimeSerial(0, 0, 1)
+    Application.OnTime EarliestTime:=gHaloDue, Procedure:="StepHaloPulse", Schedule:=True
+    On Error GoTo 0
+End Sub
+
+Public Sub StepHaloPulse()
+    On Error Resume Next
+    Dim wsDash As Worksheet, halo As Shape
+    Set wsDash = GetDash()
+    Set halo = wsDash.Shapes("FX_PET_HALO")
+    If halo Is Nothing Then
+        gHaloStep = 0
+        Exit Sub
+    End If
+
+    If gHaloStep = 1 Then
+        halo.Visible = MSO_FALSE
+        gHaloStep = 2
+        gHaloDue = Now + TimeSerial(0, 0, 1)
+        Application.OnTime EarliestTime:=gHaloDue, Procedure:="StepHaloPulse", Schedule:=True
+    Else
+        gHaloStep = 0
+        halo.Visible = IIf((GetDoneCount(wsDash) >= GetDailyTarget(wsDash)) And IsFXOn(), MSO_TRUE, MSO_FALSE)
+    End If
     On Error GoTo 0
 End Sub
 
@@ -1287,64 +1305,58 @@ Public Sub DismissToast()
         Application.OnTime EarliestTime:=gToastDue, Procedure:="DismissToast", Schedule:=False
         gToastActive = False
     End If
-    Dim ws As Worksheet, wsDash As Worksheet
+    Dim ws As Worksheet
     For Each ws In ThisWorkbook.Worksheets
         ws.Shapes("FX_TOAST").Delete
     Next ws
-    Set wsDash = GetDash()
-    wsDash.Shapes("CELEB_BANNER").Visible = IIf(GetDoneCount(wsDash) >= GetDailyTarget(wsDash), MSO_TRUE, MSO_FALSE)
     On Error GoTo 0
 End Sub
 
 Public Sub CleanupAllFX()
     On Error Resume Next
     DismissToast
-    Dim ws As Worksheet
-    For Each ws In ThisWorkbook.Worksheets
-        CleanupParticles ws
-    Next ws
+    CancelHaloTimer
     On Error GoTo 0
 End Sub
 
 Public Sub ShowToast(ByVal ws As Worksheet, ByVal msgText As String)
-    ' On Dashboard: floats cleanly over B8:D8 (Row 8 Left, BELOW B1:D6 Title Plaque and ABOVE Pet Frame!)
+    ' Subtle transient toast on K8:S8 status bar (NEVER touches Title Plaque, Pet Header, or Buttons!)
     If ws Is Nothing Or Len(Trim$(msgText)) = 0 Then Exit Sub
     On Error GoTo SafeExit
     DismissToast
 
     Dim tW As Single, tH As Single, tL As Single, tT As Single
     If ws.Index = 2 Then
-        tL = CSng(ws.Range("B8").Left) + 1!
-        tT = CSng(ws.Range("B8").Top) + 1!
-        tW = CSng(ws.Range("B8:D8").Width) - 2!
-        tH = CSng(ws.Range("B8").Height) - 2!
-        If tW < 180! Then tW = 240!
-        If tH < 28! Then tH = 32!
+        tL = CSng(ws.Range("K8").Left) + 2!
+        tT = CSng(ws.Range("K8").Top) + 2!
+        tW = CSng(ws.Range("K8:S8").Width) - 4!
+        tH = CSng(ws.Range("K8").Height) - 4!
     Else
-        tL = CSng(ws.Range("B2").Left) + 2!
-        tT = CSng(ws.Range("B2").Top) + 2!
-        tW = 320!: tH = 34!
+        tL = CSng(ws.Range("H4").Left) + 2!
+        tT = CSng(ws.Range("H4").Top) + 2!
+        tW = CSng(ws.Range("H4:K4").Width) - 4!
+        tH = CSng(ws.Range("H4").Height) - 4!
     End If
 
     Dim toast As Shape
     Set toast = ws.Shapes.AddShape(MSO_ROUNDED_RECT, tL, tT, tW, tH)
     toast.Name = "FX_TOAST"
-    toast.Adjustments(1) = 0.28
+    toast.Adjustments(1) = 0.35
     toast.Fill.Solid
     toast.Fill.ForeColor.RGB = HexToRgb(GetMsg(26), RGB(255, 214, 227))
     toast.Line.Visible = MSO_TRUE
     toast.Line.ForeColor.RGB = HexToRgb(GetMsg(2), RGB(217, 107, 138))
-    toast.Line.Weight = 1.4
+    toast.Line.Weight = 1.2
     With toast.TextFrame2
-        .WordWrap = MSO_TRUE
+        .WordWrap = MSO_FALSE
         .VerticalAnchor = 3
-        .MarginLeft = 6: .MarginRight = 6: .MarginTop = 2: .MarginBottom = 2
+        .MarginLeft = 8: .MarginRight = 8: .MarginTop = 0: .MarginBottom = 0
         With .TextRange
             .Text = msgText
             .ParagraphFormat.Alignment = 2
             With .Font
                 .Name = "Be Vietnam Pro"
-                .Size = 9!
+                .Size = 9.5!
                 .Bold = MSO_TRUE
                 .Fill.ForeColor.RGB = HexToRgb(GetMsg(5), RGB(78, 54, 46))
             End With
@@ -1354,52 +1366,4 @@ Public Sub ShowToast(ByVal ws As Worksheet, ByVal msgText As String)
     gToastActive = True
     Application.OnTime EarliestTime:=gToastDue, Procedure:="DismissToast", Schedule:=True
 SafeExit:
-End Sub
-
-Public Sub PlayFastCelebration(ByVal ws As Worksheet)
-    ' Runs in <0.75s using ONLY pre-placed CELEB_BANNER (B10:D10) & FX_SPARK_1..10 (ZERO Add/Delete!)
-    If Not IsFXOn() Then Exit Sub
-    On Error GoTo WipeFX
-
-    Dim cb As Shape
-    Set cb = ws.Shapes("CELEB_BANNER")
-    If Not cb Is Nothing Then cb.Visible = MSO_TRUE
-
-    Dim k As Long, stepIdx As Long, sp As Shape
-    Dim origTop(1 To 10) As Single, origLeft(1 To 10) As Single
-    For k = 1 To 10
-        Set sp = ws.Shapes("FX_SPARK_" & CStr(k))
-        If Not sp Is Nothing Then
-            origLeft(k) = sp.Left
-            origTop(k) = sp.Top
-            sp.Visible = MSO_TRUE
-        End If
-    Next k
-
-    For stepIdx = 1 To 6
-        For k = 1 To 10
-            Set sp = ws.Shapes("FX_SPARK_" & CStr(k))
-            If Not sp Is Nothing Then
-                sp.Top = origTop(k) + CSng(stepIdx) * 3.5!
-                sp.Left = origLeft(k) + CSng(Sin(CDbl(k + stepIdx))) * 2.5!
-            End If
-        Next k
-        GentlePauseMs 95
-    Next stepIdx
-
-    For k = 1 To 10
-        Set sp = ws.Shapes("FX_SPARK_" & CStr(k))
-        If Not sp Is Nothing Then
-            sp.Left = origLeft(k)
-            sp.Top = origTop(k)
-            sp.Visible = MSO_FALSE
-        End If
-    Next k
-
-WipeFX:
-    CleanupParticles ws
-End Sub
-
-Public Sub PlayPetCelebration(ByVal ws As Worksheet, ByVal anchorName As String, ByVal toastMsg As String)
-    PlayFastCelebration ws
 End Sub

@@ -146,8 +146,10 @@ def main():
                     d_shps = {ws_dash.Shapes(k).Name for k in range(1, ws_dash.Shapes.Count + 1)}
                     v_shps = {ws_voc.Shapes(k).Name for k in range(1, ws_voc.Shapes.Count + 1)}
                     s_shps = {ws_st.Shapes(k).Name for k in range(1, ws_st.Shapes.Count + 1)}
-                    for req in ["BTN_PREV_DAY", "BTN_TODAY", "BTN_NEXT_DAY", "BTN_FX_TOGGLE", "BTN_UNDO", "BTN_DEMO_FX", "BTN_ROLL_DICE", "SPR_HERO_S0", "SPR_HERO_S5", "CELEB_BANNER", "FX_SPARK_1", "FX_SPARK_10", "CHK_DAY_1", "CHK_DAY_10", "CHK_SRS_1", "CHK_SRS_6"]:
+                    for req in ["BTN_PREV_DAY", "BTN_TODAY", "BTN_NEXT_DAY", "BTN_FX_TOGGLE", "BTN_UNDO", "BTN_DEMO_FX", "BTN_ROLL_DICE", "SPR_HERO_S0", "SPR_HERO_S5", "FX_PET_HALO", "CHK_DAY_1", "CHK_DAY_10", "CHK_SRS_1", "CHK_SRS_6"]:
                         assert req in d_shps, f"Missing shape {req} in {fpath.name}"
+                    assert "CELEB_BANNER" not in d_shps, f"Old overlapping CELEB_BANNER found in {fpath.name}"
+                    assert ws_dash.Shapes("CHK_DAY_1").Width <= 14.0, f"CHK_DAY_1 too large in {fpath.name}"
                     for req in ["BTN_HIDE_MEANING", "BTN_HIDE_WORD"]:
                         assert req in v_shps, f"Missing shape {req} in {fpath.name}"
                     for req in ["BTN_PREV_MONTH", "BTN_THIS_MONTH", "BTN_NEXT_MONTH"]:

@@ -252,13 +252,14 @@ def make_formats(wb, theme, is_mobile=False):
         ),
         "stage_badge": f(
             font_name=FONT_HEADING,
-            font_size=13.5 if is_mobile else 12,
+            font_size=12.0 if is_mobile else 10.5,
             bold=True,
             font_color=t["accent_dark"],
-            bg_color=t["accent_light"],
+            bg_color=t["bg_soft"],
             border=1,
-            border_color=t["accent"],
+            border_color=t["border"],
             align="center",
+            text_wrap=True,
         ),
         "stage_pct": f(
             font_name=FONT_BODY,
@@ -481,6 +482,7 @@ def make_formats(wb, theme, is_mobile=False):
         "cf_unlocked": wb.add_format({"bg_color": t["accent_light"], "font_color": t["accent_dark"], "bold": True}),
         "cf_locked": wb.add_format({"bg_color": "#F5F2F3", "font_color": "#8A7E82"}),
         "cf_stage_on": wb.add_format({"bg_color": t["accent_light"], "font_color": t["accent_dark"], "bold": True}),
+        "cf_stage_100": wb.add_format({"bg_color": t["accent"], "font_color": "#FFFFFF", "bold": True}),
         "cf_pill_on": wb.add_format({"bg_color": t["accent"], "font_color": "#FFFFFF", "bold": True}),
         # SUNFLOWER-GARDEN CHECKED CHECKBOX: ultra-soft pastel cell wash + medium theme accent checkbox square (white tick)!
         "cf_check_on": wb.add_format({"bg_color": t["check_bg_on"], "font_color": t["accent"], "bold": True}),
@@ -793,8 +795,8 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
             d_w_rng, d_c_rng, d_dt_ref = f"'{sh_dash}'!$C$34:$C$43", f"'{sh_dash}'!$B$34:$B$43", f"'{sh_dash}'!$D$8"
         else:
             d_w_rng, d_c_rng, d_dt_ref = f"'{sh_dash}'!$G$16:$G$25", f"'{sh_dash}'!$F$16:$F$25", f"'{sh_dash}'!$G$8"
-        # 2-Way live status synced straight to Dashboard checkboxes!
-        st_f = f'=IF(C{ex_r}="","",IF(OR(J{ex_r}="Thuộc lòng",COUNTIFS({d_w_rng},C{ex_r},{d_c_rng},TRUE)>0),"★ Đã thuộc",IF(COUNTIFS({d_w_rng},C{ex_r},{d_c_rng},FALSE)>0,"✎ Chưa ôn",IF(L{ex_r}<={d_dt_ref},"🔔 Cần ôn hôm nay","⏳ Chưa ôn"))))'
+        # 2-Way live status synced straight to Dashboard checkboxes (works LIVE even without VBA!)
+        st_f = f'=IF(C{ex_r}="","",IF(COUNTIFS({d_w_rng},C{ex_r},{d_c_rng},TRUE)>0,"★ Đã thuộc",IF(COUNTIFS({d_w_rng},C{ex_r},{d_c_rng},FALSE)>0,"✎ Chưa ôn",IF(J{ex_r}="Thuộc lòng","★ Đã thuộc",IF(L{ex_r}<={d_dt_ref},"🔔 Cần ôn hôm nay","⏳ Chưa ôn")))))'
         ws.write_formula(r, 12, st_f, f_ctr)
         rk_f = f'=IF(AND(C{ex_r}<>"",L{ex_r}<={d_dt_ref},J{ex_r}<>"Thuộc lòng"),COUNTIFS($L$8:L{ex_r},"<="&{d_dt_ref},$C$8:C{ex_r},"<>",$J$8:J{ex_r},"<>Thuộc lòng"),"")'
         ws.write_formula(r, 13, rk_f, f_ctr)
@@ -899,6 +901,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     # 100% universal Excel & Google Sheets formulas reading ONLY 📚 Kho Từ Vựng!
     # ------------------------------------------------------------------
     # Cols N..T (13..19), rows 2..31: Dashboard 30-day rolling series ending at Dashboard!$G$8
+    dash_done_ref = f"'{sh_dash}'!$B$25" if is_mobile else f"'{sh_dash}'!$F$11"
     for i in range(30):
         r = 1 + i  # Excel rows 2..31
         ex_r = r + 1
@@ -906,7 +909,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
         dt_f = f"='{sh_dash}'!$G$8-{days_back}"
         ws.write_formula(r, 13, dt_f, fmt["calc_date"])
         ws.write_formula(r, 14, f'=TEXT(N{ex_r},"dd/mm")', fmt["calc_cell"])
-        ws.write_formula(r, 15, f"=COUNTIFS('{SH_VOCAB}'!$I$8:$I$250,N{ex_r},'{SH_VOCAB}'!$C$8:$C$250,\"<>\")", fmt["calc_cell"])
+        ws.write_formula(r, 15, f"=IF(N{ex_r}='{sh_dash}'!$G$8,{dash_done_ref},COUNTIFS('{SH_VOCAB}'!$I$8:$I$250,N{ex_r},'{SH_VOCAB}'!$C$8:$C$250,\"<>\"))", fmt["calc_cell"])
         ws.write_formula(r, 16, f"=SUMIFS('{SH_VOCAB}'!$K$8:$K$250,'{SH_VOCAB}'!$I$8:$I$250,N{ex_r})", fmt["calc_cell"])
         if i == 0:
             ws.write_formula(r, 17, f"=P{ex_r}", fmt["calc_cell"])
@@ -946,9 +949,9 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     ws.write_formula(2, 24, "=MAX(0,1-Y2)", fmt["calc_pct"])
 
     ws.write_string(5, 22, "Đạt được", fmt["calc_cell"])
-    ws.write_formula(5, 23, "=Y2", fmt["calc_pct"])
+    ws.write_formula(5, 23, "=X2", fmt["calc_pct"])
     ws.write_string(6, 22, "Chưa đạt", fmt["calc_cell"])
-    ws.write_formula(6, 23, "=Y3", fmt["calc_pct"])
+    ws.write_formula(6, 23, "=X3", fmt["calc_pct"])
     ws.write_string(7, 22, "Nền", fmt["calc_cell"])
     ws.write_number(7, 23, 1.0, fmt["calc_pct"])
 
@@ -977,7 +980,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
         (11, "MSG_DAY_SWITCH", "📅 Đã tự động lưu & nạp ngày:"),
         (12, "MSG_FX_ON", "✨ Đã BẬT hiệu ứng hoạt ảnh ăn mừng!"),
         (13, "MSG_FX_OFF", "🔕 Đã TẮT hiệu ứng hoạt ảnh ăn mừng"),
-        (15, "MSG_UNDO_OK", "↩ Đã hoàn tác thao tác gần nhất!"),
+        (15, "MSG_UNDO_OK", "↺ Đã hoàn tác thao tác gần nhất!"),
         (16, "MSG_UNDO_EMPTY", "Chưa có thao tác gần đây để hoàn tác!"),
         (18, "HIDE_MEANING_FLAG", False),
         (19, "HIDE_WORD_FLAG", False),
@@ -1038,7 +1041,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
         r = d  # Excel rows 2..32
         ex_r = r + 1
         ws.write_formula(r, 32, f'=IF(DAY(EOMONTH(DATE($E$4,$C$4,1),0))>={d},DATE($E$4,$C$4,{d}),"")', fmt["calc_date"])
-        ws.write_formula(r, 33, f'=IF(AG{ex_r}="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,AG{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,"<>"))', fmt["calc_cell"])
+        ws.write_formula(r, 33, f'=IF(AG{ex_r}="",0,IF(AG{ex_r}=\'{sh_dash}\'!$G$8,{dash_done_ref},COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,AG{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,"<>")))', fmt["calc_cell"])
         if d == 1:
             ws.write_formula(r, 34, f"=IF(AH{ex_r}>0,1,0)", fmt["calc_cell"])
         else:
@@ -1059,20 +1062,20 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
         ws.write_formula(idx, 37, f'=COUNTIFS(\'{SH_VOCAB}\'!$H$8:$H$250,$U{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Đang ôn")', fmt["calc_cell"])
         ws.write_formula(idx, 38, f'=COUNTIFS(\'{SH_VOCAB}\'!$H$8:$H$250,$U{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Mới học")', fmt["calc_cell"])
 
-    # Col AN (39), rows 2..4: Overall Mastery Radial Gauge (Theme 17)
-    ws.write_string(0, 39, "Mastery_Gauge", fmt["calc_cell"])
-    ws.write_formula(1, 39, f'=IFERROR(COUNTIF(\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng")/COUNTA(\'{SH_VOCAB}\'!$C$8:$C$250),0)', fmt["calc_pct"])
-    ws.write_formula(2, 39, "=MAX(0,1-AN2)", fmt["calc_pct"])
+    # Col AN (39), rows 2..4: Daily Completion Radial Gauge (Theme 17 — live reactive to today's checkboxes!)
+    ws.write_string(0, 39, "Daily_Gauge", fmt["calc_cell"])
+    ws.write_formula(1, 39, "=X2", fmt["calc_pct"])
+    ws.write_formula(2, 39, "=X3", fmt["calc_pct"])
     ws.write_number(3, 39, 1.0, fmt["calc_pct"])
 
-    # Cols AO..AP (40..41), rows 2..31: 30-Day Cumulative Mastered vs Learning (Theme 18 Stacked Area)
+    # Cols AO..AP (40..41), rows 2..31: 30-Day Cumulative Mastered vs Learning (Theme 18 Stacked Area — synced live via Col M!)
     ws.write_string(0, 40, "Cum_Mastered", fmt["calc_cell"])
     ws.write_string(0, 41, "Cum_Learning", fmt["calc_cell"])
     for i in range(30):
         r = 1 + i
         ex_r = r + 1
-        ws.write_formula(r, 40, f'=COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,"<="&N{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng")', fmt["calc_cell"])
-        ws.write_formula(r, 41, f'=COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,"<="&N{ex_r},\'{SH_VOCAB}\'!$J$8:$J$250,"<>Thuộc lòng",\'{SH_VOCAB}\'!$C$8:$C$250,"<>")', fmt["calc_cell"])
+        ws.write_formula(r, 40, f'=COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,"<="&N{ex_r},\'{SH_VOCAB}\'!$M$8:$M$250,"★ Đã thuộc")', fmt["calc_cell"])
+        ws.write_formula(r, 41, f'=COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,"<="&N{ex_r},\'{SH_VOCAB}\'!$M$8:$M$250,"<>★ Đã thuộc",\'{SH_VOCAB}\'!$C$8:$C$250,"<>")', fmt["calc_cell"])
 
     # Cols AQ..AS (42..44), rows 13..17: 5-Week Mastery Split (Theme 20 100% Stacked Column)
     ws.write_string(0, 42, "Wk_New", fmt["calc_cell"])
@@ -1092,11 +1095,11 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     ws.set_row(7, 36)
     ws.set_row(8, 20)
     kpis = [
-        ("B", "C", "TỔNG TỪ HỌC TRONG KỲ", f'=IF($AF$2="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3,\'{SH_VOCAB}\'!$C$8:$C$250,"<>"))', fmt["kpi_val"], '="Tháng "&$C$4&"/"&$E$4&" ("&$G$4&")"'),
+        ("B", "C", "TỔNG TỪ HỌC TRONG KỲ", '=IF($AF$2="",0,SUMIFS($AH$2:$AH$32,$AG$2:$AG$32,">="&$AF$2,$AG$2:$AG$32,"<="&$AF$3))', fmt["kpi_val"], '="Tháng "&$C$4&"/"&$E$4&" ("&$G$4&")"'),
         ("D", "E", "TỔNG LƯỢT ÔN TẬP", f'=IF($AF$2="",0,SUMIFS(\'{SH_VOCAB}\'!$K$8:$K$250,\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3))', fmt["kpi_val"], "lượt ôn trong kỳ đang xem"),
         ("F", "G", "HOÀN THÀNH KỲ NÀY", '=IF($G$4="Cả tháng",IFERROR(SUM(E13:E17)/SUM(G13:G17),0),IFERROR(INDEX(H13:H17,MATCH($G$4,B13:B17,0)),0))', fmt["kpi_pct"], "so với mục tiêu kỳ đang xem"),
         ("H", "I", "STREAK CAO NHẤT THÁNG", "=MAX(AI2:AI32)", fmt["kpi_val"], "ngày liên tiếp trong tháng"),
-        ("J", "K", "TỪ ĐÃ THUỘC LÒNG", f'=IF($AF$2="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3,\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng"))', fmt["kpi_val"], "từ đạt mốc Thuộc lòng"),
+        ("J", "K", "TỪ ĐÃ THUỘC LÒNG", f'=IF($AF$2="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3,\'{SH_VOCAB}\'!$M$8:$M$250,"★ Đã thuộc"))', fmt["kpi_val"], "từ đạt mốc Thuộc lòng"),
     ]
     for c1, c2, lbl, form, vfmt, sub in kpis:
         ws.merge_range(f"{c1}7:{c2}7", lbl, fmt["kpi_label"])
@@ -1140,7 +1143,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
             # Week 5 safely returns "" for 28-day February!
             ws.write_formula(r, 2, '=IF(DAY(EOMONTH(DATE($E$4,$C$4,1),0))>=29,DATE($E$4,$C$4,29),"")', fmt["tbl_date"])
             ws.write_formula(r, 3, '=IF(DAY(EOMONTH(DATE($E$4,$C$4,1),0))>=29,EOMONTH(DATE($E$4,$C$4,1),0),"")', fmt["tbl_date"])
-        ws.write_formula(r, 4, f'=IF(C{ex_r}="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&C{ex_r},\'{SH_VOCAB}\'!$I$8:$I$250,"<="&D{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,"<>"))', fmt["tbl_center"])
+        ws.write_formula(r, 4, f'=IF(C{ex_r}="",0,SUMIFS($AH$2:$AH$32,$AG$2:$AG$32,">="&C{ex_r},$AG$2:$AG$32,"<="&D{ex_r}))', fmt["tbl_center"])
         ws.write_formula(r, 5, f'=IF(C{ex_r}="",0,SUMIFS(\'{SH_VOCAB}\'!$K$8:$K$250,\'{SH_VOCAB}\'!$I$8:$I$250,">="&C{ex_r},\'{SH_VOCAB}\'!$I$8:$I$250,"<="&D{ex_r}))', fmt["tbl_center"])
         ws.write_formula(r, 6, f'=IF(C{ex_r}="",0,MAX(1,ROUND((D{ex_r}-C{ex_r}+1)/7*\'{sh_dash}\'!$J$8,0)))', fmt["tbl_center"])
         ws.write_formula(r, 7, f'=IF(G{ex_r}>0,E{ex_r}/G{ex_r},0)', fmt["tbl_pct"])
@@ -1297,7 +1300,7 @@ def create_theme_charts(wb, theme):
                 {"fill": {"none": True}, "border": {"none": True}},
             ],
         })
-        style_chart_common(c1, theme, "🍵 Radial Gauge Mục tiêu Tháng")
+        style_chart_common(c1, theme, "🍵 Radial Gauge — Tiến độ hôm nay")
         c1.set_legend({"none": True})
 
         c2 = wb.add_chart({"type": "column", "subtype": "stacked"})
@@ -1497,7 +1500,7 @@ def create_theme_charts(wb, theme):
                 {"fill": {"none": True}, "border": {"none": True}},
             ],
         })
-        style_chart_common(c1, theme, "🌌 Radial Gauge — Tỷ lệ thuộc lòng")
+        style_chart_common(c1, theme, "🌌 Radial Gauge — Tiến độ hôm nay")
         c1.set_legend({"none": True})
 
         c2 = wb.add_chart({"type": "column", "subtype": "clustered"})
@@ -1787,8 +1790,9 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         h_buf = png_bytes_96dpi(hero_sprite, 265, 265)
         ws.insert_image("B12", "mob_hero.png", {"image_data": h_buf, "x_offset": 105, "y_offset": 10, "x_scale": 1.0, "y_scale": 1.0})
 
-        ws.set_row(19, 28)
-        ws.merge_range("B20:E20", '=IF(C21>=1,"🎉 100% ĂN MỪNG!",IF(C21>=0.85,"👑 90% PHỤ KIỆN",IF(C21>=0.6,"✨ 70% CỔ VŨ",IF(C21>=0.35,"📖 40% ĐỌC THẺ",IF(C21>0,"🐾 20% TỈNH GIẤC","💤 0% NGỦ SAY")))))', fmt["stage_badge"])
+        ws.set_row(19, 30)
+        ws.merge_range("B20:E20", '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.85,"👑 90% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 70% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 40% ĐANG HỌC CHĂM CHỈ",IF(C21>0,"🐾 20% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))', fmt["stage_badge"])
+        ws.conditional_format("B20:E20", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_100"]})
         ws.set_row(20, 28)
         ws.write_string("B21", "Đạt:", fmt["ctrl_label"])
         ws.write_formula("C21", "=IF(D9>0,MIN(1.5,B25/D9),0)", fmt["stage_pct"], 1.0)
@@ -1954,12 +1958,13 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         h_buf = png_bytes_96dpi(hero_sprite, 260, 260)
         ws.insert_image("B11", "hero_pet.png", {"image_data": h_buf, "x_offset": 40, "y_offset": 14, "x_scale": 1.0, "y_scale": 1.0})
 
-    ws.set_row(19, 30)
+    ws.set_row(19, 32)
     ws.merge_range(
         "B20:D20",
-        '=IF(C21>=1,"🎉 100% ĂN MỪNG!",IF(C21>=0.85,"👑 90% ĐỘI PHỤ KIỆN",IF(C21>=0.6,"✨ 70% ĐANG CỔ VŨ",IF(C21>=0.35,"📖 40% ĐỌC THẺ TỪ",IF(C21>0,"🐾 20% TỈNH GIẤC","💤 0% ĐANG NGỦ SAY")))))',
+        '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.85,"👑 90% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 70% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 40% ĐANG HỌC CHĂM CHỈ",IF(C21>0,"🐾 20% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))',
         fmt["stage_badge"],
     )
+    ws.conditional_format("B20:D20", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_100"]})
     ws.set_row(20, 30)
     ws.write_string("B21", "Tiến độ:", fmt["ctrl_label"])
     ws.write_formula("C21", "=IF($J$8>0,MIN(1.5,F11/$J$8),0)", fmt["stage_pct"], 1.0)
