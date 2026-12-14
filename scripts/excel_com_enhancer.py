@@ -136,6 +136,7 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
         ws_guide = wb.Sheets(1)
         ws_dash = wb.Sheets(2)
         ws_vocab = wb.Sheets(3)
+        ws_stats = wb.Sheets(4)
 
         bgr_soft = hex_to_bgr(theme["bg_soft"])
         bgr_act = hex_to_bgr(theme["accent_light"])
@@ -157,12 +158,24 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
         ]
         add_pill_row(ws_dash, "B9:S9", dash_pills, inset=7.0, gap=11.0, max_h=27.0, fsize=10.5)
 
-        # 3. Vocab Row 5 — 2 sleek rounded Flashcard pills (completing all 8 buttons!)
+        # 3. Vocab Row 5 — 2 sleek rounded Flashcard pills
         vocab_pills = [
             {"name": "BTN_HIDE_MEANING", "text": "🙈 Che Nghĩa: TẮT", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnToggleHideMeaning"},
             {"name": "BTN_HIDE_WORD", "text": "🙈 Che Từ: TẮT", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnToggleHideWord"},
         ]
         add_pill_row(ws_vocab, "B5:G5", vocab_pills, inset=6.0, gap=10.0, max_h=28.0, fsize=10.5)
+
+        # 4. Stats Row 5 — 3 sleek rounded Month Navigation pills (auto-saves Dashboard before switching!)
+        stats_pills = [
+            {"name": "BTN_PREV_MONTH", "text": "◀ Tháng trước", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnPrevMonth"},
+            {"name": "BTN_THIS_MONTH", "text": "📅 Tháng này (Tự lưu & nạp)", "weight": 1.35, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnThisMonth"},
+            {"name": "BTN_NEXT_MONTH", "text": "Tháng sau ▶", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnNextMonth"},
+        ]
+        add_pill_row(ws_stats, "B5:K5", stats_pills, inset=8.0, gap=14.0, max_h=27.0, fsize=10.5)
+
+        # Ensure internal _History sheet stays xlSheetVeryHidden (2)
+        if wb.Sheets.Count >= 5:
+            wb.Sheets(5).Visible = 2
 
         # 4. Named Sprite Stack SPR_HERO_S0..S5 directly from Astra's 640x640 transparent PNGs!
         stage_box = ws_dash.Range("B11:D19")
@@ -198,6 +211,7 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
     try:
         ws_guide = wb.Sheets(1)
         ws_dash = wb.Sheets(2)
+        ws_stats = wb.Sheets(4)
 
         bgr_soft = hex_to_bgr(theme["bg_soft"])
         bgr_act = hex_to_bgr(theme["accent_light"])
@@ -210,11 +224,18 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
         off_pills = [
             {"name": "PILL_OFF_1", "text": "✨ Universal Offline", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
             {"name": "PILL_OFF_2", "text": "🎯 Mục tiêu 6–10 ở J8", "weight": 1.06, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_OFF_3", "text": "☑ Tích từ ở cột F", "weight": 1.02, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_OFF_4", "text": "📚 4 Sheet gọn sạch", "weight": 1.02, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_OFF_5", "text": "🐾 Thuần Công Thức", "weight": 1.06, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_OFF_3", "text": "✔ Tích 1-click ở cột F", "weight": 1.06, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_OFF_4", "text": "📚 4 Sheet gọn sạch", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_OFF_5", "text": "🐾 Thuần Công Thức", "weight": 1.04, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
         ]
         add_pill_row(ws_dash, "B9:S9", off_pills, inset=7.0, gap=10.0, max_h=27.0, fsize=10.0)
+
+        off_stats_pills = [
+            {"name": "PILL_ST_1", "text": "📅 Chọn Tháng & Năm tại C4 – E4", "weight": 1.1, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_ST_2", "text": "🔎 Lọc chi tiết Tuần 1–5 tại G4", "weight": 1.1, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
+            {"name": "PILL_ST_3", "text": "📊 Tự tính đúng lịch 5 Tuần & Biểu đồ", "weight": 1.15, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
+        ]
+        add_pill_row(ws_stats, "B5:K5", off_stats_pills, inset=8.0, gap=12.0, max_h=27.0, fsize=10.0)
 
         ws_guide.Activate()
         excel.CalculateFull()

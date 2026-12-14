@@ -661,11 +661,12 @@ def build_vocab_rows(theme: dict, today: date):
     for idx, (word, phon, pos, mean, ex, topic) in enumerate(ordered):
         days_ago, status, rev_cnt = schedule[idx]
         learn_dt = today - timedelta(days=days_ago)
+        norm_pos = "Cụm từ / Idiom" if pos == "Cụm từ" else pos
         rows.append({
             "stt": idx + 1,
             "word": word,
             "phonetic": phon,
-            "pos": pos,
+            "pos": norm_pos,
             "meaning": mean,
             "example": ex,
             "topic": topic,
@@ -674,3 +675,22 @@ def build_vocab_rows(theme: dict, today: date):
             "reviews": rev_cnt,
         })
     return rows
+
+
+def blend_with_white(hex_color: str, alpha: float) -> str:
+    """Blend a hex color with pure white (#FFFFFF) at ratio `alpha` (0..1)."""
+    h = hex_color.strip().lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    mr = int(round(r * alpha + 255 * (1.0 - alpha)))
+    mg = int(round(g * alpha + 255 * (1.0 - alpha)))
+    mb = int(round(b * alpha + 255 * (1.0 - alpha)))
+    return f"#{mr:02X}{mg:02X}{mb:02X}"
+
+
+# Enrich every theme with Sunflower-Garden pastel checkbox tokens:
+#   - check_box:   muted dusty theme pastel for the square checkbox outline (FALSE) & check box fill (TRUE)
+#   - check_bg_on: ultra-soft pastel cell wash (~22% accent on white) when checked (TRUE)
+for _t in THEMES:
+    _t["check_box"] = blend_with_white(_t["accent"], 0.78)
+    _t["check_bg_on"] = blend_with_white(_t["accent"], 0.22)
+    _t["row_checked"] = blend_with_white(_t["accent"], 0.11)

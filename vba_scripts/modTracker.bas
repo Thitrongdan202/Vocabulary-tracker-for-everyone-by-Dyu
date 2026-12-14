@@ -2,14 +2,14 @@ Attribute VB_Name = "modTracker"
 Option Explicit
 
 ' =============================================================================
-' Vocabulary Tracker for Everyone by Dyu -- Unified 4-Sheet Pro Engine (v3.0)
+' Vocabulary Tracker for Everyone by Dyu -- Unified Pro Engine (v4.0)
 ' Works across ALL 10 templates (01-05 Cats & 06-10 Japanese Dogs)
-'   - Strictly 4 sheets ONLY (ZERO _Database, ZERO _Calc tabs!)
-'   - Single Source of Truth: Sheet 3 (Kho Tu Vung)
-'   - Hidden config & Vietnamese UI strings live in Sheet 4 Cols AA:AB
-'   - O(1) <5ms sprite switching via pre-placed named stack SPR_HERO_S0..S5
-'   - Day navigation ([Prev] [Today] [Next]) reads & writes directly to Sheet 3
-'   - Pastel celebration particle shower + mascot bounce + bottom-left toast
+'   - Strictly 4 visible tabs ONLY (Sheet5 `_History` is xlSheetVeryHidden!)
+'   - Native 1-Click Boolean Checkboxes (Excel 365 CellControl + Legacy 1-Click!)
+'   - Dual-Sync Auto-Save & Load: `_History` (xlSheetVeryHidden) + `Kho Tu Vung`
+'   - 1-Click SRS Quick Review (`B30:B35`) + Quick Mastery Dropdown (`Q30:S35`)
+'   - Dynamic Calendar Month/Year/Week Controls (`[Prev Month] [This Month] [Next Month]`)
+'   - Zero-flicker performance guard (`ScreenUpdating`/`EnableEvents`/`xlCalculationManual`)
 ' =============================================================================
 
 Private Const MSO_ROUNDED_RECT As Long = 5
@@ -19,17 +19,20 @@ Private Const MSO_STAR_5 As Long = 92
 Private Const MSO_STAR_4 As Long = 187
 Private Const MSO_FALSE As Long = 0
 Private Const MSO_TRUE As Long = -1
+Private Const XL_CALC_MANUAL As Long = -4135
+Private Const XL_SHEET_VERY_HIDDEN As Long = 2
 
 Private gUndoValid As Boolean
 Private gUndoDate As Date
 Private gUndoTarget As Long
-Private gUndoChecks(1 To 10) As String
+Private gUndoChecks(1 To 10) As Boolean
 Private gUndoWords(1 To 10) As String
 Private gUndoPhons(1 To 10) As String
 Private gUndoMeans(1 To 10) As String
 Private gLastCelebratedDate As Long
 Private gToastDue As Double
 Private gToastActive As Boolean
+Private gBusy As Boolean
 
 ' =============================================================================
 ' SHEET & CONFIG HELPERS (100% PURE ASCII)
@@ -39,11 +42,22 @@ Private Function GetDash() As Worksheet
 End Function
 
 Private Function GetVocab() As Worksheet
-    Set GetVocab = ThisWorkbook.Worksheets(3) ' Sheet 3: Vocab Bank (Single Source)
+    Set GetVocab = ThisWorkbook.Worksheets(3) ' Sheet 3: Vocab Bank
 End Function
 
 Private Function GetStats() As Worksheet
     Set GetStats = ThisWorkbook.Worksheets(4) ' Sheet 4: Stats + Hidden Cfg (Cols AA:AB)
+End Function
+
+Private Function GetHistory() As Worksheet
+    On Error Resume Next
+    Set GetHistory = ThisWorkbook.Worksheets("_History")
+    On Error GoTo 0
+    If GetHistory Is Nothing Then
+        If ThisWorkbook.Worksheets.Count >= 5 Then
+            Set GetHistory = ThisWorkbook.Worksheets(5)
+        End If
+    End If
 End Function
 
 Private Function GetMsg(ByVal rowIdx As Long) As String
@@ -79,21 +93,38 @@ Private Sub WaitSec(ByVal secs As Double)
     Loop While (tNow - t0) < secs
 End Sub
 
-Private Function IsCheckedSymbol(ByVal v As Variant) As Boolean
-    Dim s As String
-    s = Trim$(CStr(v))
-    If s = ChrW(&H2611) Or UCase$(s) = "TRUE" Or s = "1" Or UCase$(s) = "X" Then
-        IsCheckedSymbol = True
+Private Function IsCheckedVal(ByVal v As Variant) As Boolean
+    If IsError(v) Or IsEmpty(v) Then
+        IsCheckedVal = False
+    ElseIf VarType(v) = vbBoolean Then
+        IsCheckedVal = CBool(v)
     Else
-        IsCheckedSymbol = False
+        Dim s As String
+        s = Trim$(CStr(v))
+        If UCase$(s) = "TRUE" Or s = ChrW(&H2611) Or s = ChrW(&H2713) Or s = "1" Or UCase$(s) = "X" Then
+            IsCheckedVal = True
+        Else
+            IsCheckedVal = False
+        End If
     End If
+End Function
+
+Private Function HasNativeCheckbox(ByVal c As Range) As Boolean
+    ' Excel 365 / 2024: CellControl.Type = 2 (xlTypeCheckbox) -> native 1-click already toggles!
+    ' Legacy Excel (2016/2019/2021): CellControl does not exist -> returns False so SelectionChange handles 1-click!
+    On Error Resume Next
+    Dim ct As Long
+    ct = 0
+    ct = c.CellControl.Type
+    HasNativeCheckbox = (ct = 2)
+    On Error GoTo 0
 End Function
 
 Private Function GetDoneCount(ByVal wsDash As Worksheet) As Long
     Dim r As Long, cnt As Long
     cnt = 0
     For r = 16 To 25
-        If IsCheckedSymbol(wsDash.Cells(r, 6).Value2) Then cnt = cnt + 1
+        If IsCheckedVal(wsDash.Cells(r, 6).Value2) Then cnt = cnt + 1
     Next r
     GetDoneCount = cnt
 End Function
@@ -126,14 +157,26 @@ Private Function ComputeStage0to5(ByVal doneCnt As Long, ByVal targetCnt As Long
 End Function
 
 ' =============================================================================
-' WORKBOOK INIT & O(1) SPRITE SYNC (<5ms)
+' WORKBOOK INIT, AUTOSAVE & O(1) SPRITE SYNC (<5ms)
 ' =============================================================================
 Public Sub InitTrackerWorkbook()
     On Error Resume Next
+    Dim wsH As Worksheet
+    Set wsH = GetHistory()
+    If Not wsH Is Nothing Then
+        If wsH.Visible <> XL_SHEET_VERY_HIDDEN Then wsH.Visible = XL_SHEET_VERY_HIDDEN
+    End If
     CleanupAllFX
     SyncPetSprite False
     SyncFXButtonStyle
     SyncFlashcardButtons
+    On Error GoTo 0
+End Sub
+
+Public Sub AutoSaveBeforeWorkbookSave()
+    On Error Resume Next
+    If gBusy Then Exit Sub
+    SaveCurrentDayToHistory GetDash()
     On Error GoTo 0
 End Sub
 
@@ -176,7 +219,7 @@ Private Sub CaptureUndo(ByVal wsDash As Worksheet)
     End If
     gUndoTarget = GetDailyTarget(wsDash)
     For i = 1 To 10
-        gUndoChecks(i) = CStr(wsDash.Cells(15 + i, 6).Value2)
+        gUndoChecks(i) = IsCheckedVal(wsDash.Cells(15 + i, 6).Value2)
         gUndoWords(i) = CStr(wsDash.Cells(15 + i, 7).Value2)
         gUndoPhons(i) = CStr(wsDash.Cells(15 + i, 9).Value2)
         gUndoMeans(i) = CStr(wsDash.Cells(15 + i, 11).Value2)
@@ -191,10 +234,16 @@ Public Sub BtnUndoLast()
         Exit Sub
     End If
     Dim wsDash As Worksheet, i As Long
+    Dim prevCalc As Long
     Set wsDash = GetDash()
-    Application.EnableEvents = False
+
+    gBusy = True
+    prevCalc = Application.Calculation
     Application.ScreenUpdating = False
-    On Error GoTo SafeOut
+    Application.EnableEvents = False
+    Application.Calculation = XL_CALC_MANUAL
+    On Error GoTo Cleanup
+
     wsDash.Range("G8").Value = gUndoDate
     wsDash.Range("J8").Value = gUndoTarget
     For i = 1 To 10
@@ -203,43 +252,93 @@ Public Sub BtnUndoLast()
         wsDash.Cells(15 + i, 9).Value = gUndoPhons(i)
         wsDash.Cells(15 + i, 11).Value = gUndoMeans(i)
     Next i
-    SyncDashboardToVocab wsDash
+    SaveCurrentDayToHistory wsDash
+    Application.Calculation = prevCalc
     Application.Calculate
     SyncPetSprite False
     ShowToast wsDash, GetMsg(15)
-SafeOut:
+
+Cleanup:
+    Application.Calculation = prevCalc
     Application.EnableEvents = True
     Application.ScreenUpdating = True
+    gBusy = False
 End Sub
 
 ' =============================================================================
-' SYNC DIRECTLY WITH SHEET 3 (KHO TU VUNG -- NO _Database NEEDED!)
+' INTERNAL SAVE & LOAD ENGINE (_History xlSheetVeryHidden + Kho Tu Vung)
 ' =============================================================================
-Public Sub SyncDashboardToVocab(ByVal wsDash As Worksheet)
-    Dim wsVoc As Worksheet
-    Dim curDt As Date, i As Long, r As Long, lastRow As Long, foundRow As Long
-    Dim wTxt As String, isDone As Boolean
-    Dim lblMaster As String, lblNew As String
+Private Function FindHistoryRow(ByVal wsH As Worksheet, ByVal dtKey As String) As Long
+    Dim lastR As Long, r As Long
+    lastR = wsH.Cells(wsH.Rows.Count, 1).End(xlUp).Row
+    If lastR < 2 Then
+        FindHistoryRow = 0
+        Exit Function
+    End If
+    For r = 2 To lastR
+        If StrComp(Trim$(CStr(wsH.Cells(r, 1).Value2)), dtKey, vbTextCompare) = 0 Then
+            FindHistoryRow = r
+            Exit Function
+        End If
+    Next r
+    FindHistoryRow = 0
+End Function
 
-    Set wsVoc = GetVocab()
-    lblMaster = GetMsg(24) ' "Thuoc long" in Unicode Vietnamese
-    lblNew = GetMsg(25)    ' "Moi hoc" in Unicode Vietnamese
+Public Sub SaveCurrentDayToHistory(ByVal wsDash As Worksheet)
+    Dim wsH As Worksheet, wsVoc As Worksheet
+    Dim curDt As Date, dtKey As String
+    Dim targetCnt As Long, doneCnt As Long
+    Dim rowIdx As Long, i As Long
+    Dim buf(1 To 1, 1 To 44) As Variant
+    Dim wTxt As String, pTxt As String, mTxt As String, isDone As Boolean
+    Dim lastVoc As Long, r As Long, foundRow As Long
+    Dim lblMaster As String, lblNew As String
 
     If IsDate(wsDash.Range("G8").Value) Then
         curDt = CDate(wsDash.Range("G8").Value)
     Else
         curDt = Date
     End If
+    dtKey = Format$(curDt, "yyyy-mm-dd")
+    targetCnt = GetDailyTarget(wsDash)
+    doneCnt = GetDoneCount(wsDash)
 
-    lastRow = wsVoc.Cells(wsVoc.Rows.Count, 3).End(xlUp).Row
-    If lastRow < 8 Then lastRow = 8
+    ' 1. Bulk-save snapshot into xlSheetVeryHidden `_History` (1 array write <3ms!)
+    Set wsH = GetHistory()
+    If Not wsH Is Nothing Then
+        rowIdx = FindHistoryRow(wsH, dtKey)
+        If rowIdx = 0 Then
+            rowIdx = wsH.Cells(wsH.Rows.Count, 1).End(xlUp).Row + 1
+            If rowIdx < 2 Then rowIdx = 2
+        End If
+        buf(1, 1) = dtKey
+        buf(1, 2) = targetCnt
+        buf(1, 3) = doneCnt
+        buf(1, 4) = IIf(targetCnt > 0, CDbl(doneCnt) / CDbl(targetCnt), 0#)
+        For i = 1 To 10
+            buf(1, 4 + (i - 1) * 4 + 1) = IsCheckedVal(wsDash.Cells(15 + i, 6).Value2)
+            buf(1, 4 + (i - 1) * 4 + 2) = CStr(wsDash.Cells(15 + i, 7).Value2)
+            buf(1, 4 + (i - 1) * 4 + 3) = CStr(wsDash.Cells(15 + i, 9).Value2)
+            buf(1, 4 + (i - 1) * 4 + 4) = CStr(wsDash.Cells(15 + i, 11).Value2)
+        Next i
+        wsH.Range(wsH.Cells(rowIdx, 1), wsH.Cells(rowIdx, 44)).Value = buf
+    End If
+
+    ' 2. Sync every non-empty word directly into Sheet 3 (`Kho Tu Vung`) so ALL charts/stats stay live!
+    Set wsVoc = GetVocab()
+    lblMaster = GetMsg(24) ' Thuoc long
+    lblNew = GetMsg(25)    ' Moi hoc
+    lastVoc = wsVoc.Cells(wsVoc.Rows.Count, 3).End(xlUp).Row
+    If lastVoc < 8 Then lastVoc = 7
 
     For i = 1 To 10
         wTxt = Trim$(CStr(wsDash.Cells(15 + i, 7).Value2))
         If Len(wTxt) > 0 Then
-            isDone = IsCheckedSymbol(wsDash.Cells(15 + i, 6).Value2)
+            pTxt = Trim$(CStr(wsDash.Cells(15 + i, 9).Value2))
+            mTxt = Trim$(CStr(wsDash.Cells(15 + i, 11).Value2))
+            isDone = IsCheckedVal(wsDash.Cells(15 + i, 6).Value2)
             foundRow = 0
-            For r = 8 To lastRow
+            For r = 8 To lastVoc
                 If StrComp(Trim$(CStr(wsVoc.Cells(r, 3).Value2)), wTxt, vbTextCompare) = 0 Then
                     foundRow = r
                     Exit For
@@ -251,31 +350,65 @@ Public Sub SyncDashboardToVocab(ByVal wsDash As Worksheet)
                 If isDone And Val(wsVoc.Cells(foundRow, 11).Value2) < 1 Then
                     wsVoc.Cells(foundRow, 11).Value = 1
                 End If
+            ElseIf lastVoc < 250 Then
+                ' Auto-append brand new word typed on Dashboard into Kho Tu Vung
+                lastVoc = lastVoc + 1
+                wsVoc.Cells(lastVoc, 3).Value = wTxt
+                wsVoc.Cells(lastVoc, 4).Value = pTxt
+                wsVoc.Cells(lastVoc, 5).Value = wsVoc.Cells(8, 5).Value2
+                wsVoc.Cells(lastVoc, 6).Value = mTxt
+                wsVoc.Cells(lastVoc, 8).Value = wsVoc.Cells(8, 8).Value2
+                wsVoc.Cells(lastVoc, 9).Value = curDt
+                wsVoc.Cells(lastVoc, 10).Value = IIf(isDone, lblMaster, lblNew)
+                wsVoc.Cells(lastVoc, 11).Value = IIf(isDone, 1, 0)
             End If
         End If
     Next i
 End Sub
 
-Public Sub LoadDateFromVocab(ByVal wsDash As Worksheet, ByVal targetDt As Date)
-    Dim wsVoc As Worksheet
-    Dim lastRow As Long, r As Long, slot As Long
-    Dim lblMaster As String
-    Dim isMastered As Boolean
+Public Sub LoadDayFromHistory(ByVal wsDash As Worksheet, ByVal targetDt As Date)
+    Dim wsH As Worksheet, wsVoc As Worksheet
+    Dim dtKey As String, rowIdx As Long, i As Long
+    Dim buf As Variant
+    Dim lastVoc As Long, r As Long, slot As Long
+    Dim lblMaster As String, isMastered As Boolean
 
+    dtKey = Format$(targetDt, "yyyy-mm-dd")
+    Set wsH = GetHistory()
+    rowIdx = 0
+    If Not wsH Is Nothing Then rowIdx = FindHistoryRow(wsH, dtKey)
+
+    If rowIdx > 0 Then
+        ' Fast O(1) restore from `_History`!
+        buf = wsH.Range(wsH.Cells(rowIdx, 1), wsH.Cells(rowIdx, 44)).Value
+        If IsNumeric(buf(1, 2)) Then
+            Dim tVal As Long
+            tVal = CLng(buf(1, 2))
+            If tVal >= 6 And tVal <= 10 Then wsDash.Range("J8").Value = tVal
+        End If
+        For i = 1 To 10
+            wsDash.Cells(15 + i, 6).Value = IsCheckedVal(buf(1, 4 + (i - 1) * 4 + 1))
+            wsDash.Cells(15 + i, 7).Value = CStr(buf(1, 4 + (i - 1) * 4 + 2))
+            wsDash.Cells(15 + i, 9).Value = CStr(buf(1, 4 + (i - 1) * 4 + 3))
+            wsDash.Cells(15 + i, 11).Value = CStr(buf(1, 4 + (i - 1) * 4 + 4))
+        Next i
+        Exit Sub
+    End If
+
+    ' Fallback: load words whose Ngay hoc = targetDt directly from `Kho Tu Vung`
     Set wsVoc = GetVocab()
     lblMaster = GetMsg(24)
-    lastRow = wsVoc.Cells(wsVoc.Rows.Count, 3).End(xlUp).Row
-    If lastRow < 8 Then lastRow = 8
+    lastVoc = wsVoc.Cells(wsVoc.Rows.Count, 3).End(xlUp).Row
+    If lastVoc < 8 Then lastVoc = 8
 
     slot = 0
-    ' Pass 1: load words studied on targetDt directly from Kho Tu Vung
-    For r = 8 To lastRow
+    For r = 8 To lastVoc
         If Len(Trim$(CStr(wsVoc.Cells(r, 3).Value2))) > 0 And IsDate(wsVoc.Cells(r, 9).Value) Then
             If CLng(CDate(wsVoc.Cells(r, 9).Value)) = CLng(targetDt) Then
                 slot = slot + 1
                 If slot > 10 Then Exit For
                 isMastered = (StrComp(Trim$(CStr(wsVoc.Cells(r, 10).Value2)), lblMaster, vbTextCompare) = 0)
-                wsDash.Cells(15 + slot, 6).Value = IIf(isMastered, ChrW(&H2611), ChrW(&H2610))
+                wsDash.Cells(15 + slot, 6).Value = isMastered
                 wsDash.Cells(15 + slot, 7).Value = wsVoc.Cells(r, 3).Value2
                 wsDash.Cells(15 + slot, 9).Value = wsVoc.Cells(r, 4).Value2
                 wsDash.Cells(15 + slot, 11).Value = wsVoc.Cells(r, 6).Value2
@@ -283,10 +416,9 @@ Public Sub LoadDateFromVocab(ByVal wsDash As Worksheet, ByVal targetDt As Date)
         End If
     Next r
 
-    ' Pass 2: clear remaining unused slots neatly (unchecked)
     Do While slot < 10
         slot = slot + 1
-        wsDash.Cells(15 + slot, 6).Value = ChrW(&H2610)
+        wsDash.Cells(15 + slot, 6).Value = False
         wsDash.Cells(15 + slot, 7).Value = ""
         wsDash.Cells(15 + slot, 9).Value = ""
         wsDash.Cells(15 + slot, 11).Value = ""
@@ -294,50 +426,227 @@ Public Sub LoadDateFromVocab(ByVal wsDash As Worksheet, ByVal targetDt As Date)
 End Sub
 
 ' =============================================================================
-' DASHBOARD CHECKBOX EVENTS & DAY NAVIGATION
+' 1-CLICK SRS QUICK REVIEW (`B30:B35`) & MASTERY DROPDOWN (`Q30:S35`)
 ' =============================================================================
-Public Sub HandleDashChange(ByVal wsDash As Worksheet, ByVal Target As Range)
-    On Error GoTo SafeOut
-    If Not Intersect(Target, wsDash.Range("F16:F25,J8")) Is Nothing Then
-        Application.EnableEvents = False
-        SyncDashboardToVocab wsDash
-        Application.Calculate
-        SyncPetSprite True
-        Application.EnableEvents = True
-    ElseIf Not Intersect(Target, wsDash.Range("G8")) Is Nothing Then
-        Application.EnableEvents = False
-        If IsDate(wsDash.Range("G8").Value) Then
-            LoadDateFromVocab wsDash, CDate(wsDash.Range("G8").Value)
+Private Sub CompleteSRSRow(ByVal wsDash As Worksheet, ByVal rowNum As Long, ByVal forcedLevel As String)
+    Dim wsVoc As Worksheet
+    Dim wTxt As String, curDt As Date
+    Dim lastVoc As Long, r As Long, foundRow As Long
+    Dim curLvl As String, newLvl As String, revCnt As Long
+    Dim lblMaster As String, lblRev As String, lblNew As String
+    Dim shVocName As String, rankN As Long
+
+    wTxt = Trim$(CStr(wsDash.Cells(rowNum, 3).Value2))
+    If Len(wTxt) = 0 Then
+        wsDash.Cells(rowNum, 2).Value = False
+        Exit Sub
+    End If
+
+    If IsDate(wsDash.Range("G8").Value) Then
+        curDt = CDate(wsDash.Range("G8").Value)
+    Else
+        curDt = Date
+    End If
+
+    Set wsVoc = GetVocab()
+    lblMaster = GetMsg(24)
+    lblNew = GetMsg(25)
+    lblRev = GetMsg(27)
+    lastVoc = wsVoc.Cells(wsVoc.Rows.Count, 3).End(xlUp).Row
+    If lastVoc < 8 Then lastVoc = 8
+
+    foundRow = 0
+    For r = 8 To lastVoc
+        If StrComp(Trim$(CStr(wsVoc.Cells(r, 3).Value2)), wTxt, vbTextCompare) = 0 Then
+            foundRow = r
+            Exit For
         End If
+    Next r
+
+    If foundRow > 0 Then
+        revCnt = CLng(Val(wsVoc.Cells(foundRow, 11).Value2)) + 1
+        curLvl = Trim$(CStr(wsVoc.Cells(foundRow, 10).Value2))
+        If Len(forcedLevel) > 0 Then
+            newLvl = forcedLevel
+        ElseIf StrComp(curLvl, lblNew, vbTextCompare) = 0 Then
+            newLvl = lblRev
+        ElseIf revCnt >= 3 Then
+            newLvl = lblMaster
+        Else
+            newLvl = lblRev
+        End If
+        wsVoc.Cells(foundRow, 10).Value = newLvl
+        wsVoc.Cells(foundRow, 11).Value = revCnt
+        wsVoc.Cells(foundRow, 15).Value = curDt ' Col O: LastReviewDate -> shifts Next Review +1/+3/+7/+14!
+    End If
+
+    ' Always reset SRS check cell to False & keep Q{rowNum} live formula intact!
+    wsDash.Cells(rowNum, 2).Value = False
+    If Len(forcedLevel) > 0 Then
+        shVocName = GetMsg(31)
+        rankN = rowNum - 29
+        wsDash.Cells(rowNum, 17).Formula = "=IFERROR(INDEX('" & shVocName & "'!$J$8:$J$250,MATCH(" & CStr(rankN) & ",'" & shVocName & "'!$N$8:$N$250,0)),"""")"
+    End If
+End Sub
+
+' =============================================================================
+' DASHBOARD EVENTS (SINGLE-CLICK EXCEL 365 + LEGACY EXCEL!)
+' =============================================================================
+Public Sub HandleDashSelectionClick(ByVal wsDash As Worksheet, ByVal Target As Range)
+    ' ONLY toggles on legacy Excel without native CellControl checkboxes!
+    ' On Excel 365/2024, native CellControl already flips TRUE/FALSE on 1 click and fires Worksheet_Change!
+    If gBusy Then Exit Sub
+    If Target.CountLarge > 1 Then Exit Sub
+    If Intersect(Target, wsDash.Range("F16:F25,B30:B35")) Is Nothing Then Exit Sub
+    If HasNativeCheckbox(Target) Then Exit Sub
+
+    HandleLegacyToggleCell wsDash, Target
+End Sub
+
+Public Sub HandleDashDoubleClick(ByVal wsDash As Worksheet, ByVal Target As Range, ByRef Cancel As Boolean)
+    If gBusy Then Exit Sub
+    If Target.CountLarge > 1 Then Exit Sub
+    If Intersect(Target, wsDash.Range("F16:F25,B30:B35")) Is Nothing Then Exit Sub
+    If HasNativeCheckbox(Target) Then Exit Sub
+    Cancel = True
+    HandleLegacyToggleCell wsDash, Target
+End Sub
+
+Private Sub HandleLegacyToggleCell(ByVal wsDash As Worksheet, ByVal Target As Range)
+    Dim prevCalc As Long
+    gBusy = True
+    prevCalc = Application.Calculation
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    Application.Calculation = XL_CALC_MANUAL
+    On Error GoTo Cleanup
+
+    If Not Intersect(Target, wsDash.Range("F16:F25")) Is Nothing Then
+        CaptureUndo wsDash
+        If IsCheckedVal(Target.Value2) Then
+            Target.Value = False
+            gLastCelebratedDate = 0
+        Else
+            Target.Value = True
+        End If
+        SaveCurrentDayToHistory wsDash
+        Application.Calculation = prevCalc
         Application.Calculate
-        SyncPetSprite False
-        Application.EnableEvents = True
+        Application.ScreenUpdating = True
+        SyncPetSprite True
+    ElseIf Not Intersect(Target, wsDash.Range("B30:B35")) Is Nothing Then
+        CompleteSRSRow wsDash, Target.Row, ""
+        Application.Calculation = prevCalc
+        Application.Calculate
+        Application.ScreenUpdating = True
+        ShowToast wsDash, GetMsg(29)
+    End If
+
+Cleanup:
+    Application.Calculation = prevCalc
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    gBusy = False
+End Sub
+
+Public Sub HandleDashChange(ByVal wsDash As Worksheet, ByVal Target As Range)
+    If gBusy Then Exit Sub
+    Dim prevCalc As Long
+    Dim cel As Range, chosenLvl As String
+
+    ' Case 1: Daily 10-word Checklist (F16:F25) or Daily Target (J8) or Edited Word
+    If Not Intersect(Target, wsDash.Range("F16:F25,J8")) Is Nothing Then
+        gBusy = True
+        prevCalc = Application.Calculation
+        Application.ScreenUpdating = False
+        Application.EnableEvents = False
+        Application.Calculation = XL_CALC_MANUAL
+        On Error GoTo Cleanup
+
+        CaptureUndo wsDash
+        For Each cel In Intersect(Target, wsDash.Range("F16:F25"))
+            If Not IsCheckedVal(cel.Value2) Then gLastCelebratedDate = 0
+        Next cel
+        SaveCurrentDayToHistory wsDash
+        Application.Calculation = prevCalc
+        Application.Calculate
+        Application.ScreenUpdating = True
+        SyncPetSprite True
+        GoTo Cleanup
+    End If
+
+    ' Case 2: SRS Quick Review Checkbox (B30:B35)
+    If Not Intersect(Target, wsDash.Range("B30:B35")) Is Nothing Then
+        gBusy = True
+        prevCalc = Application.Calculation
+        Application.ScreenUpdating = False
+        Application.EnableEvents = False
+        Application.Calculation = XL_CALC_MANUAL
+        On Error GoTo Cleanup
+
+        For Each cel In Intersect(Target, wsDash.Range("B30:B35"))
+            If IsCheckedVal(cel.Value2) Then
+                CompleteSRSRow wsDash, cel.Row, ""
+            End If
+        Next cel
+        Application.Calculation = prevCalc
+        Application.Calculate
+        Application.ScreenUpdating = True
+        ShowToast wsDash, GetMsg(29)
+        GoTo Cleanup
+    End If
+
+    ' Case 3: SRS Quick Mastery Dropdown (Q30:S35)
+    If Not Intersect(Target, wsDash.Range("Q30:S35")) Is Nothing Then
+        gBusy = True
+        prevCalc = Application.Calculation
+        Application.ScreenUpdating = False
+        Application.EnableEvents = False
+        Application.Calculation = XL_CALC_MANUAL
+        On Error GoTo Cleanup
+
+        Set cel = Intersect(Target, wsDash.Range("Q30:S35")).Cells(1, 1)
+        chosenLvl = Trim$(CStr(cel.Value2))
+        If Len(chosenLvl) > 0 Then
+            CompleteSRSRow wsDash, cel.Row, chosenLvl
+            Application.Calculation = prevCalc
+            Application.Calculate
+            Application.ScreenUpdating = True
+            ShowToast wsDash, GetMsg(29)
+        End If
+        GoTo Cleanup
+    End If
+
+    ' Case 4: User manually changed Dashboard Date cell (G8)
+    If Not Intersect(Target, wsDash.Range("G8")) Is Nothing Then
+        If IsDate(wsDash.Range("G8").Value) Then
+            gBusy = True
+            prevCalc = Application.Calculation
+            Application.ScreenUpdating = False
+            Application.EnableEvents = False
+            Application.Calculation = XL_CALC_MANUAL
+            On Error GoTo Cleanup
+
+            LoadDayFromHistory wsDash, CDate(wsDash.Range("G8").Value)
+            gLastCelebratedDate = 0
+            Application.Calculation = prevCalc
+            Application.Calculate
+            SyncPetSprite False
+            GoTo Cleanup
+        End If
     End If
     Exit Sub
-SafeOut:
+
+Cleanup:
+    Application.Calculation = prevCalc
     Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    gBusy = False
 End Sub
 
-Public Sub HandleDashClickCheck(ByVal wsDash As Worksheet, ByVal Target As Range)
-    On Error GoTo SafeOut
-    If Target.CountLarge > 1 Then Exit Sub
-    If Intersect(Target, wsDash.Range("F16:F25")) Is Nothing Then Exit Sub
-
-    CaptureUndo wsDash
-    Application.EnableEvents = False
-    If IsCheckedSymbol(Target.Value2) Then
-        Target.Value = ChrW(&H2610)
-        gLastCelebratedDate = 0
-    Else
-        Target.Value = ChrW(&H2611)
-    End If
-    SyncDashboardToVocab wsDash
-    Application.Calculate
-    SyncPetSprite True
-SafeOut:
-    Application.EnableEvents = True
-End Sub
-
+' =============================================================================
+' DAY NAVIGATION BUTTONS (AUTO-SAVE CURRENT DAY -> LOAD TARGET DAY SMOOTHLY!)
+' =============================================================================
 Public Sub BtnPrevDay()
     NavigateDay -1
 End Sub
@@ -363,24 +672,131 @@ End Sub
 
 Private Sub NavigateToDate(ByVal newDt As Date)
     Dim wsDash As Worksheet
+    Dim prevCalc As Long
     Set wsDash = GetDash()
 
     CaptureUndo wsDash
-    Application.EnableEvents = False
+    gBusy = True
+    prevCalc = Application.Calculation
     Application.ScreenUpdating = False
-    On Error GoTo SafeOut
+    Application.EnableEvents = False
+    Application.Calculation = XL_CALC_MANUAL
+    On Error GoTo Cleanup
 
-    SyncDashboardToVocab wsDash
+    ' 1. Auto-save current Dashboard day cleanly before leaving
+    SaveCurrentDayToHistory wsDash
+    ' 2. Switch Date & load target day from _History (or Kho Tu Vung fallback)
     wsDash.Range("G8").Value = newDt
-    LoadDateFromVocab wsDash, newDt
+    LoadDayFromHistory wsDash, newDt
     gLastCelebratedDate = 0
+
+    Application.Calculation = prevCalc
     Application.Calculate
     SyncPetSprite False
+    Application.ScreenUpdating = True
     ShowToast wsDash, GetMsg(11) & " " & Format$(newDt, "dd/mm/yyyy")
 
-SafeOut:
+Cleanup:
+    Application.Calculation = prevCalc
     Application.EnableEvents = True
     Application.ScreenUpdating = True
+    gBusy = False
+End Sub
+
+' =============================================================================
+' STATS SHEET (MONTHLY / YEARLY / WEEKLY CONTROLS & SMOOTH SWITCHING!)
+' =============================================================================
+Public Sub HandleStatsChange(ByVal wsSt As Worksheet, ByVal Target As Range)
+    If gBusy Then Exit Sub
+    If Intersect(Target, wsSt.Range("C4,E4,G4")) Is Nothing Then Exit Sub
+    Dim prevCalc As Long
+    gBusy = True
+    prevCalc = Application.Calculation
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    On Error GoTo Cleanup
+
+    SaveCurrentDayToHistory GetDash()
+    Application.Calculate
+
+Cleanup:
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    gBusy = False
+End Sub
+
+Public Sub BtnPrevMonth()
+    ShiftStatsMonth -1
+End Sub
+
+Public Sub BtnThisMonth()
+    Dim wsSt As Worksheet, prevCalc As Long
+    Set wsSt = GetStats()
+    gBusy = True
+    prevCalc = Application.Calculation
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    Application.Calculation = XL_CALC_MANUAL
+    On Error GoTo Cleanup
+
+    SaveCurrentDayToHistory GetDash()
+    wsSt.Range("C4").Value = Month(Date)
+    wsSt.Range("E4").Value = Year(Date)
+    wsSt.Range("G4").Value = GetMsg(28) ' "Ca thang"
+    Application.Calculation = prevCalc
+    Application.Calculate
+    Application.ScreenUpdating = True
+    ShowToast wsSt, GetMsg(30) & " " & Format$(Month(Date), "00") & "/" & CStr(Year(Date))
+
+Cleanup:
+    Application.Calculation = prevCalc
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    gBusy = False
+End Sub
+
+Public Sub BtnNextMonth()
+    ShiftStatsMonth 1
+End Sub
+
+Private Sub ShiftStatsMonth(ByVal deltaM As Long)
+    Dim wsSt As Worksheet, m As Long, y As Long, prevCalc As Long
+    Set wsSt = GetStats()
+
+    m = CLng(Val(wsSt.Range("C4").Value2))
+    y = CLng(Val(wsSt.Range("E4").Value2))
+    If m < 1 Or m > 12 Then m = Month(Date)
+    If y < 2020 Or y > 2099 Then y = Year(Date)
+
+    m = m + deltaM
+    If m < 1 Then
+        m = 12
+        y = y - 1
+    ElseIf m > 12 Then
+        m = 1
+        y = y + 1
+    End If
+
+    gBusy = True
+    prevCalc = Application.Calculation
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    Application.Calculation = XL_CALC_MANUAL
+    On Error GoTo Cleanup
+
+    SaveCurrentDayToHistory GetDash()
+    wsSt.Range("C4").Value = m
+    wsSt.Range("E4").Value = y
+    Application.Calculation = prevCalc
+    Application.Calculate
+    Application.ScreenUpdating = True
+    ShowToast wsSt, GetMsg(30) & " " & Format$(m, "00") & "/" & CStr(y)
+
+Cleanup:
+    Application.Calculation = prevCalc
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    gBusy = False
 End Sub
 
 ' =============================================================================

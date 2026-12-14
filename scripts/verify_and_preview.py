@@ -87,25 +87,39 @@ def main():
                 wb = excel.Workbooks.Open(str(fpath), ReadOnly=True)
                 excel.CalculateFull()
 
-                sheet_names = [wb.Sheets(i).Name for i in range(1, wb.Sheets.Count + 1)]
-                assert len(sheet_names) == 4, f"Expected STRICTLY 4 sheets, got {len(sheet_names)}: {sheet_names}"
-                assert "Hướng Dẫn" in sheet_names[0], f"Sheet 1 must be Hướng Dẫn, got {sheet_names[0]}"
-                assert "Dashboard" in sheet_names[1], f"Sheet 2 must be Dashboard, got {sheet_names[1]}"
-                assert "Kho Từ Vựng" in sheet_names[2], f"Sheet 3 must be Kho Từ Vựng, got {sheet_names[2]}"
-                assert "Thống Kê" in sheet_names[3], f"Sheet 4 must be Thống Kê, got {sheet_names[3]}"
-                for sn in sheet_names:
+                vis_names = [wb.Sheets(i).Name for i in range(1, wb.Sheets.Count + 1) if wb.Sheets(i).Visible == -1]
+                assert len(vis_names) == 4, f"Expected STRICTLY 4 visible sheets, got {len(vis_names)}: {vis_names}"
+                assert "Hướng Dẫn" in vis_names[0], f"Sheet 1 must be Hướng Dẫn, got {vis_names[0]}"
+                assert "Dashboard" in vis_names[1], f"Sheet 2 must be Dashboard, got {vis_names[1]}"
+                assert "Kho Từ Vựng" in vis_names[2], f"Sheet 3 must be Kho Từ Vựng, got {vis_names[2]}"
+                assert "Thống Kê" in vis_names[3], f"Sheet 4 must be Thống Kê, got {vis_names[3]}"
+                for i in range(1, wb.Sheets.Count + 1):
+                    sn = wb.Sheets(i).Name
                     assert "_Database" not in sn and "_Calc" not in sn, f"Forbidden tab found: {sn}"
+                if ext == "xlsm":
+                    assert wb.Sheets.Count == 5 and wb.Sheets(5).Name == "_History" and wb.Sheets(5).Visible == 2, f"_History must be xlSheetVeryHidden in {fpath.name}"
+                else:
+                    assert wb.Sheets.Count == 4, f"Expected strictly 4 sheets in {fpath.name}, got {wb.Sheets.Count}"
+
+                # Verify native Excel CellControl checkbox (Type == 2) & ZERO dropdown arrow on checkbox cells!
+                ws_dash_chk = wb.Sheets(2)
+                chk_cell = ws_dash_chk.Range("B34") if folder == "mobile_portrait_sheets" else ws_dash_chk.Range("F16")
+                assert chk_cell.CellControl.Type == 2, f"Expected native CellControl checkbox (2) at {chk_cell.Address} in {fpath.name}"
 
                 if ext == "xlsm":
                     assert wb.HasVBProject, f"Missing VBProject in {fpath.name}"
                     ws_dash = wb.Sheets(2)
                     ws_voc = wb.Sheets(3)
+                    ws_st = wb.Sheets(4)
                     d_shps = {ws_dash.Shapes(k).Name for k in range(1, ws_dash.Shapes.Count + 1)}
                     v_shps = {ws_voc.Shapes(k).Name for k in range(1, ws_voc.Shapes.Count + 1)}
+                    s_shps = {ws_st.Shapes(k).Name for k in range(1, ws_st.Shapes.Count + 1)}
                     for req in ["BTN_PREV_DAY", "BTN_TODAY", "BTN_NEXT_DAY", "BTN_FX_TOGGLE", "BTN_UNDO", "BTN_DEMO_FX", "SPR_HERO_S0", "SPR_HERO_S5"]:
                         assert req in d_shps, f"Missing shape {req} in {fpath.name}"
                     for req in ["BTN_HIDE_MEANING", "BTN_HIDE_WORD"]:
                         assert req in v_shps, f"Missing shape {req} in {fpath.name}"
+                    for req in ["BTN_PREV_MONTH", "BTN_THIS_MONTH", "BTN_NEXT_MONTH"]:
+                        assert req in s_shps, f"Missing shape {req} in {fpath.name}"
 
                 wb_errs = []
                 for i in range(1, wb.Sheets.Count + 1):
@@ -138,7 +152,7 @@ def main():
                     if theme["num"] == 1:
                         gsz = capture_range_png(wb.Sheets(1), "A1:O44", PREVIEWS / "00_Guide_and_VietQR_preview.png")
                         vsz = capture_range_png(wb.Sheets(3), "A1:M26", PREVIEWS / "00_Vocab_Flashcard_preview.png")
-                        ssz = capture_range_png(wb.Sheets(4), "A1:L30", PREVIEWS / "00_Stats_Weekly_preview.png")
+                        ssz = capture_range_png(wb.Sheets(4), "A1:L31", PREVIEWS / "00_Stats_Weekly_preview.png")
                         print(f"     -> Supporting Previews: Guide{gsz}, Vocab{vsz}, Stats{ssz}")
                     if theme["num"] == 6:
                         gsz6 = capture_range_png(wb.Sheets(1), "A1:O43", PREVIEWS / "06_Sakura_Guide_preview.png")

@@ -9,7 +9,7 @@
 [![Templates](https://img.shields.io/badge/Templates-10%20Ch%E1%BB%A7%20%C4%90%E1%BB%81%20%C3%97%204%20Bi%E1%BA%BFn%20Th%E1%BB%83-5A9B67?style=for-the-badge)](#-chọn-phiên-bản-phù-hợp-với-bạn--tải-về)
 [![4 Sheets Clean](https://img.shields.io/badge/C%E1%BA%A5u%20Tr%C3%BAc-4%20Sheet%20G%E1%BB%8Dn%20S%E1%BA%A1ch-7E6BC4?style=for-the-badge)](#-cấu-trúc-4-sheet-gọn-sạch-không-_database)
 
-*Thiết kế đồng nhất theo khung Master Layout chuẩn mực với **tranh phong cảnh anime sắc nét**, **60 sprite mèo/chó chibi 640×640 độ phân giải cao**, **ô tích pastel đồng tông kiểu Habit Tracker**, **8 nút bo tròn pastel**, **4 sheet gọn sạch (bỏ hẳn `_Database`)** và hiệu ứng ăn mừng 100% siêu dễ thương!*
+*Thiết kế đồng nhất theo khung Master Layout chuẩn mực với **tranh phong cảnh anime sắc nét**, **60 sprite mèo/chó chibi 640×640 độ phân giải cao**, **ô tích Native Checkbox 1-click chuẩn pastel dịu kiểu Habit Tracker (không mũi tên dropdown)**, **11 nút bo tròn pastel**, **4 sheet hiển thị gọn sạch** và hiệu ứng ăn mừng 100% + tự lưu/nạp dữ liệu mượt mà!*
 
 </div>
 
@@ -63,11 +63,11 @@
 
 </div>
 
-Mỗi file trong cả **40 workbook** chỉ gồm đúng **4 sheet gọn nhẹ** (loại bỏ hoàn toàn sheet `_Database` để file nhẹ, dễ tải và thuận tiện tự quản lý dữ liệu trên cả Excel lẫn Google Sheets Mobile/Desktop):
+Mỗi file trong cả **40 workbook** hiển thị đúng **4 sheet gọn sạch** (không để lộ tab `_Database` thừa; riêng bản `.xlsm` có sheet hệ thống `_History` ẩn sâu `xlSheetVeryHidden` để tự lưu & nạp tức thì từng ngày/tháng):
 1. **`📖 Hướng Dẫn`** *(luôn đặt đầu tiên #1)*: Banner phong cảnh sắc nét + 4 thẻ hướng dẫn ngắn gọn + dải 6 khoảnh khắc tiến hóa của bé mèo/cún + thẻ VietQR Monster.
-2. **`🐱/🐶 Dashboard`**: Thanh **8 nút bo tròn pastel** (`◀ Hôm qua`, `📅 Hôm nay`, `Ngày mai ▶`, `✨ FX: BẬT`, `↩ Undo`, `🎉 Thử Ăn Mừng` cùng 2 nút Flashcard bên Kho Từ Vựng), 5 thẻ KPI tương phản cao, khung tiến hóa 6 mốc & ăn mừng 100%, bảng tích **6–10 từ hôm nay với ô checkbox pastel đồng tông**, bảng **Từ cần ôn SRS hôm nay** và cụm 3 biểu đồ đặc trưng.
-3. **`📚 Kho Từ Vựng`** *(Nguồn dữ liệu trung tâm duy nhất)*: Có sẵn **40 từ vựng mẫu** đa ngoại ngữ *(IELTS / HSK / JLPT / Giao tiếp)*, tự tính ngày ôn **Spaced Repetition (`+1 / +3 / +7 / +14` ngày)** và chế độ **Flashcard `Che Nghĩa` / `Che Từ`**.
-4. **`📊 Thống Kê Tuần & Tháng`**: 5 thẻ tổng quan tháng, bảng 5 tuần & xếp hạng chăm chỉ (`Rank S / A / B / C`), 6 **Huy hiệu mở khóa** (`☑ Đã mở khóa` gọn 1 dòng), thang xếp hạng và biểu đồ tiến độ 5 tuần — tất cả tính trực tiếp từ `📚 Kho Từ Vựng`!
+2. **`🐱/🐶 Dashboard`**: Thanh nút bo tròn pastel (`◀ Hôm qua`, `📅 Hôm nay`, `Ngày mai ▶`, `✨ FX: BẬT`, `↩ Undo`, `🎉 Thử Ăn Mừng`), 5 thẻ KPI tương phản cao, khung tiến hóa 6 mốc & ăn mừng 100%, **bảng tích 6–10 từ hôm nay với Native Checkbox 1-click chuẩn màu pastel dịu (không mũi tên dropdown)**, bảng **Từ cần ôn SRS hôm nay** có **ô tích 1-click `Đã ôn` + dropdown `Mức nhớ`** tự đồng bộ ngược về Kho Từ Vựng, và cụm 3 biểu đồ đặc trưng.
+3. **`📚 Kho Từ Vựng`** *(Nguồn dữ liệu trung tâm)*: Có sẵn **40 từ vựng mẫu** đa ngoại ngữ *(IELTS / HSK / JLPT / Giao tiếp)*, **dropdown chuẩn hóa** cho `Từ loại` (6 nhóm), `Chủ đề` (8 nhóm), `Mức độ nhớ` (3 mức) với màu pastel đồng tông, tự tính lịch **Spaced Repetition (`+1 / +3 / +7 / +14` ngày)** và 2 nút **Flashcard `Che Nghĩa` / `Che Từ`**.
+4. **`📊 Thống Kê Tuần & Tháng`**: Thanh chọn động **Tháng / Năm / Lọc Tuần** kèm 3 nút bo tròn `[ ◀ Tháng trước ] • [ 📅 Tháng này ] • [ Tháng sau ▶ ]` (tự động Save & Load mượt mà), 5 thẻ KPI theo kỳ, **bảng 5 tuần tính đúng lịch ngày thực tế của tháng đang chọn** & xếp hạng `Rank S / A / B / C`, 6 **Huy hiệu mở khóa** (`★ Đã mở khóa` gọn 1 dòng) và biểu đồ 5 tuần động!
 
 ---
 
@@ -75,10 +75,10 @@ Mỗi file trong cả **40 workbook** chỉ gồm đúng **4 sheet gọn nhẹ**
 
 | Phiên Bản | Thư Mục & Định Dạng | Dành Cho Ai? | Tính Năng Nổi Bật |
 | :--- | :--- | :--- | :--- |
-| **1. Excel Pro Macro** | `templates/pro_macro/` (`.xlsm`) | Excel Desktop (hỗ trợ VBA) | Đủ 8 nút bo tròn pastel, tích từ đổi ảnh mèo/chó tức thì `<5ms`, hoạt ảnh hạt ăn mừng 100%, chuyển ngày đồng bộ trực tiếp vào `📚 Kho Từ Vựng` & Undo! |
-| **2. Excel Universal Offline** | `templates/excel_universal_offline/` (`.xlsx`) | Mọi bản Excel Windows / Mac | 100% thuần công thức chuẩn & Conditional Formatting, ô tích pastel mượt mà, chạy offline không báo bảo mật Macro. |
-| **3. Google Sheets Edition** | `templates/google_sheets_edition/` (`.xlsx`) | Google Sheets Desktop | Tối ưu import lên Google Drive, chỉ gồm 4 sheet gọn sạch sẵn sàng gắn script riêng (kèm [`GoogleAppsScript_SaveHistory.gs`](./vba_scripts/GoogleAppsScript_SaveHistory.gs)). |
-| **4. Mobile Portrait Sheets** | `templates/mobile_portrait_sheets/` (`.xlsx`) | Điện thoại & iPad (Google Sheets App) | Bố cục 1 cột dọc bo tròn, font chữ to rõ (`12–22pt`), tích 6–10 từ/ngày bằng 1 tay siêu mượt. |
+| **1. Excel Pro Macro** | `templates/pro_macro/` (`.xlsm`) | Excel Desktop (hỗ trợ VBA) | **11 nút bo tròn pastel**, **Native 1-click Checkbox** (tương thích cả Excel 365 & Excel cũ), 1-click `Đã ôn` SRS, **tự động Save & Load** khi chuyển Ngày/Tháng cực mượt, `<5ms` đổi ảnh mèo/cún & hoạt ảnh ăn mừng 100%! |
+| **2. Excel Universal Offline** | `templates/excel_universal_offline/` (`.xlsx`) | Mọi bản Excel Windows / Mac | 100% công thức chuẩn, **Native 1-click Checkbox** & thanh lọc Tháng/Năm/Tuần động, chạy offline không báo bảo mật Macro. |
+| **3. Google Sheets Edition** | `templates/google_sheets_edition/` (`.xlsx`) | Google Sheets Desktop | Tối ưu import lên Google Drive với **Native Checkbox 1-chạm**, đúng 4 sheet gọn sạch (kèm [`GoogleAppsScript_SaveHistory.gs`](./vba_scripts/GoogleAppsScript_SaveHistory.gs)). |
+| **4. Mobile Portrait Sheets** | `templates/mobile_portrait_sheets/` (`.xlsx`) | Điện thoại & iPad (Google Sheets App) | Bố cục 1 cột dọc bo tròn, font chữ to rõ (`12–22pt`), **Checkbox 1-chạm** tích 6–10 từ/ngày bằng 1 tay siêu mượt. |
 
 ### 🔗 Tải nhanh toàn bộ 10 bộ template (40 file)
 

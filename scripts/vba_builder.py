@@ -414,9 +414,9 @@ def write_cfb(entries: list, out_path: Path):
 
 
 def compile_vba_project(vba_dir: Path, out_bin: Path, sheet_codenames=None):
-    """Compile ThisWorkbook, Sheet1..Sheet4 (strictly 4 sheets!), and modTracker into vbaProject.bin."""
+    """Compile ThisWorkbook, Sheet1..Sheet5 (4 visible + Sheet5 _History xlSheetVeryHidden), and modTracker."""
     if sheet_codenames is None:
-        sheet_codenames = ["Sheet1", "Sheet2", "Sheet3", "Sheet4"]
+        sheet_codenames = ["Sheet1", "Sheet2", "Sheet3", "Sheet4", "Sheet5"]
 
     mod_src = (vba_dir / "modTracker.bas").read_text(encoding="utf-8")
 
@@ -439,6 +439,11 @@ def compile_vba_project(vba_dir: Path, out_bin: Path, sheet_codenames=None):
         "    modTracker.InitTrackerWorkbook\r\n"
         "    On Error GoTo 0\r\n"
         "End Sub\r\n\r\n"
+        "Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)\r\n"
+        "    On Error Resume Next\r\n"
+        "    modTracker.AutoSaveBeforeWorkbookSave\r\n"
+        "    On Error GoTo 0\r\n"
+        "End Sub\r\n\r\n"
         "Private Sub Workbook_BeforeClose(Cancel As Boolean)\r\n"
         "    On Error Resume Next\r\n"
         "    modTracker.CleanupAllFX\r\n"
@@ -451,11 +456,18 @@ def compile_vba_project(vba_dir: Path, out_bin: Path, sheet_codenames=None):
         "Private Sub Worksheet_Change(ByVal Target As Range)\r\n"
         "    modTracker.HandleDashChange Me, Target\r\n"
         "End Sub\r\n\r\n"
+        "Private Sub Worksheet_SelectionChange(ByVal Target As Range)\r\n"
+        "    modTracker.HandleDashSelectionClick Me, Target\r\n"
+        "End Sub\r\n\r\n"
         "Private Sub Worksheet_BeforeDoubleClick(ByVal Target As Range, Cancel As Boolean)\r\n"
-        '    If Not Intersect(Target, Me.Range("F16:F25")) Is Nothing Then\r\n'
-        "        Cancel = True\r\n"
-        "        modTracker.HandleDashClickCheck Me, Target\r\n"
-        "    End If\r\n"
+        "    modTracker.HandleDashDoubleClick Me, Target, Cancel\r\n"
+        "End Sub\r\n"
+    )
+
+    stats_events_body = (
+        "Option Explicit\r\n\r\n"
+        "Private Sub Worksheet_Change(ByVal Target As Range)\r\n"
+        "    modTracker.HandleStatsChange Me, Target\r\n"
         "End Sub\r\n"
     )
 
@@ -463,7 +475,12 @@ def compile_vba_project(vba_dir: Path, out_bin: Path, sheet_codenames=None):
         {"name": "ThisWorkbook", "stream_name": "ThisWorkbook", "mod_type": "doc", "src": wb_stream_src},
     ]
     for sc in sheet_codenames:
-        extra = dash_events_body if sc == "Sheet2" else ""
+        if sc == "Sheet2":
+            extra = dash_events_body
+        elif sc == "Sheet4":
+            extra = stats_events_body
+        else:
+            extra = ""
         stub = (
             f'Attribute VB_Name = "{sc}"\r\n'
             'Attribute VB_Base = "0{00020820-0000-0000-C000-000000000046}"\r\n'

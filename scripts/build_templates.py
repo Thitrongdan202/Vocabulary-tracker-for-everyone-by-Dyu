@@ -313,13 +313,13 @@ def make_formats(wb, theme, is_mobile=False):
             valign="vcenter",
             text_wrap=True,
         ),
-        # HABIT TRACKER STYLE PASTEL CHECKBOX (Unchecked base: cream-white bg + soft theme pastel ☐!)
+        # SUNFLOWER-GARDEN NATIVE 1-CLICK PASTEL CHECKBOX (Unchecked FALSE: pure #FFFFFF + soft theme pastel square outline!)
         "tbl_check": f(
-            font_name="Segoe UI Symbol",
-            font_size=17 if is_mobile else 15,
+            font_name=FONT_BODY,
+            font_size=14 if is_mobile else 12,
             bold=True,
-            font_color=t["unchecked_sym"],
-            bg_color="#FFFDF9",
+            font_color=t["check_box"],
+            bg_color="#FFFFFF",
             border=1,
             border_color=t["border"],
             align="center",
@@ -434,27 +434,30 @@ def make_formats(wb, theme, is_mobile=False):
             align="center",
             text_wrap=True,
         ),
-        # Conditional formatting styles
+        # Conditional formatting styles (Harmonized theme-pastel palette — zero harsh green/black!)
         "cf_hide_white": wb.add_format({"font_color": "#FFFFFF", "bg_color": "#FFFFFF"}),
-        "cf_new": wb.add_format({"bg_color": "#FFE4EC", "font_color": "#B83B64", "bold": True}),
-        "cf_review": wb.add_format({"bg_color": "#FFF2CC", "font_color": "#9C6500", "bold": True}),
-        "cf_master": wb.add_format({"bg_color": "#DFF5E3", "font_color": "#266B36", "bold": True}),
-        "cf_due": wb.add_format({"bg_color": "#FFE6E6", "font_color": "#B83232", "bold": True}),
+        "cf_new": wb.add_format({"bg_color": "#FFEAF0", "font_color": "#B54068", "bold": True}),
+        "cf_review": wb.add_format({"bg_color": "#FFF4D4", "font_color": "#9A6310", "bold": True}),
+        "cf_master": wb.add_format({"bg_color": t["accent_light"], "font_color": t["accent_dark"], "bold": True}),
+        "cf_upcoming": wb.add_format({"bg_color": t["bg_soft"], "font_color": t["text_muted"], "bold": True}),
+        "cf_due": wb.add_format({"bg_color": "#FFE5E5", "font_color": "#B53838", "bold": True}),
         "cf_rank_s": wb.add_format({"bg_color": "#FFF0B3", "font_color": "#996500", "bold": True}),
-        "cf_rank_a": wb.add_format({"bg_color": "#DFF5E3", "font_color": "#266B36", "bold": True}),
+        "cf_rank_a": wb.add_format({"bg_color": t["accent_light"], "font_color": t["accent_dark"], "bold": True}),
         "cf_rank_b": wb.add_format({"bg_color": "#E0F0FF", "font_color": "#245C8A", "bold": True}),
         "cf_rank_c": wb.add_format({"bg_color": "#FCE8DC", "font_color": "#9E4B24", "bold": True}),
-        "cf_unlocked": wb.add_format({"bg_color": "#DFF5E3", "font_color": "#236634", "bold": True}),
-        "cf_locked": wb.add_format({"bg_color": "#F2F2F2", "font_color": "#7A7A7A"}),
+        "cf_unlocked": wb.add_format({"bg_color": t["accent_light"], "font_color": t["accent_dark"], "bold": True}),
+        "cf_locked": wb.add_format({"bg_color": "#F5F2F3", "font_color": "#8A7E82"}),
         "cf_stage_on": wb.add_format({"bg_color": t["accent_light"], "font_color": t["accent_dark"], "bold": True}),
         "cf_pill_on": wb.add_format({"bg_color": t["accent"], "font_color": "#FFFFFF", "bold": True}),
-        # HABIT TRACKER PASTEL CHECKBOX: Checked = rich medium theme pastel fill + crisp white ☑!
-        "cf_check_on": wb.add_format({"bg_color": t["accent"], "font_color": "#FFFFFF", "bold": True}),
-        # Checked vocabulary row = ultra-soft theme pastel tint!
+        # SUNFLOWER-GARDEN CHECKED CHECKBOX: ultra-soft pastel cell wash + medium theme accent checkbox square (white tick)!
+        "cf_check_on": wb.add_format({"bg_color": t["check_bg_on"], "font_color": t["accent"], "bold": True}),
+        # Checked vocabulary row = airy ultra-soft theme pastel wash!
         "cf_row_on": wb.add_format({"bg_color": t["row_checked"]}),
-        # Harmonized theme pastel status badge for 'Đã thuộc'!
+        # Highlight selected week row on Stats sheet!
+        "cf_week_hl": wb.add_format({"bg_color": t["check_bg_on"], "font_color": t["accent_dark"], "bold": True}),
+        # Harmonized theme pastel status badges!
         "cf_status_done": wb.add_format({"bg_color": t["accent_light"], "font_color": t["accent_dark"], "bold": True}),
-        "cf_status_todo": wb.add_format({"bg_color": "#FFF8E6", "font_color": "#8F6218", "bold": True}),
+        "cf_status_todo": wb.add_format({"bg_color": "#FFF6DF", "font_color": "#946214", "bold": True}),
         # Hidden calc helper plain format
         "calc_cell": wb.add_format({"font_name": FONT_BODY, "font_size": 9, "align": "center"}),
         "calc_pct": wb.add_format({"font_name": FONT_BODY, "font_size": 9, "align": "center", "num_format": "0%"}),
@@ -480,26 +483,26 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
     edition_notes = {
         "pro_macro": (
             "Excel Pro Macro (.xlsm)",
-            f"• Nhấn 'Enable Content' khi mở lần đầu để bật bộ 8 nút bo tròn pastel & hiệu ứng ăn mừng.\n"
-            f"• Trên {sh_dash}: tích ☑ (hoặc double-click) từng từ — {pet} tiến hóa qua 6 mốc tức thì (<5ms)!\n"
+            f"• Nhấn 'Enable Content' khi mở lần đầu để bật bộ nút bo tròn pastel, 1-click tích từ & tự lưu lịch sử.\n"
+            f"• Trên {sh_dash}: nhấn 1 click vào ô tích để hoàn thành từ — {pet} tiến hóa qua 6 mốc tức thì (<5ms)!\n"
             f"• Chạm 100% mục tiêu (6–10 từ/ngày) -> {pet} ăn mừng cùng mưa hạt pastel lung linh!\n"
-            f"• Bấm [Hôm qua] / [Hôm nay] / [Ngày mai] để tự đồng bộ trực tiếp theo Ngày học trên Kho Từ Vựng."
+            f"• Chuyển [Hôm qua]/[Hôm nay]/[Ngày mai] & [Tháng trước]/[Tháng này]/[Tháng sau] tự động Save & Load mượt mà!"
         ),
         "excel_universal_offline": (
             "Excel Universal Offline (.xlsx)",
-            f"• 100% công thức chuẩn & Conditional Formatting — tương thích mọi bản Excel Windows/Mac cũ & mới.\n"
-            f"• Không cần Macro, mở dùng offline ngay không hiện cảnh báo bảo mật.\n"
-            f"• Chọn ☑ tại cột Tích trên {sh_dash} để cập nhật tiến độ, Donut và 6 mốc lớn lên của {pet}!"
+            f"• 100% công thức chuẩn & Native Checkbox 1-click — tương thích Excel Windows/Mac, không cần Macro.\n"
+            f"• Nhấn 1 click vào ô Checkbox cột F trên {sh_dash} (hoặc phím Space) để cập nhật Donut & 6 mốc của {pet}.\n"
+            f"• Trên 📊 Thống Kê Tuần & Tháng: chọn Tháng / Năm / Tuần để xem lịch sử động theo đúng lịch tháng!"
         ),
         "google_sheets_edition": (
             "Google Sheets Edition (.xlsx)",
             f"• Tải lên Google Drive -> Mở bằng Google Trang tính (Google Sheets Desktop).\n"
-            f"• Chỉ gồm đúng 4 sheet gọn sạch (không có _Database thừa), sẵn sàng cho bạn gắn script lưu dữ liệu riêng."
+            f"• Hỗ trợ Native Checkbox 1-chạm trên bảng tích từ & SRS, chỉ gồm 4 sheet gọn sạch không tab thừa!"
         ),
         "mobile_portrait_sheets": (
             "Mobile Portrait Sheets (.xlsx)",
             f"• Bố cục 1 cột dọc bo tròn, font chữ to rõ (12–22pt) tối ưu cho điện thoại & iPad.\n"
-            f"• Chỉ gồm 4 sheet gọn nhẹ, dễ tích 6–10 từ/ngày và dò bài Flashcard bằng 1 tay trên Google Sheets Mobile."
+            f"• Hỗ trợ Checkbox 1-chạm mượt mà để tích 6–10 từ/ngày và dò bài Flashcard bằng 1 tay trên Google Sheets Mobile."
         ),
     }
     ed_title, ed_desc = edition_notes[edition]
@@ -585,15 +588,15 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
         "B11:E19",
         f"1. Chuyển sang tab {sh_dash}.\n"
         f"2. Chọn ô 'Mục tiêu (6–10)' tại J8 (mặc định 8 từ/ngày — có thể đổi từ 6 đến 10 từ).\n"
-        f"3. Tích ☑ trực tiếp trên bảng 10 từ hôm nay — mỗi ô tích đều phối màu pastel đồng tông dịu mắt.\n"
-        f"4. Bấm thanh nút bo tròn [Hôm qua] • [Hôm nay] • [Ngày mai] để xem & đồng bộ ngày học!",
+        f"3. Nhấn 1 click vào ô tích pastel chuẩn đẹp (không mũi tên xổ xuống) để đánh dấu từng từ thuộc.\n"
+        f"4. Bấm [Hôm qua] • [Hôm nay] • [Ngày mai] để tự lưu & nạp dữ liệu từng ngày mượt mà!",
         fmt["card_body"],
     )
     ws.merge_range(
         "G11:J19",
-        f"1. Tích ☑ (hoặc double-click ô checkbox trên bản Pro Macro) mỗi khi thuộc thêm 1 từ.\n"
-        f"2. Thanh tiến độ, biểu đồ Donut và hình ảnh {pet} tự tiến hóa qua 6 mốc (0% -> 20% -> 40% -> 70% -> 90% -> 100%).\n"
-        f"3. Chạm 100% mục tiêu ngày với [FX: BẬT], {pet} nhảy ăn mừng cùng mưa hạt pastel lung linh!",
+        f"1. Mỗi lần tích 1 từ, thanh tiến độ, biểu đồ Donut và hình ảnh {pet} lập tức tiến hóa qua 6 mốc (0% → 100%).\n"
+        f"2. Chạm 100% mục tiêu ngày với [FX: BẬT], {pet} nhảy ăn mừng cùng mưa hạt pastel lung linh!\n"
+        f"3. Trong bảng Từ cần ôn SRS: tích 1-click cột 'Đã ôn' hoặc đổi 'Mức nhớ' để tự đẩy lịch ôn +1/+3/+7/+14 ngày!",
         fmt["card_body"],
     )
 
@@ -658,10 +661,10 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
     ws.freeze_panes(7, 2)
     ws.set_zoom(95 if not is_mobile else 100)
 
-    col_w = [2.5, 6, 22, 22, 12, 34, 46, 15, 14, 14, 8, 15, 19, 9]
+    col_w = [2.5, 6, 22, 22, 16, 34, 46, 17, 14, 14, 8, 15, 19, 9, 12]
     for idx, w in enumerate(col_w):
         ws.set_column(idx, idx, w)
-    ws.set_column(13, 13, 8, None, {"hidden": True})  # Hidden SRS_Rank helper
+    ws.set_column(13, 14, 9, None, {"hidden": True})  # Hidden SRS_Rank (N) & LastReviewDate (O)
 
     ws.set_row(0, 10)
     ws.set_row(1, 34)
@@ -701,7 +704,7 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
     headers = [
         "STT", "Từ vựng", "Phiên âm\n(IPA/Pinyin/Romaji)", "Từ loại",
         "Nghĩa Tiếng Việt", "Ví dụ thực tế", "Chủ đề", "Ngày học",
-        "Mức độ nhớ", "Lần ôn", "Ngày ôn\ntiếp theo", "Trạng thái ôn", "SRS_Rank",
+        "Mức độ nhớ", "Lần ôn", "Ngày ôn\ntiếp theo", "Trạng thái ôn", "SRS_Rank", "LastReviewDate",
     ]
     for idx, h in enumerate(headers):
         ws.write(6, 1 + idx, h, fmt["tbl_hdr"])
@@ -735,15 +738,33 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
             for c in [2, 3, 4, 5, 6, 7, 8, 9, 10]:
                 ws.write_blank(r, c, None, f_dt if c == 8 else (f_ctr if c in (3, 4, 7, 9, 10) else f_txt))
 
-        srs_f = f'=IF(I{ex_r}="","",IF(J{ex_r}="Thuộc lòng",I{ex_r}+14,IF(J{ex_r}="Mới học",I{ex_r}+1,IF(K{ex_r}>=2,I{ex_r}+7,I{ex_r}+3))))'
+        srs_f = f'=IF(I{ex_r}="","",IF(J{ex_r}="Thuộc lòng",IF(O{ex_r}="",I{ex_r},O{ex_r})+14,IF(J{ex_r}="Mới học",IF(O{ex_r}="",I{ex_r},O{ex_r})+1,IF(K{ex_r}>=2,IF(O{ex_r}="",I{ex_r},O{ex_r})+7,IF(O{ex_r}="",I{ex_r},O{ex_r})+3))))'
         ws.write_formula(r, 11, srs_f, f_dt)
-        st_f = f'=IF(C{ex_r}="","",IF(J{ex_r}="Thuộc lòng","✅ Đã thuộc",IF(L{ex_r}<=\'{sh_dash}\'!$G$8,"🔔 Cần ôn hôm nay","⏳ Sắp tới")))'
+        st_f = f'=IF(C{ex_r}="","",IF(J{ex_r}="Thuộc lòng","★ Đã thuộc",IF(L{ex_r}<=\'{sh_dash}\'!$G$8,"🔔 Cần ôn hôm nay","⏳ Sắp tới")))'
         ws.write_formula(r, 12, st_f, f_ctr)
         rk_f = f'=IF(AND(C{ex_r}<>"",L{ex_r}<=\'{sh_dash}\'!$G$8,J{ex_r}<>"Thuộc lòng"),COUNTIFS($L$8:L{ex_r},"<="&\'{sh_dash}\'!$G$8,$C$8:C{ex_r},"<>",$J$8:J{ex_r},"<>Thuộc lòng"),"")'
         ws.write_formula(r, 13, rk_f, f_ctr)
+        ws.write_blank(r, 14, None, fmt["calc_date"])
 
-    ws.data_validation("E8:E250", {"validate": "list", "source": ["Danh từ", "Động từ", "Tính từ", "Trạng từ", "Cụm từ"]})
-    ws.data_validation("J8:J250", {"validate": "list", "source": ["Mới học", "Đang ôn", "Thuộc lòng"]})
+    # Clean, locale-proof Data Validation Dropdowns referencing hidden lookup lists on Sheet 4!
+    ws.data_validation("E8:E250", {
+        "validate": "list",
+        "source": f"='{SH_STATS}'!$AC$2:$AC$7",
+        "input_title": "Từ loại",
+        "input_message": "Danh từ • Động từ • Tính từ • Trạng từ • Cụm từ / Idiom • Giới từ / Khác",
+    })
+    ws.data_validation("H8:H250", {
+        "validate": "list",
+        "source": f"='{SH_STATS}'!$AD$2:$AD$9",
+        "input_title": "Chủ đề từ vựng",
+        "input_message": "IELTS Academic • Giao tiếp • Công việc • Đời sống • HSK • JLPT • TOPIK • Chuyên ngành",
+    })
+    ws.data_validation("J8:J250", {
+        "validate": "list",
+        "source": f"='{SH_STATS}'!$AE$2:$AE$4",
+        "input_title": "Mức độ nhớ",
+        "input_message": "Mới học (+1 ngày) • Đang ôn (+3/+7 ngày) • Thuộc lòng (+14 ngày)",
+    })
 
     if edition == "pro_macro":
         ws.conditional_format("F8:G250", {"type": "formula", "criteria": f"='{SH_STATS}'!$AB$18=TRUE", "format": fmt["cf_hide_white"]})
@@ -757,43 +778,64 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
     ws.conditional_format("J8:J250", {"type": "cell", "criteria": "==", "value": '"Thuộc lòng"', "format": fmt["cf_master"]})
     ws.conditional_format("M8:M250", {"type": "text", "criteria": "containing", "value": "Cần ôn", "format": fmt["cf_due"]})
     ws.conditional_format("M8:M250", {"type": "text", "criteria": "containing", "value": "Đã thuộc", "format": fmt["cf_master"]})
+    ws.conditional_format("M8:M250", {"type": "text", "criteria": "containing", "value": "Sắp tới", "format": fmt["cf_upcoming"]})
 
 
 # =============================================================================
-# SHEET 4: 📊 Thống Kê Tuần & Tháng + Hidden Chart Feed & VBA Config (Cols N..AB)
-# ZERO _Database, ZERO _Calc! Every metric calculates LIVE from 📚 Kho Từ Vựng!
+# SHEET 4: 📊 Thống Kê Tuần & Tháng + Hidden Chart Feed & Lookup Tables (Cols N..AI)
+# Dynamic Calendar Month / Year / Week Selector — reacts 100% live to 📚 Kho Từ Vựng!
 # =============================================================================
-def build_stats_sheet(wb, ws, theme, fmt, sh_dash, is_mobile=False):
+def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     ws.set_tab_color(theme["tertiary"])
     ws.hide_gridlines(2)
     ws.set_zoom(92 if not is_mobile else 100)
 
-    # Notice Col G (index 6) widened to 21 (+7 chars!) so '✅ Đã mở khóa' NEVER wraps onto 2 lines!
+    # Notice Col G (index 6) widened to 21 (+7 chars!) so '★ Đã mở khóa' NEVER wraps onto 2 lines!
     col_w = [3, 14, 15, 14, 13, 13, 21, 15, 13, 15, 24, 3]
     for idx, w in enumerate(col_w):
         ws.set_column(idx, idx, w)
-    # Hidden helper zone Cols N..AB (indices 13..27) cleanly outside user view!
-    ws.set_column(13, 27, 13, None, {"hidden": True})
+    # Hidden helper zone Cols N..AI (indices 13..34) cleanly outside user view!
+    ws.set_column(13, 34, 13, None, {"hidden": True})
 
-    paint_canvas(ws, 33, len(col_w), fmt["canvas"])
+    paint_canvas(ws, 36, len(col_w), fmt["canvas"])
 
     ws.set_row(0, 10)
     ws.set_row(1, 36)
     ws.merge_range("B2:K2", f"📊 THỐNG KÊ TUẦN & THÁNG  —  {theme['vn_name']}", fmt["sec_banner"])
-    ws.set_row(2, 10)
+    ws.set_row(2, 8)
 
     # ------------------------------------------------------------------
-    # HIDDEN CHART & METRIC HELPER ENGINE (Cols N=13 .. AB=27)
+    # ROW 4 & ROW 5: DYNAMIC MONTH / YEAR / WEEK SELECTOR BAR + PILL TRAY!
+    # ------------------------------------------------------------------
+    ws.set_row(3, 32)
+    ws.write_string("B4", "📅 Tháng:", fmt["ctrl_label"])
+    ws.write_number("C4", TODAY.month, fmt["ctrl_input"])
+    ws.write_string("D4", "🗓️ Năm:", fmt["ctrl_label"])
+    ws.write_number("E4", TODAY.year, fmt["ctrl_input"])
+    ws.write_string("F4", "🔎 Xem tuần:", fmt["ctrl_label"])
+    ws.write_string("G4", "Cả tháng", fmt["ctrl_input"])
+    ws.merge_range(
+        "H4:K4",
+        '="📌 Đang xem: Tháng "&C4&"/"&E4&" ("&G4&")  •  "&TEXT(DATE(E4,C4,1),"dd/mm/yyyy")&" → "&TEXT(EOMONTH(DATE(E4,C4,1),0),"dd/mm/yyyy")',
+        fmt["tip_bar"],
+    )
+
+    ws.data_validation("C4", {"validate": "list", "source": "=$AF$12:$AF$23", "input_title": "Chọn Tháng", "input_message": "Chọn tháng 1 – 12"})
+    ws.data_validation("E4", {"validate": "list", "source": "=$AF$25:$AF$30", "input_title": "Chọn Năm", "input_message": "Chọn năm 2025 – 2030"})
+    ws.data_validation("G4", {"validate": "list", "source": "=$AF$5:$AF$10", "input_title": "Lọc theo Tuần", "input_message": "Xem Cả tháng hoặc soi chi tiết Tuần 1 – Tuần 5"})
+
+    if edition in ("pro_macro", "excel_universal_offline"):
+        ws.set_row(4, 34)
+        ws.merge_range("B5:K5", "", fmt["pill_tray"])
+    else:
+        ws.set_row(4, 10)
+    ws.set_row(5, 10)
+
+    # ------------------------------------------------------------------
+    # HIDDEN CHART, LOOKUP & CALENDAR HELPER ENGINE (Cols N=13 .. AI=34)
     # 100% universal Excel & Google Sheets formulas reading ONLY 📚 Kho Từ Vựng!
     # ------------------------------------------------------------------
-    # Cols N..S (13..18), rows 2..31: 30-day rolling series ending at Dashboard!$G$8
-    #   N(13): Date
-    #   O(14): Date Label (dd/mm)
-    #   P(15): Words Learned that day (COUNTIFS on Kho Tu Vung)
-    #   Q(16): Reviews logged that day (SUMIFS on Lần ôn)
-    #   R(17): Cumulative 30-day words
-    #   S(18): Consecutive Streak counter (resets to 0 if P=0, increments if P>0!)
-    #   T(19): Daily KPI Target line (for Combo chart)
+    # Cols N..T (13..19), rows 2..31: Dashboard 30-day rolling series ending at Dashboard!$G$8
     for i in range(30):
         r = 1 + i  # Excel rows 2..31
         ex_r = r + 1
@@ -816,16 +858,23 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, is_mobile=False):
         ws.write_string(idx, 20, tp, fmt["calc_cell"])
         ws.write_formula(idx, 21, f"=COUNTIF('{SH_VOCAB}'!$H$8:$H$250,U{idx+1})", fmt["calc_cell"])
 
-    for idx, pos in enumerate(["Danh từ", "Động từ", "Tính từ", "Trạng từ", "Cụm từ"], start=9):
-        ws.write_string(idx, 20, pos, fmt["calc_cell"])
-        ws.write_formula(idx, 21, f"=COUNTIF('{SH_VOCAB}'!$E$8:$E$250,U{idx+1})", fmt["calc_cell"])
+    pos_radar = [
+        ("Danh từ", "Danh từ"),
+        ("Động từ", "Động từ"),
+        ("Tính từ", "Tính từ"),
+        ("Trạng từ", "Trạng từ"),
+        ("Cụm từ / Idiom", "Cụm từ*"),
+    ]
+    for offset, (lbl, crit) in enumerate(pos_radar):
+        idx = 9 + offset
+        ws.write_string(idx, 20, lbl, fmt["calc_cell"])
+        ws.write_formula(idx, 21, f'=COUNTIF(\'{SH_VOCAB}\'!$E$8:$E$250,"{crit}")', fmt["calc_cell"])
 
     for idx, ml in enumerate(["Mới học", "Đang ôn", "Thuộc lòng"], start=16):
         ws.write_string(idx, 20, ml, fmt["calc_cell"])
         ws.write_formula(idx, 21, f"=COUNTIF('{SH_VOCAB}'!$J$8:$J$250,U{idx+1})", fmt["calc_cell"])
 
-    # Cols W..Y (22..24): Donut/Gauge Slices + Week-vs-Week + Weekly Retention
-    # Rows 2..3 (indices 1..2): Daily & Monthly Completion Donuts
+    # Cols W..Y (22..24): Donut/Gauge Slices + Week-vs-Week + 5-Week Retention Speed
     ws.write_string(1, 22, "Hoàn thành", fmt["calc_cell"])
     ws.write_formula(1, 23, f"=MIN(1,'{sh_dash}'!$C$21)", fmt["calc_pct"])
     ws.write_formula(1, 24, f"=MIN(1,'{sh_dash}'!$R$11)", fmt["calc_pct"])
@@ -833,7 +882,6 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, is_mobile=False):
     ws.write_formula(2, 23, "=MAX(0,1-X2)", fmt["calc_pct"])
     ws.write_formula(2, 24, "=MAX(0,1-Y2)", fmt["calc_pct"])
 
-    # Rows 6..8 (indices 5..7): Half-Radial Gauge (Monthly)
     ws.write_string(5, 22, "Đạt được", fmt["calc_cell"])
     ws.write_formula(5, 23, "=Y2", fmt["calc_pct"])
     ws.write_string(6, 22, "Chưa đạt", fmt["calc_cell"])
@@ -841,20 +889,19 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, is_mobile=False):
     ws.write_string(7, 22, "Nền", fmt["calc_cell"])
     ws.write_number(7, 23, 1.0, fmt["calc_pct"])
 
-    # Rows 11..17 (indices 10..16): This Week vs Last Week (7 days: P25:P31 vs P18:P24)
     for d, dn in enumerate(["T2", "T3", "T4", "T5", "T6", "T7", "CN"]):
         r = 10 + d
         ws.write_string(r, 22, dn, fmt["calc_cell"])
         ws.write_formula(r, 23, f"=P{25+d}", fmt["calc_cell"])
         ws.write_formula(r, 24, f"=P{18+d}", fmt["calc_cell"])
 
-    # Rows 20..24 (indices 19..23): 5-Week Retention Speed (%)
+    # Rows 20..24 (indices 19..23): 5-Week Retention Speed (%) -> reads dynamic H13:H17!
     for w_idx in range(5):
         r = 19 + w_idx
         ws.write_string(r, 22, f"Tuần {w_idx+1}", fmt["calc_cell"])
-        ws.write_formula(r, 23, f"=H{10+w_idx}", fmt["calc_pct"])
+        ws.write_formula(r, 23, f"=H{13+w_idx}", fmt["calc_pct"])
 
-    # Cols AA..AB (26..27): Pure-ASCII VBA Unicode Config Table (ZERO _Calc tab needed!)
+    # Cols AA..AB (26..27): Pure-ASCII VBA Unicode Config Table
     vba_cfg = [
         (1, "FX_ENABLED", True),
         (2, "THEME_ACCENT", theme["accent"]),
@@ -864,7 +911,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, is_mobile=False):
         (6, "BTN_FX_ON", "✨ FX: BẬT"),
         (7, "BTN_FX_OFF", "🔕 FX: TẮT"),
         (10, "MSG_CELEBRATE", f"🎉 CHÚC MỪNG! Đạt 100% mục tiêu hôm nay — {theme['vn_name']} đang ăn mừng!"),
-        (11, "MSG_DAY_SWITCH", "📅 Đã đồng bộ Kho Từ Vựng & chuyển sang ngày:"),
+        (11, "MSG_DAY_SWITCH", "📅 Đã tự động lưu & nạp ngày:"),
         (12, "MSG_FX_ON", "✨ Đã BẬT hiệu ứng hoạt ảnh ăn mừng!"),
         (13, "MSG_FX_OFF", "🔕 Đã TẮT hiệu ứng hoạt ảnh ăn mừng"),
         (15, "MSG_UNDO_OK", "↩ Đã hoàn tác thao tác gần nhất!"),
@@ -878,6 +925,11 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, is_mobile=False):
         (24, "LBL_MASTERED", "Thuộc lòng"),
         (25, "LBL_NEW", "Mới học"),
         (26, "THEME_LIGHT", theme["accent_light"]),
+        (27, "LBL_REVIEWING", "Đang ôn"),
+        (28, "LBL_ALL_MONTH", "Cả tháng"),
+        (29, "MSG_SRS_DONE", "★ Đã ôn SRS (+1 lượt) & cập nhật lịch ôn mới!"),
+        (30, "MSG_MONTH_SWITCH", "📊 Đã tự lưu & chuyển sang Tháng:"),
+        (31, "SH_VOCAB_NAME", SH_VOCAB),
     ]
     for row_1, key, val in vba_cfg:
         ws.write_string(row_1 - 1, 26, key, fmt["calc_cell"])
@@ -886,101 +938,151 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, is_mobile=False):
         else:
             ws.write_string(row_1 - 1, 27, str(val), fmt["calc_cell"])
 
+    # Cols AC..AE (28..30): Standardized Dropdown Lookup Lists (locale-proof!)
+    ws.write_string(0, 28, "POS_List", fmt["calc_cell"])
+    for idx, val in enumerate(["Danh từ", "Động từ", "Tính từ", "Trạng từ", "Cụm từ / Idiom", "Giới từ / Khác"], start=1):
+        ws.write_string(idx, 28, val, fmt["calc_cell"])
+
+    ws.write_string(0, 29, "Topic_List", fmt["calc_cell"])
+    for idx, val in enumerate(["IELTS Academic", "Giao tiếp", "Công việc", "Đời sống", "HSK", "JLPT", "TOPIK", "Chuyên ngành"], start=1):
+        ws.write_string(idx, 29, val, fmt["calc_cell"])
+
+    ws.write_string(0, 30, "Mastery_List", fmt["calc_cell"])
+    for idx, val in enumerate(["Mới học", "Đang ôn", "Thuộc lòng"], start=1):
+        ws.write_string(idx, 30, val, fmt["calc_cell"])
+
+    # Col AF (31): Active Period Start/End (AF2:AF3) + Week Filter (AF5:AF10) + Months (AF12:AF23) + Years (AF25:AF30)
+    ws.write_string(0, 31, "Period_Filter", fmt["calc_cell"])
+    ws.write_formula(1, 31, '=IF($G$4="Cả tháng",DATE($E$4,$C$4,1),IFERROR(INDEX($C$13:$C$17,MATCH($G$4,$B$13:$B$17,0)),DATE($E$4,$C$4,1)))', fmt["calc_date"])
+    ws.write_formula(2, 31, '=IF($G$4="Cả tháng",EOMONTH(DATE($E$4,$C$4,1),0),IFERROR(INDEX($D$13:$D$17,MATCH($G$4,$B$13:$B$17,0)),EOMONTH(DATE($E$4,$C$4,1),0)))', fmt["calc_date"])
+    for idx, val in enumerate(["Cả tháng", "Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4", "Tuần 5"], start=4):
+        ws.write_string(idx, 31, val, fmt["calc_cell"])
+    for m in range(1, 13):
+        ws.write_number(10 + m, 31, m, fmt["calc_cell"])
+    for idx, yr in enumerate(range(2025, 2031), start=24):
+        ws.write_number(idx, 31, yr, fmt["calc_cell"])
+
+    # Cols AG..AI (32..34), rows 2..32: Dynamic 31-day Calendar Helper for Selected Month ($C$4 / $E$4)!
+    ws.write_string(0, 32, "Cal_Date", fmt["calc_cell"])
+    ws.write_string(0, 33, "Cal_Words", fmt["calc_cell"])
+    ws.write_string(0, 34, "Cal_Streak", fmt["calc_cell"])
+    for d in range(1, 32):
+        r = d  # Excel rows 2..32
+        ex_r = r + 1
+        ws.write_formula(r, 32, f'=IF(DAY(EOMONTH(DATE($E$4,$C$4,1),0))>={d},DATE($E$4,$C$4,{d}),"")', fmt["calc_date"])
+        ws.write_formula(r, 33, f'=IF(AG{ex_r}="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,AG{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,"<>"))', fmt["calc_cell"])
+        if d == 1:
+            ws.write_formula(r, 34, f"=IF(AH{ex_r}>0,1,0)", fmt["calc_cell"])
+        else:
+            ws.write_formula(r, 34, f"=IF(AH{ex_r}>0,AI{ex_r-1}+1,0)", fmt["calc_cell"])
+
     # ------------------------------------------------------------------
-    # VISIBLE MONTHLY SUMMARY & 5-WEEK TABLE (Cols B..K)
+    # VISIBLE MONTHLY/WEEKLY SUMMARY KPIS (Rows 7..9 -> values at Row 8!)
     # ------------------------------------------------------------------
-    ws.set_row(3, 24)
-    ws.set_row(4, 36)
-    ws.set_row(5, 20)
+    ws.set_row(6, 24)
+    ws.set_row(7, 36)
+    ws.set_row(8, 20)
     kpis = [
-        ("B", "C", "TỔNG TỪ HỌC (30 NGÀY)", "=SUM(P2:P31)", fmt["kpi_val"], "từ đã lưu trong tháng"),
-        ("D", "E", "TỔNG LƯỢT ÔN SRS", "=SUM(Q2:Q31)", fmt["kpi_val"], "lượt ôn tích lũy"),
-        ("F", "G", "HOÀN THÀNH THÁNG", "=IFERROR(SUM(E10:E14)/SUM(G10:G14),0)", fmt["kpi_pct"], "so với mục tiêu tháng"),
-        ("H", "I", "CHUỖI STREAK CAO NHẤT", "=MAX(S2:S31)", fmt["kpi_val"], "ngày học liên tiếp"),
-        ("J", "K", "TỪ ĐÃ THUỘC LÒNG", f'=COUNTIF(\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng")', fmt["kpi_val"], "từ đạt mốc Thuộc lòng"),
+        ("B", "C", "TỔNG TỪ HỌC TRONG KỲ", f'=IF($AF$2="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3,\'{SH_VOCAB}\'!$C$8:$C$250,"<>"))', fmt["kpi_val"], '="Tháng "&$C$4&"/"&$E$4&" ("&$G$4&")"'),
+        ("D", "E", "TỔNG LƯỢT ÔN SRS", f'=IF($AF$2="",0,SUMIFS(\'{SH_VOCAB}\'!$K$8:$K$250,\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3))', fmt["kpi_val"], "lượt ôn trong kỳ đang xem"),
+        ("F", "G", "HOÀN THÀNH KỲ NÀY", '=IF($G$4="Cả tháng",IFERROR(SUM(E13:E17)/SUM(G13:G17),0),IFERROR(INDEX(H13:H17,MATCH($G$4,B13:B17,0)),0))', fmt["kpi_pct"], "so với mục tiêu kỳ đang xem"),
+        ("H", "I", "STREAK CAO NHẤT THÁNG", "=MAX(AI2:AI32)", fmt["kpi_val"], "ngày liên tiếp trong tháng"),
+        ("J", "K", "TỪ ĐÃ THUỘC LÒNG", f'=IF($AF$2="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3,\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng"))', fmt["kpi_val"], "từ đạt mốc Thuộc lòng"),
     ]
     for c1, c2, lbl, form, vfmt, sub in kpis:
-        ws.merge_range(f"{c1}4:{c2}4", lbl, fmt["kpi_label"])
-        ws.merge_range(f"{c1}5:{c2}5", form, vfmt)
-        ws.merge_range(f"{c1}6:{c2}6", sub, fmt["kpi_sub"])
+        ws.merge_range(f"{c1}7:{c2}7", lbl, fmt["kpi_label"])
+        ws.merge_range(f"{c1}8:{c2}8", form, vfmt)
+        if isinstance(sub, str) and sub.startswith("="):
+            ws.merge_range(f"{c1}9:{c2}9", sub, fmt["kpi_sub"])
+        else:
+            ws.merge_range(f"{c1}9:{c2}9", sub, fmt["kpi_sub"])
 
-    ws.set_row(6, 12)
-    ws.set_row(7, 28)
-    ws.merge_range("B8:K8", "📅 CHI TIẾT 5 TUẦN TRONG THÁNG & XẾP HẠNG CHĂM CHỈ (RANK S / A / B / C)", fmt["card_title"])
+    # ------------------------------------------------------------------
+    # DYNAMIC 5-WEEK CALENDAR TABLE (Rows 11..17 — exact calendar weeks of C4/E4!)
+    # ------------------------------------------------------------------
+    ws.set_row(9, 10)
+    ws.set_row(10, 28)
+    ws.merge_range("B11:K11", '="📅 CHI TIẾT 5 TUẦN THÁNG "&$C$4&"/"&$E$4&" & XẾP HẠNG CHĂM CHỈ (RANK S / A / B / C)"', fmt["card_title"])
 
-    ws.set_row(8, 36)
+    ws.set_row(11, 36)
     w_hdrs = [
         "Tuần", "Từ ngày", "Đến ngày", "Từ mới", "Lượt ôn",
         "Mục tiêu", "% Hoàn thành", "Ngày học", "Xếp hạng", "Nhận xét",
     ]
     for idx, h in enumerate(w_hdrs):
-        ws.write(8, 1 + idx, h, fmt["tbl_hdr"])
+        ws.write(11, 1 + idx, h, fmt["tbl_hdr"])
 
-    week_slices = [
-        ("Tuần 1", 2, 7),
-        ("Tuần 2", 8, 13),
-        ("Tuần 3", 14, 19),
-        ("Tuần 4", 20, 25),
-        ("Tuần 5", 26, 31),
+    cal_weeks = [
+        ("Tuần 1", 1, 7),
+        ("Tuần 2", 8, 14),
+        ("Tuần 3", 15, 21),
+        ("Tuần 4", 22, 28),
+        ("Tuần 5", 29, 31),
     ]
-    for i, (wname, r1, r2) in enumerate(week_slices):
-        r = 9 + i
+    for i, (wname, d1, d2) in enumerate(cal_weeks):
+        r = 12 + i  # Excel rows 13..17
         ex_r = r + 1
         ws.set_row(r, 28)
         ws.write_string(r, 1, wname, fmt["tbl_word"])
-        ws.write_formula(r, 2, f"=N{r1}", fmt["tbl_date"])
-        ws.write_formula(r, 3, f"=N{r2}", fmt["tbl_date"])
-        ws.write_formula(r, 4, f"=SUM(P{r1}:P{r2})", fmt["tbl_center"])
-        ws.write_formula(r, 5, f"=SUM(Q{r1}:Q{r2})", fmt["tbl_center"])
-        ws.write_formula(r, 6, f"='{sh_dash}'!$J$8", fmt["tbl_center"])
-        ws.write_formula(r, 7, f"=IF(G{ex_r}>0,E{ex_r}/G{ex_r},0)", fmt["tbl_pct"])
-        ws.write_formula(r, 8, f'=COUNTIF(P{r1}:P{r2},">0")', fmt["tbl_center"])
-        ws.write_formula(r, 9, f'=IF(H{ex_r}>=0.95,"⭐ Rank S",IF(H{ex_r}>=0.8,"🏅 Rank A",IF(H{ex_r}>=0.6,"✨ Rank B","🌱 Rank C")))', fmt["tbl_center"])
-        ws.write_formula(r, 10, f'=IF(H{ex_r}>=0.95,"Xuất sắc tuyệt đối!",IF(H{ex_r}>=0.8,"Phong độ rất ổn định!",IF(H{ex_r}>=0.6,"Khá tốt, tăng tốc nhé!","Khởi động nhẹ nhàng")))', fmt["tbl_cell"])
+        if d1 <= 28:
+            ws.write_formula(r, 2, f"=DATE($E$4,$C$4,{d1})", fmt["tbl_date"])
+            ws.write_formula(r, 3, f"=MIN(DATE($E$4,$C$4,{d2}),EOMONTH(DATE($E$4,$C$4,1),0))", fmt["tbl_date"])
+        else:
+            # Week 5 safely returns "" for 28-day February!
+            ws.write_formula(r, 2, '=IF(DAY(EOMONTH(DATE($E$4,$C$4,1),0))>=29,DATE($E$4,$C$4,29),"")', fmt["tbl_date"])
+            ws.write_formula(r, 3, '=IF(DAY(EOMONTH(DATE($E$4,$C$4,1),0))>=29,EOMONTH(DATE($E$4,$C$4,1),0),"")', fmt["tbl_date"])
+        ws.write_formula(r, 4, f'=IF(C{ex_r}="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&C{ex_r},\'{SH_VOCAB}\'!$I$8:$I$250,"<="&D{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,"<>"))', fmt["tbl_center"])
+        ws.write_formula(r, 5, f'=IF(C{ex_r}="",0,SUMIFS(\'{SH_VOCAB}\'!$K$8:$K$250,\'{SH_VOCAB}\'!$I$8:$I$250,">="&C{ex_r},\'{SH_VOCAB}\'!$I$8:$I$250,"<="&D{ex_r}))', fmt["tbl_center"])
+        ws.write_formula(r, 6, f'=IF(C{ex_r}="",0,MAX(1,ROUND((D{ex_r}-C{ex_r}+1)/7*\'{sh_dash}\'!$J$8,0)))', fmt["tbl_center"])
+        ws.write_formula(r, 7, f'=IF(G{ex_r}>0,E{ex_r}/G{ex_r},0)', fmt["tbl_pct"])
+        ws.write_formula(r, 8, f'=IF(C{ex_r}="",0,COUNTIFS($AG$2:$AG$32,">="&C{ex_r},$AG$2:$AG$32,"<="&D{ex_r},$AH$2:$AH$32,">0"))', fmt["tbl_center"])
+        ws.write_formula(r, 9, f'=IF(C{ex_r}="","—",IF(H{ex_r}>=0.95,"⭐ Rank S",IF(H{ex_r}>=0.8,"🏅 Rank A",IF(H{ex_r}>=0.6,"✨ Rank B","🌱 Rank C"))))', fmt["tbl_center"])
+        ws.write_formula(r, 10, f'=IF(C{ex_r}="","Tháng này có 28 ngày",IF(H{ex_r}>=0.95,"Xuất sắc tuyệt đối!",IF(H{ex_r}>=0.8,"Phong độ rất ổn định!",IF(H{ex_r}>=0.6,"Khá tốt, tăng tốc nhé!","Khởi động nhẹ nhàng"))))', fmt["tbl_cell"])
 
-    ws.conditional_format("J10:J14", {"type": "text", "criteria": "containing", "value": "Rank S", "format": fmt["cf_rank_s"]})
-    ws.conditional_format("J10:J14", {"type": "text", "criteria": "containing", "value": "Rank A", "format": fmt["cf_rank_a"]})
-    ws.conditional_format("J10:J14", {"type": "text", "criteria": "containing", "value": "Rank B", "format": fmt["cf_rank_b"]})
-    ws.conditional_format("J10:J14", {"type": "text", "criteria": "containing", "value": "Rank C", "format": fmt["cf_rank_c"]})
+    ws.conditional_format("B13:K17", {"type": "formula", "criteria": "=$B13=$G$4", "format": fmt["cf_week_hl"]})
+    ws.conditional_format("J13:J17", {"type": "text", "criteria": "containing", "value": "Rank S", "format": fmt["cf_rank_s"]})
+    ws.conditional_format("J13:J17", {"type": "text", "criteria": "containing", "value": "Rank A", "format": fmt["cf_rank_a"]})
+    ws.conditional_format("J13:J17", {"type": "text", "criteria": "containing", "value": "Rank B", "format": fmt["cf_rank_b"]})
+    ws.conditional_format("J13:J17", {"type": "text", "criteria": "containing", "value": "Rank C", "format": fmt["cf_rank_c"]})
 
-    # Unlockable Badges (Cols B..G — Col G is width 21 so '✅ Đã mở khóa' sits on 1 SINGLE LINE!)
-    ws.set_row(15, 14)
-    ws.set_row(16, 28)
-    ws.merge_range("B17:G17", "🏆 HUY HIỆU MỞ KHÓA (TỰ ĐỘNG)", fmt["card_title"])
-    ws.merge_range("I17:K17", "📈 TIẾN ĐỘ 5 TUẦN TRONG THÁNG", fmt["card_title"])
+    # Unlockable Badges (Cols B..G — Col G width 21 so '★ Đã mở khóa' sits cleanly on 1 SINGLE LINE!)
+    ws.set_row(17, 12)
+    ws.set_row(18, 28)
+    ws.merge_range("B19:G19", "🏆 HUY HIỆU MỞ KHÓA (TỰ ĐỘNG THEO THÁNG)", fmt["card_title"])
+    ws.merge_range("I19:K19", "📈 TIẾN ĐỘ 5 TUẦN TRONG THÁNG", fmt["card_title"])
 
-    ws.set_row(17, 32)
-    ws.merge_range("B18:C18", "Huy hiệu", fmt["tbl_hdr"])
-    ws.merge_range("D18:E18", "Điều kiện mở khóa", fmt["tbl_hdr"])
-    ws.write("F18", "Tiến độ", fmt["tbl_hdr"])
-    ws.write("G18", "Trạng thái", fmt["tbl_hdr"])
+    ws.set_row(19, 32)
+    ws.merge_range("B20:C20", "Huy hiệu", fmt["tbl_hdr"])
+    ws.merge_range("D20:E20", "Điều kiện mở khóa", fmt["tbl_hdr"])
+    ws.write("F20", "Tiến độ", fmt["tbl_hdr"])
+    ws.write("G20", "Trạng thái", fmt["tbl_hdr"])
 
     badges = [
-        ("🌱 Mầm Non Chăm Chỉ", "Tích lũy >= 25 từ mới trong tháng", "=SUM(P2:P31)", 25),
-        ("💧 Chuỗi 7 Ngày Bền Bỉ", "Đạt Streak >= 7 ngày liên tiếp", "=MAX(S2:S31)", 7),
+        ("🌱 Mầm Non Chăm Chỉ", "Tích lũy >= 15 từ mới trong tháng đang xem", "=SUM(E13:E17)", 15),
+        ("💧 Chuỗi 7 Ngày Bền Bỉ", "Đạt Streak >= 7 ngày liên tiếp trong tháng", "=MAX(AI2:AI32)", 7),
         ("📚 Thủ Khoa Từ Vựng", "Lưu trữ >= 35 từ trong Kho Từ Vựng", f"=COUNTA('{SH_VOCAB}'!C8:C250)", 35),
         ("🎯 Kỷ Luật Thép", "Đạt >= 20 từ ở mốc Thuộc lòng", f'=COUNTIF(\'{SH_VOCAB}\'!J8:J250,"Thuộc lòng")', 20),
-        ("🧠 Bậc Thầy Trí Nhớ", "Hoàn thành >= 80 lượt ôn SRS", "=SUM(Q2:Q31)", 80),
-        ("👑 Nhà Vô Địch Tuần S", "Đạt ít nhất 1 tuần xếp hạng Rank S", '=COUNTIF(J10:J14,"*Rank S*")', 1),
+        ("🧠 Bậc Thầy Trí Nhớ", "Hoàn thành >= 30 lượt ôn SRS trong tháng", "=SUM(F13:F17)", 30),
+        ("👑 Nhà Vô Địch Tuần S", "Đạt ít nhất 1 tuần xếp hạng Rank S", '=COUNTIF(J13:J17,"*Rank S*")', 1),
     ]
     for idx, (bname, bdesc, val_f, req) in enumerate(badges):
-        r = 18 + idx
+        r = 20 + idx  # Excel rows 21..26
         ex_r = r + 1
         ws.set_row(r, 30)
         ws.merge_range(r, 1, r, 2, bname, fmt["tbl_word"])
         ws.merge_range(r, 3, r, 4, bdesc, fmt["tbl_cell"])
         ws.write_formula(r, 5, val_f, fmt["tbl_center"])
-        ws.write_formula(r, 6, f'=IF(F{ex_r}>={req},"☑ Đã mở khóa","🔒 Chưa mở")', fmt["tbl_center"])
+        ws.write_formula(r, 6, f'=IF(F{ex_r}>={req},"★ Đã mở khóa","🔒 Chưa mở")', fmt["tbl_center"])
 
-    ws.conditional_format("G19:G24", {"type": "text", "criteria": "containing", "value": "Đã mở", "format": fmt["cf_unlocked"]})
-    ws.conditional_format("G19:G24", {"type": "text", "criteria": "containing", "value": "Chưa mở", "format": fmt["cf_locked"]})
+    ws.conditional_format("G21:G26", {"type": "text", "criteria": "containing", "value": "Đã mở", "format": fmt["cf_unlocked"]})
+    ws.conditional_format("G21:G26", {"type": "text", "criteria": "containing", "value": "Chưa mở", "format": fmt["cf_locked"]})
 
-    ws.set_row(25, 10)
-    ws.set_row(26, 28)
-    ws.merge_range("B27:G27", "🎖️ THANG XẾP HẠNG CHĂM CHỈ", fmt["card_title"])
-    ws.set_row(27, 46)
+    ws.set_row(26, 10)
+    ws.set_row(27, 28)
+    ws.merge_range("B28:G28", "🎖️ THANG XẾP HẠNG CHĂM CHỈ", fmt["card_title"])
+    ws.set_row(28, 46)
     ws.merge_range(
-        "B28:G28",
+        "B29:G29",
         "⭐ Rank S: ≥ 95% (Xuất sắc)   •   🏅 Rank A: 80% – 94% (Ổn định)\n"
         "✨ Rank B: 60% – 79% (Khá tốt)   •   🌱 Rank C: < 60% (Khởi động)",
         fmt["rank_legend"],
@@ -990,15 +1092,15 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, is_mobile=False):
     ch.show_hidden_data()
     ch.add_series({
         "name": "Từ mới",
-        "categories": [SH_STATS, 9, 1, 13, 1],
-        "values": [SH_STATS, 9, 4, 13, 4],
+        "categories": [SH_STATS, 12, 1, 16, 1],
+        "values": [SH_STATS, 12, 4, 16, 4],
         "fill": {"color": theme["accent"]},
         "border": {"none": True},
     })
     ch.add_series({
         "name": "Lượt ôn SRS",
-        "categories": [SH_STATS, 9, 1, 13, 1],
-        "values": [SH_STATS, 9, 5, 13, 5],
+        "categories": [SH_STATS, 12, 1, 16, 1],
+        "values": [SH_STATS, 12, 5, 16, 5],
         "fill": {"color": theme["secondary"]},
         "border": {"none": True},
     })
@@ -1008,7 +1110,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, is_mobile=False):
     ch.set_legend({"position": "bottom", "font": {"name": FONT_BODY, "size": 9, "color": theme["text_dark"]}})
     ch.set_x_axis({"num_font": {"name": FONT_BODY, "size": 9, "color": theme["text_dark"]}})
     ch.set_y_axis({"num_font": {"name": FONT_BODY, "size": 9, "color": theme["text_dark"]}, "major_gridlines": {"visible": True, "line": {"color": "#EFEFEF"}}})
-    ws.insert_chart("I18", ch, {"x_offset": 4, "y_offset": 4, "x_scale": 0.78, "y_scale": 1.06})
+    ws.insert_chart("I20", ch, {"x_offset": 4, "y_offset": 4, "x_scale": 0.78, "y_scale": 1.06})
 
 
 # =============================================================================
@@ -1336,7 +1438,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.set_column(6, 18, 2, None, {"hidden": True})
         ws.write_formula("G8", "=D8", fmt["ctrl_date"])
         ws.write_formula("J8", "=D9", fmt["ctrl_input"])
-        ws.write_formula("R11", f"='{SH_STATS}'!$F$5", fmt["kpi_pct"])
+        ws.write_formula("R11", f"='{SH_STATS}'!$F$8", fmt["kpi_pct"])
 
         ws.set_row(9, 10)
         ws.set_row(10, 28)
@@ -1361,7 +1463,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.set_row(24, 38)
         ws.set_row(25, 20)
         ws.merge_range("B24:C24", "ĐÃ TÍCH HÔM NAY", fmt["kpi_label"])
-        ws.merge_range("B25:C25", '=COUNTIF(B34:B43,"☑")', fmt["kpi_val"])
+        ws.merge_range("B25:C25", "=COUNTIF(B34:B43,TRUE)", fmt["kpi_val"])
         ws.merge_range("B26:C26", '="Mục tiêu: "&D9&" từ"', fmt["kpi_sub"])
 
         ws.merge_range("D24:E24", "CẦN ÔN SRS", fmt["kpi_label"])
@@ -1394,13 +1496,13 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
             ws.set_row(r, 46)
             item = vocab_rows[i]
             alt = (i % 2 == 1)
-            ws.write_string(r, 1, "☑" if i < daily_target else "☐", fmt["tbl_check"])
+            ws.insert_checkbox(r, 1, i < daily_target, fmt["tbl_check"])
             ws.write_string(r, 2, item["word"], fmt["tbl_word_alt"] if alt else fmt["tbl_word"])
             ws.write_string(r, 3, item["phonetic"], fmt["tbl_center_alt"] if alt else fmt["tbl_center"])
             ws.write_string(r, 4, item["meaning"], fmt["tbl_cell_alt"] if alt else fmt["tbl_cell"])
-        ws.data_validation("B34:B43", {"validate": "list", "source": ["☐", "☑"]})
-        ws.conditional_format("B34:B43", {"type": "cell", "criteria": "==", "value": '"☑"', "format": fmt["cf_check_on"]})
-        ws.conditional_format("C34:E43", {"type": "formula", "criteria": '=$B34="☑"', "format": fmt["cf_row_on"]})
+        # ZERO dropdown arrows! Native 1-tap checkboxes with Sunflower-Garden pastel styling!
+        ws.conditional_format("B34:B43", {"type": "formula", "criteria": "=B34=TRUE", "format": fmt["cf_check_on"]})
+        ws.conditional_format("C34:E43", {"type": "formula", "criteria": "=$B34=TRUE", "format": fmt["cf_row_on"]})
 
         for r in range(43, 93):
             ws.set_row(r, 22)
@@ -1468,7 +1570,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.set_row(12, 10)
 
     ws.merge_range("F10:H10", "ĐÃ TÍCH HÔM NAY", fmt["kpi_label"])
-    ws.merge_range("F11:H11", '=COUNTIF(F16:F25,"☑")', fmt["kpi_val"])
+    ws.merge_range("F11:H11", "=COUNTIF(F16:F25,TRUE)", fmt["kpi_val"])
     ws.merge_range("F12:H12", '="Mục tiêu: "&$J$8&" từ/ngày"', fmt["kpi_sub"])
 
     ws.merge_range("I10:K10", "TỪ CẦN ÔN SRS", fmt["kpi_label"])
@@ -1484,8 +1586,8 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.merge_range("O12:Q12", "7 ngày gần nhất", fmt["kpi_sub"])
 
     ws.merge_range("R10:S10", "HOÀN THÀNH THÁNG", fmt["kpi_label"])
-    ws.merge_range("R11:S11", f"='{SH_STATS}'!$F$5", fmt["kpi_pct"])
-    ws.merge_range("R12:S12", "30 ngày qua", fmt["kpi_sub"])
+    ws.merge_range("R11:S11", f"='{SH_STATS}'!$F$8", fmt["kpi_pct"])
+    ws.merge_range("R12:S12", "tháng đang xem", fmt["kpi_sub"])
 
     # Left Column (B10:D26): Pet Companion Stage Card (Crisp white frame showing Astra's 640x640 art!)
     ws.merge_range("B10:D10", f"{icon} {pet.upper()} ĐỒNG HÀNH", fmt["card_title_center"])
@@ -1544,51 +1646,59 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         f_w = fmt["tbl_word_alt"] if alt else fmt["tbl_word"]
         f_c = fmt["tbl_center_alt"] if alt else fmt["tbl_center"]
         f_t = fmt["tbl_cell_alt"] if alt else fmt["tbl_cell"]
-        ws.write_string(r, 5, "☑" if i < daily_target else "☐", fmt["tbl_check"])
+        ws.insert_checkbox(r, 5, i < daily_target, fmt["tbl_check"])
         ws.merge_range(r, 6, r, 7, item["word"], f_w)
         ws.merge_range(r, 8, r, 9, item["phonetic"], f_c)
         ws.merge_range(r, 10, r, 11, item["meaning"], f_t)
-        ws.write_formula(r, 12, f'=IF(F{ex_r}="☑","☑ Đã thuộc","📝 Đang học")', f_c)
+        ws.write_formula(r, 12, f'=IF(F{ex_r}=TRUE,"★ Đã thuộc","✎ Đang học")', f_c)
 
-    ws.data_validation("F16:F25", {"validate": "list", "source": ["☐", "☑"]})
-    # HABIT TRACKER PASTEL CHECKBOX + FULL SOFT ROW HIGHLIGHT + HARMONIZED STATUS PILL!
-    ws.conditional_format("F16:F25", {"type": "cell", "criteria": "==", "value": '"☑"', "format": fmt["cf_check_on"]})
-    ws.conditional_format("G16:L25", {"type": "formula", "criteria": '=$F16="☑"', "format": fmt["cf_row_on"]})
+    # ZERO dropdown arrows on F16:F25! Native 1-Click Sunflower-Garden Pastel Checkboxes!
+    ws.conditional_format("F16:F25", {"type": "formula", "criteria": "=F16=TRUE", "format": fmt["cf_check_on"]})
+    ws.conditional_format("G16:L25", {"type": "formula", "criteria": "=$F16=TRUE", "format": fmt["cf_row_on"]})
     ws.conditional_format("M16:M25", {"type": "text", "criteria": "containing", "value": "Đã thuộc", "format": fmt["cf_status_done"]})
     ws.conditional_format("M16:M25", {"type": "text", "criteria": "containing", "value": "Đang học", "format": fmt["cf_status_todo"]})
 
     # Right Top Panel (O14:S25): Chart 1 (Donut / Gauge / Progress Ring / Dual Donut)
     ws.insert_chart("O14", c1, {"x_offset": 4, "y_offset": 2, "x_scale": 0.96, "y_scale": 1.32})
 
-    # Middle-Bottom Panel (B28:S36): SRS Review Queue
+    # Middle-Bottom Panel (B28:S35): SRS Review Queue with 1-Click 'Đã ôn' + Quick 'Mức nhớ' Dropdown!
     ws.set_row(26, 12)
     ws.set_row(27, 28)
-    ws.merge_range("B28:S28", "🔔 TỪ CẦN ÔN HÔM NAY (LỊCH SPACED REPETITION TỰ LỌC TỪ KHO TỪ VỰNG)", fmt["card_title"])
+    ws.merge_range("B28:S28", "🔔 TỪ CẦN ÔN HÔM NAY — TÍCH 1-CLICK 'ĐÃ ÔN' HOẶC ĐỔI 'MỨC NHỚ' ĐỂ ĐẨY LỊCH SRS (+1/+3/+7/+14 NGÀY)", fmt["card_title"])
     ws.set_row(28, 30)
-    ws.write("B29", "STT", fmt["tbl_hdr"])
+    ws.write("B29", "Đã ôn", fmt["tbl_hdr"])
     ws.merge_range("C29:D29", "Từ vựng", fmt["tbl_hdr"])
     ws.merge_range("E29:G29", "Phiên âm", fmt["tbl_hdr"])
     ws.merge_range("H29:K29", "Nghĩa Tiếng Việt", fmt["tbl_hdr"])
-    ws.merge_range("L29:Q29", "Ví dụ thực tế", fmt["tbl_hdr"])
-    ws.merge_range("R29:S29", "Mức nhớ", fmt["tbl_hdr"])
+    ws.merge_range("L29:P29", "Ví dụ thực tế", fmt["tbl_hdr"])
+    ws.merge_range("Q29:S29", "Mức nhớ ▼", fmt["tbl_hdr"])
 
     for i in range(6):
         r = 29 + i
         rank_n = i + 1
-        ws.set_row(r, 34)
+        ws.set_row(r, 35)
         alt = (i % 2 == 1)
         f_c = fmt["tbl_center_alt"] if alt else fmt["tbl_center"]
         f_w = fmt["tbl_word_alt"] if alt else fmt["tbl_word"]
         f_t = fmt["tbl_cell_alt"] if alt else fmt["tbl_cell"]
-        ws.write_formula(r, 1, f'=IF(C{r+1}="","",{rank_n})', f_c)
+        ws.insert_checkbox(r, 1, False, fmt["tbl_check"])
         ws.merge_range(r, 2, r, 3, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$C$8:$C$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_w)
         ws.merge_range(r, 4, r, 6, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$D$8:$D$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_c)
         ws.merge_range(r, 7, r, 10, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$F$8:$F$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_t)
-        ws.merge_range(r, 11, r, 16, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$G$8:$G$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_t)
-        ws.merge_range(r, 17, r, 18, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$J$8:$J$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_c)
+        ws.merge_range(r, 11, r, 15, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$G$8:$G$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_t)
+        ws.merge_range(r, 16, r, 18, f'=IFERROR(INDEX(\'{SH_VOCAB}\'!$J$8:$J$250,MATCH({rank_n},\'{SH_VOCAB}\'!$N$8:$N$250,0)),"")', f_c)
 
-    ws.conditional_format("R30:S35", {"type": "cell", "criteria": "==", "value": '"Mới học"', "format": fmt["cf_new"]})
-    ws.conditional_format("R30:S35", {"type": "cell", "criteria": "==", "value": '"Đang ôn"', "format": fmt["cf_review"]})
+    ws.data_validation("Q30:S35", {
+        "validate": "list",
+        "source": f"='{SH_STATS}'!$AE$2:$AE$4",
+        "input_title": "Cập nhật nhanh Mức nhớ",
+        "input_message": "Chọn Mới học / Đang ôn / Thuộc lòng (bản Pro Macro tự đồng bộ ngược về Kho Từ Vựng!)",
+    })
+    ws.conditional_format("B30:B35", {"type": "formula", "criteria": "=B30=TRUE", "format": fmt["cf_check_on"]})
+    ws.conditional_format("C30:P35", {"type": "formula", "criteria": "=$B30=TRUE", "format": fmt["cf_row_on"]})
+    ws.conditional_format("Q30:S35", {"type": "cell", "criteria": "==", "value": '"Mới học"', "format": fmt["cf_new"]})
+    ws.conditional_format("Q30:S35", {"type": "cell", "criteria": "==", "value": '"Đang ôn"', "format": fmt["cf_review"]})
+    ws.conditional_format("Q30:S35", {"type": "cell", "criteria": "==", "value": '"Thuộc lòng"', "format": fmt["cf_master"]})
 
     # Bottom Analytics Deck (B38:S55): Chart 2 (Left) & Chart 3 (Right)
     ws.set_row(36, 12)
@@ -1598,6 +1708,34 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.set_row(r, 22)
     ws.insert_chart("B39", c2, {"x_offset": 4, "y_offset": 4, "x_scale": 1.60, "y_scale": 1.22})
     ws.insert_chart("L39", c3, {"x_offset": 4, "y_offset": 4, "x_scale": 1.44, "y_scale": 1.22})
+
+
+# =============================================================================
+# SYSTEM SHEET 5 (ONLY IN PRO_MACRO): `_History` (xlSheetVeryHidden!)
+# Completely invisible in Excel UI & Unhide dialog — stores instant daily snapshots!
+# =============================================================================
+def build_history_sheet(ws, theme, vocab_rows):
+    headers = ["DateKey", "DailyTarget", "DoneCount", "Pct"]
+    for i in range(1, 11):
+        headers.extend([f"Chk_{i}", f"Word_{i}", f"Phon_{i}", f"Mean_{i}"])
+    for c, h in enumerate(headers):
+        ws.write_string(0, c, h)
+
+    # Pre-seed Today (matching Dashboard initial 10 rows: 8 True + 2 False!)
+    daily_target = theme["daily_target"]
+    ws.write_string(1, 0, TODAY.strftime("%Y-%m-%d"))
+    ws.write_number(1, 1, daily_target)
+    ws.write_number(1, 2, daily_target)
+    ws.write_number(1, 3, 1.0)
+    for i in range(10):
+        item = vocab_rows[i]
+        base = 4 + i * 4
+        ws.write_boolean(1, base + 0, i < daily_target)
+        ws.write_string(1, base + 1, item["word"])
+        ws.write_string(1, base + 2, item["phonetic"])
+        ws.write_string(1, base + 3, item["meaning"])
+
+    ws.very_hidden()
 
 
 # =============================================================================
@@ -1612,7 +1750,7 @@ def build_single_workbook(theme, edition, out_path: Path):
     wb.set_properties({
         "title": f"Vocabulary Tracker for Everyone by Dyu — {theme['en_name']}",
         "author": "Dyu (Than Trong Duy)",
-        "comments": f"Edition: {edition} | Theme: {theme['vn_name']} | 4-Sheet Clean Architecture",
+        "comments": f"Edition: {edition} | Theme: {theme['vn_name']} | 4 Visible Sheets + Native Checkboxes",
     })
 
     if edition == "pro_macro":
@@ -1621,23 +1759,28 @@ def build_single_workbook(theme, edition, out_path: Path):
     fmt = make_formats(wb, theme, is_mobile=is_mobile)
     vocab_rows = build_vocab_rows(theme, TODAY)
 
-    # STRICTLY 4 SHEETS ONLY (ZERO _Database, ZERO _Calc!)
+    # STRICTLY 4 VISIBLE TABS ONLY (ZERO _Database!)
     ws_guide = wb.add_worksheet(SH_GUIDE)
     ws_dash = wb.add_worksheet(sh_dash)
     ws_vocab = wb.add_worksheet(SH_VOCAB)
     ws_stats = wb.add_worksheet(SH_STATS)
+    ws_hist = None
 
     if edition == "pro_macro":
+        ws_hist = wb.add_worksheet("_History")
         wb.set_vba_name("ThisWorkbook")
         ws_guide.set_vba_name("Sheet1")
         ws_dash.set_vba_name("Sheet2")
         ws_vocab.set_vba_name("Sheet3")
         ws_stats.set_vba_name("Sheet4")
+        ws_hist.set_vba_name("Sheet5")
 
     build_vocab_sheet(wb, ws_vocab, theme, fmt, vocab_rows, edition, sh_dash, is_mobile=is_mobile)
-    build_stats_sheet(wb, ws_stats, theme, fmt, sh_dash, is_mobile=is_mobile)
+    build_stats_sheet(wb, ws_stats, theme, fmt, sh_dash, edition, is_mobile=is_mobile)
     build_dashboard_sheet(wb, ws_dash, theme, fmt, vocab_rows, edition, is_mobile=is_mobile)
     build_guide_sheet(wb, ws_guide, theme, fmt, edition, sh_dash, is_mobile=is_mobile)
+    if ws_hist is not None:
+        build_history_sheet(ws_hist, theme, vocab_rows)
 
     ws_guide.activate()
 

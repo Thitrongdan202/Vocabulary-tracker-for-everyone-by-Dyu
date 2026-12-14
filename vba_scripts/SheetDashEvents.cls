@@ -13,9 +13,10 @@ Private Sub Worksheet_Change(ByVal Target As Range)
     modTracker.HandleDashChange Me, Target
 End Sub
 
+Private Sub Worksheet_SelectionChange(ByVal Target As Range)
+    modTracker.HandleDashSelectionClick Me, Target
+End Sub
+
 Private Sub Worksheet_BeforeDoubleClick(ByVal Target As Range, Cancel As Boolean)
-    If Not Intersect(Target, Me.Range("F16:F25")) Is Nothing Then
-        Cancel = True
-        modTracker.HandleDashClickCheck Me, Target
-    End If
+    modTracker.HandleDashDoubleClick Me, Target, Cancel
 End Sub

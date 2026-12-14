@@ -15,6 +15,12 @@ Private Sub Workbook_Open()
     On Error GoTo 0
 End Sub
 
+Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
+    On Error Resume Next
+    modTracker.AutoSaveBeforeWorkbookSave
+    On Error GoTo 0
+End Sub
+
 Private Sub Workbook_BeforeClose(Cancel As Boolean)
     On Error Resume Next
     modTracker.CleanupAllFX
