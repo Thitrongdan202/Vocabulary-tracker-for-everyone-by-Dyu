@@ -114,19 +114,29 @@ def main():
                 # Verify checkbox & Linked Picture compatibility per edition!
                 ws_dash_chk = wb.Sheets(2)
                 ws_voc_chk = wb.Sheets(3)
-                if folder in ("pro_macro", "excel_universal_offline"):
+                if folder == "pro_macro":
+                    assert ws_dash_chk.CheckBoxes().Count == 0, f"Black Form CheckBoxes must be replaced by pastel Shapes in {fpath.name}, got {ws_dash_chk.CheckBoxes().Count}"
+                    assert ws_dash_chk.Range("F16").NumberFormat == ";;;", f"Expected ;;; hidden format on F16 in {fpath.name}"
+                    assert ws_dash_chk.Range("F16").CellControl.Type == 0, f"F16 must NOT be M365 CellControl in {fpath.name}"
+                elif folder == "excel_universal_offline":
                     assert ws_dash_chk.CheckBoxes().Count == 16, f"Expected 16 Form CheckBoxes on Dashboard in {fpath.name}, got {ws_dash_chk.CheckBoxes().Count}"
                     assert ws_dash_chk.Range("F16").NumberFormat == ";;;", f"Expected ;;; hidden format on F16 in {fpath.name}"
                     assert ws_dash_chk.Range("F16").CellControl.Type == 0, f"F16 must NOT be M365 CellControl in {fpath.name}"
-                    if folder == "excel_universal_offline":
-                        assert ws_voc_chk.CheckBoxes().Count == 2, f"Expected 2 Flashcard Form CheckBoxes on Vocab in {fpath.name}"
-                        assert ws_voc_chk.Range("D5").NumberFormat == ";;;" and ws_voc_chk.Range("G5").NumberFormat == ";;;"
-                        d_shps_off = {ws_dash_chk.Shapes(k).Name for k in range(1, ws_dash_chk.Shapes.Count + 1)}
-                        assert "PET_LINKED_HERO" in d_shps_off, f"Missing PET_LINKED_HERO in {fpath.name}"
-                        assert int(wb.Sheets(5).Range("D2").Value) == 6, f"Expected _PetFrames!D2=6 at 100%, got {wb.Sheets(5).Range('D2').Value}"
+                    assert ws_voc_chk.CheckBoxes().Count == 2, f"Expected 2 Flashcard Form CheckBoxes on Vocab in {fpath.name}"
+                    assert ws_voc_chk.Range("D5").NumberFormat == ";;;" and ws_voc_chk.Range("G5").NumberFormat == ";;;"
+                    d_shps_off = {ws_dash_chk.Shapes(k).Name for k in range(1, ws_dash_chk.Shapes.Count + 1)}
+                    assert "PET_LINKED_HERO" in d_shps_off, f"Missing PET_LINKED_HERO in {fpath.name}"
+                    assert int(wb.Sheets(5).Range("D2").Value) == 6, f"Expected _PetFrames!D2=6 at 100%, got {wb.Sheets(5).Range('D2').Value}"
                 else:
                     chk_cell = ws_dash_chk.Range("B34") if folder == "mobile_portrait_sheets" else ws_dash_chk.Range("F16")
                     assert chk_cell.CellControl.Type == 2, f"Expected native CellControl checkbox (2) at {chk_cell.Address} in {fpath.name}"
+
+                # Verify Donut Chart 1 has zero slice labels & centered DONUT_PCT_LBL textbox!
+                ch1 = ws_dash_chk.ChartObjects(1).Chart
+                c_shps = {ch1.Shapes(k).Name for k in range(1, ch1.Shapes.Count + 1)}
+                assert "DONUT_PCT_LBL" in c_shps, f"Missing DONUT_PCT_LBL in Chart 1 of {fpath.name}"
+                for s_i in range(1, ch1.SeriesCollection().Count + 1):
+                    assert not ch1.SeriesCollection(s_i).HasDataLabels, f"Stray slice data labels on Chart 1 Series {s_i} of {fpath.name}"
 
                 if ext == "xlsm":
                     assert wb.HasVBProject, f"Missing VBProject in {fpath.name}"
@@ -136,7 +146,7 @@ def main():
                     d_shps = {ws_dash.Shapes(k).Name for k in range(1, ws_dash.Shapes.Count + 1)}
                     v_shps = {ws_voc.Shapes(k).Name for k in range(1, ws_voc.Shapes.Count + 1)}
                     s_shps = {ws_st.Shapes(k).Name for k in range(1, ws_st.Shapes.Count + 1)}
-                    for req in ["BTN_PREV_DAY", "BTN_TODAY", "BTN_NEXT_DAY", "BTN_FX_TOGGLE", "BTN_UNDO", "BTN_DEMO_FX", "BTN_ROLL_DICE", "SPR_HERO_S0", "SPR_HERO_S5"]:
+                    for req in ["BTN_PREV_DAY", "BTN_TODAY", "BTN_NEXT_DAY", "BTN_FX_TOGGLE", "BTN_UNDO", "BTN_DEMO_FX", "BTN_ROLL_DICE", "SPR_HERO_S0", "SPR_HERO_S5", "CELEB_BANNER", "FX_SPARK_1", "FX_SPARK_10", "CHK_DAY_1", "CHK_DAY_10", "CHK_SRS_1", "CHK_SRS_6"]:
                         assert req in d_shps, f"Missing shape {req} in {fpath.name}"
                     for req in ["BTN_HIDE_MEANING", "BTN_HIDE_WORD"]:
                         assert req in v_shps, f"Missing shape {req} in {fpath.name}"

@@ -152,6 +152,203 @@ def add_form_checkboxes(ws, coords: list, on_action: str = "") -> int:
     return added
 
 
+def add_pastel_shape_checkboxes(ws, theme: dict, day_coords: list, srs_coords: list, on_action: str = "ToggleVocabCheck") -> int:
+    """
+    Create custom 17.5x17.5pt Rounded Rectangle CheckBox Shapes (Habit Tracker aesthetic)
+    centered over `;;;` boolean cells in ProMacro:
+      - Unchecked (FALSE): #FFFFFF fill, 1.25pt dusty pastel border, empty text
+      - Checked   (TRUE):  theme accent fill & border, bold crisp white ✓ centered!
+    """
+    cb_sz = 17.5
+    bgr_white = 0xFFFFFF
+    bgr_accent = hex_to_bgr(theme["accent"])
+    bgr_box_off = hex_to_bgr(theme["check_box"])
+    added = 0
+
+    all_items = [(f"CHK_DAY_{i+1}", r, c) for i, (r, c) in enumerate(day_coords)] + [
+        (f"CHK_SRS_{i+1}", r, c) for i, (r, c) in enumerate(srs_coords)
+    ]
+    for shp_name, row_1, col_1 in all_items:
+        cell = ws.Cells(row_1, col_1)
+        is_chk = bool(cell.Value)
+        left = float(cell.Left) + max(0.5, (float(cell.Width) - cb_sz) / 2.0)
+        top = float(cell.Top) + max(0.5, (float(cell.Height) - cb_sz) / 2.0)
+
+        shp = ws.Shapes.AddShape(5, left, top, cb_sz, cb_sz)  # msoShapeRoundedRectangle = 5
+        shp.Name = shp_name
+        shp.LockAspectRatio = -1
+        try:
+            shp.Adjustments[1] = 0.22
+        except Exception:
+            pass
+        shp.Placement = 1  # xlMoveAndSize
+
+        shp.Fill.Solid()
+        shp.Fill.ForeColor.RGB = bgr_accent if is_chk else bgr_white
+        shp.Line.Visible = -1
+        shp.Line.Weight = 1.25
+        shp.Line.ForeColor.RGB = bgr_accent if is_chk else bgr_box_off
+
+        shp.TextFrame.HorizontalAlignment = -4108
+        shp.TextFrame.VerticalAlignment = -4108
+        tf2 = shp.TextFrame2
+        tf2.AutoSize = 0
+        tf2.WordWrap = 0
+        tf2.VerticalAnchor = 3  # msoAnchorMiddle
+        tf2.MarginLeft = 0
+        tf2.MarginRight = 0
+        tf2.MarginTop = 0
+        tf2.MarginBottom = 0
+
+        tr = tf2.TextRange
+        tr.Text = "\u2713" if is_chk else ""
+        tr.ParagraphFormat.Alignment = 2
+        tr.Font.Name = "Be Vietnam Pro"
+        tr.Font.Size = 11.5
+        tr.Font.Bold = -1
+        tr.Font.Fill.ForeColor.RGB = bgr_white
+
+        if on_action:
+            shp.OnAction = on_action
+        added += 1
+    return added
+
+
+def add_celebration_banner_and_sparks(ws_dash, theme: dict):
+    """
+    Pre-place permanent CELEB_BANNER right at B10:D10 (Pet Frame header bar, BELOW Rows 1-6
+    Title Plaque) and 10 lightweight hidden FX_SPARK_1..10 shapes inside B11:D19 so hitting 100%
+    never stutters via AddShape/DeleteShape churn!
+    """
+    bgr_light = hex_to_bgr(theme["accent_light"])
+    bgr_accent = hex_to_bgr(theme["accent"])
+    bgr_ink = hex_to_bgr(theme["text_dark"])
+    bgr_sec = hex_to_bgr(theme["secondary"])
+    bgr_ter = hex_to_bgr(theme["tertiary"])
+
+    hdr = ws_dash.Range("B10:D10")
+    cb = ws_dash.Shapes.AddShape(5, float(hdr.Left) + 1.0, float(hdr.Top) - 1.5, float(hdr.Width) - 2.0, 33.0)
+    cb.Name = "CELEB_BANNER"
+    try:
+        cb.Adjustments[1] = 0.28
+    except Exception:
+        pass
+    cb.Fill.Solid()
+    cb.Fill.ForeColor.RGB = bgr_light
+    cb.Line.Visible = -1
+    cb.Line.Weight = 1.5
+    cb.Line.ForeColor.RGB = bgr_accent
+    cb.Placement = 1
+
+    tf2 = cb.TextFrame2
+    tf2.WordWrap = -1
+    tf2.VerticalAnchor = 3
+    tf2.MarginLeft = 6
+    tf2.MarginRight = 6
+    tf2.MarginTop = 2
+    tf2.MarginBottom = 2
+    tr = tf2.TextRange
+    tr.Text = f"🎉 CHÚC MỪNG! Đạt 100% hôm nay — {theme['vn_name']} đang ăn mừng!"
+    tr.ParagraphFormat.Alignment = 2
+    tr.Font.Name = "Be Vietnam Pro"
+    tr.Font.Size = 8.8
+    tr.Font.Bold = -1
+    tr.Font.Fill.ForeColor.RGB = bgr_ink
+    cb.Visible = -1  # Initial workbook starts at 8/8 = 100%
+
+    box = ws_dash.Range("B11:D19")
+    bx, by, bw, bh = float(box.Left), float(box.Top), float(box.Width), float(box.Height)
+    pal = [bgr_accent, bgr_sec, bgr_ter, bgr_light, 0x70E0FF]
+    coords = [
+        (0.14, 0.16), (0.30, 0.10), (0.50, 0.14), (0.70, 0.10), (0.86, 0.16),
+        (0.12, 0.42), (0.88, 0.42), (0.18, 0.68), (0.82, 0.68), (0.50, 0.78),
+    ]
+    for k, (rx, ry) in enumerate(coords, start=1):
+        mso_type = 21 if (k % 2 == 0) else 92  # msoShapeHeart=21, msoShape5pointStar=92
+        sz = 10.5 if (k % 3 == 0) else 8.5
+        sp = ws_dash.Shapes.AddShape(mso_type, bx + bw * rx - sz / 2.0, by + bh * ry - sz / 2.0, sz, sz)
+        sp.Name = f"FX_SPARK_{k}"
+        sp.Fill.Solid()
+        sp.Fill.ForeColor.RGB = pal[(k - 1) % len(pal)]
+        sp.Line.Visible = 0
+        sp.Placement = 1
+        sp.Visible = 0
+
+
+def fix_donut_center_textbox(ws_dash, ws_stats, theme: dict):
+    """
+    Disable ALL Donut slice data labels and embed a crisp formula-linked transparent TextBox
+    (`DONUT_PCT_LBL`) dead-center inside Chart 1's hollow white center!
+    """
+    if ws_dash.ChartObjects().Count < 1:
+        return
+    ch_obj = ws_dash.ChartObjects(1)
+    ch = ch_obj.Chart
+
+    # Remove any slice data labels on all series
+    for s_idx in range(1, ch.SeriesCollection().Count + 1):
+        try:
+            ch.SeriesCollection(s_idx).HasDataLabels = False
+        except Exception:
+            pass
+
+    # Clean up prior DONUT_PCT_LBL if present
+    for k in range(ch.Shapes.Count, 0, -1):
+        try:
+            if ch.Shapes(k).Name == "DONUT_PCT_LBL":
+                ch.Shapes(k).Delete()
+        except Exception:
+            pass
+
+    prof = theme["chart_profile"]
+    if prof == "ragdoll":
+        target_formula = f"='{ws_stats.Name}'!$Y$2"
+        y_ratio = 0.56
+        font_sz = 16.0
+    elif prof == "aurora":
+        target_formula = f"='{ws_stats.Name}'!$AN$2"
+        y_ratio = 0.56
+        font_sz = 16.0
+    elif prof in ("shorthair", "seal"):
+        target_formula = f"='{ws_dash.Name}'!$C$21"
+        y_ratio = 0.50
+        font_sz = 16.0
+    else:
+        target_formula = f"='{ws_dash.Name}'!$C$21"
+        y_ratio = 0.50
+        font_sz = 18.0
+
+    # Ensure PlotArea coordinates are finalized cleanly before computing InsideLeft/InsideTop
+    pa = ch.PlotArea
+    cx = float(pa.InsideLeft) + float(pa.InsideWidth) / 2.0
+    cy = float(pa.InsideTop) + float(pa.InsideHeight) * y_ratio
+    tb_w, tb_h = 74.0, 28.0
+
+    tb = ch.Shapes.AddTextbox(1, cx - tb_w / 2.0, cy - tb_h / 2.0, tb_w, tb_h)
+    tb.Name = "DONUT_PCT_LBL"
+    tb.Fill.Visible = 0
+    tb.Line.Visible = 0
+    tb.OLEFormat.Object.Formula = target_formula
+
+    tb.TextFrame.HorizontalAlignment = -4108
+    tb.TextFrame.VerticalAlignment = -4108
+    tf2 = tb.TextFrame2
+    tf2.AutoSize = 0
+    tf2.WordWrap = 0
+    tf2.VerticalAnchor = 3
+    tf2.MarginLeft = 0
+    tf2.MarginRight = 0
+    tf2.MarginTop = 0
+    tf2.MarginBottom = 0
+
+    tr = tf2.TextRange
+    tr.ParagraphFormat.Alignment = 2
+    tr.Font.Name = "Be Vietnam Pro"
+    tr.Font.Size = font_sz
+    tr.Font.Bold = -1
+    tr.Font.Fill.ForeColor.RGB = hex_to_bgr(theme["accent_dark"])
+
+
 def add_linked_pet_hero(ws_dash, ws_pf):
     """Copy `_PetFrames!B2` and Paste(Link=True) as `PET_LINKED_HERO` driven by `=CurrentPetImg`!"""
     ws_pf.Visible = -1  # Briefly visible so Range.Copy() + Linked Paste succeeds cleanly
@@ -245,9 +442,10 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
         if wb.Sheets.Count >= 5:
             wb.Sheets(5).Visible = 2
 
-        # 4. Universal 1-click Form Control CheckBoxes over F16:F25 & B30:B35 (works in Excel 2016-365!)
-        dash_cb_coords = [(r, 6) for r in range(16, 26)] + [(r, 2) for r in range(30, 36)]
-        add_form_checkboxes(ws_dash, dash_cb_coords, on_action="OnDashCheckBoxClick")
+        # 4. Custom 1-click Pastel Rounded-Rectangle CheckBoxes (Habit Tracker aesthetic, ZERO black Form CheckBoxes!)
+        day_coords = [(r, 6) for r in range(16, 26)]
+        srs_coords = [(r, 2) for r in range(30, 36)]
+        add_pastel_shape_checkboxes(ws_dash, theme, day_coords, srs_coords, on_action="ToggleVocabCheck")
 
         # 5. Named Sprite Stack SPR_HERO_S0..S5 directly from Astra's 640x640 transparent PNGs!
         stage_box = ws_dash.Range("B11:D19")
@@ -271,6 +469,10 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
             pic.Visible = -1 if st == 5 else 0
             pic.Placement = 1
 
+        # 6. Pre-placed Pet-Header Celebration Banner (B10:D10) & hidden FX sparks + Centered Donut TextBox!
+        add_celebration_banner_and_sparks(ws_dash, theme)
+        fix_donut_center_textbox(ws_dash, ws_stats, theme)
+
         ws_guide.Activate()
         excel.CalculateFull()
         wb.Save()
@@ -284,6 +486,7 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
         ws_guide = wb.Sheets(1)
         ws_dash = wb.Sheets(2)
         ws_vocab = wb.Sheets(3)
+        ws_stats = wb.Sheets(4)
         ws_pf = wb.Worksheets("_PetFrames")
 
         add_cropped_banner(ws_guide, theme["banner_path"], "G1:N6", "GuideBanner", tmp_dir)
@@ -294,9 +497,25 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
         add_form_checkboxes(ws_dash, dash_cb_coords)
         add_form_checkboxes(ws_vocab, [(5, 4), (5, 7)])
 
-        # Live 6-stage Dynamic Linked Picture (=CurrentPetImg) with zero Macro!
+        # Live 6-stage Dynamic Linked Picture (=CurrentPetImg) + Centered Donut TextBox!
         add_linked_pet_hero(ws_dash, ws_pf)
+        fix_donut_center_textbox(ws_dash, ws_stats, theme)
 
+        ws_guide.Activate()
+        excel.CalculateFull()
+        wb.Save()
+    finally:
+        wb.Close(False)
+
+
+def enhance_donut_only(excel, theme, fpath: Path):
+    """Preserve Google Sheets & Mobile Native CheckBoxes 100% intact while centering Chart 1 Donut % TextBox!"""
+    wb = excel.Workbooks.Open(str(fpath))
+    try:
+        ws_guide = wb.Sheets(1)
+        ws_dash = wb.Sheets(2)
+        ws_stats = wb.Sheets(4)
+        fix_donut_center_textbox(ws_dash, ws_stats, theme)
         ws_guide.Activate()
         excel.CalculateFull()
         wb.Save()
@@ -320,16 +539,22 @@ def main():
     with tempfile.TemporaryDirectory(prefix="vocab_banners_") as td:
         tmp_dir = Path(td)
         try:
-            print(f"=== ENHANCING {len(selected)*2} DESKTOP EXCEL WORKBOOKS ({len(selected)} PRO + {len(selected)} OFFLINE) VIA COM ===")
+            print(f"=== ENHANCING {len(selected)*4} WORKBOOKS (PRO + OFFLINE + GS + MOBILE DONUT CENTER) VIA COM ===")
             for idx, theme in enumerate(selected, start=1):
                 pro_p = ROOT / "templates" / "pro_macro" / f"{theme['file_stem']}_ProMacro.xlsm"
                 enhance_pro_macro(excel, theme, pro_p, tmp_dir)
-                print(f"  [PRO {theme['num']:02d} ({idx:02d}/{len(selected)})]     Banners + 12 Pills + SPR_HERO_S0..S5 -> {pro_p.name}")
+                print(f"  [PRO {theme['num']:02d} ({idx:02d}/{len(selected)})]     Banners + PastelCheckShapes + CELEB_BANNER + DonutPct -> {pro_p.name}")
 
                 off_p = ROOT / "templates" / "excel_universal_offline" / f"{theme['file_stem']}_UniversalOffline.xlsx"
                 enhance_universal_offline(excel, theme, off_p, tmp_dir)
-                print(f"  [OFFLINE {theme['num']:02d} ({idx:02d}/{len(selected)})] Banners + CheckBoxes + LinkedPet    -> {off_p.name}")
-            print(f"Done! All {len(selected)*2} desktop workbooks enhanced cleanly via Excel COM.")
+                print(f"  [OFFLINE {theme['num']:02d} ({idx:02d}/{len(selected)})] Banners + FormCheckBoxes + LinkedPet + DonutPct  -> {off_p.name}")
+
+                gs_p = ROOT / "templates" / "google_sheets_edition" / f"{theme['file_stem']}_GoogleSheets.xlsx"
+                enhance_donut_only(excel, theme, gs_p)
+
+                mob_p = ROOT / "templates" / "mobile_portrait_sheets" / f"{theme['file_stem']}_MobilePortrait.xlsx"
+                enhance_donut_only(excel, theme, mob_p)
+            print(f"Done! All {len(selected)*4} workbooks enhanced cleanly via Excel COM.")
         finally:
             excel.Quit()
 

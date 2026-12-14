@@ -997,6 +997,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
         (33, "MSG_DICE_PARTIAL", "🎲 Đã giữ các từ đã thuộc & đổi mới các dòng chưa tích!"),
         (34, "MSG_PROMOTE_PRE", "🌱 Xong đợt ôn! Đã tự động đẩy"),
         (35, "MSG_PROMOTE_POST", "từ 'Mới học' sang 'Đang ôn'!"),
+        (36, "CHECK_BOX_COLOR", theme["check_box"]),
     ]
     for row_1, key, val in vba_cfg:
         ws.write_string(row_1 - 1, 26, key, fmt["calc_cell"])
@@ -1252,13 +1253,6 @@ def create_theme_charts(wb, theme):
             "categories": [SH_STATS, 1, 22, 2, 22],
             "values": [SH_STATS, 1, 23, 2, 23],
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
-            "data_labels": {
-                "percentage": True,
-                "custom": [
-                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
-                    {"delete": True},
-                ],
-            },
         })
         style_chart_common(c1, theme, "🌸 Tỷ lệ hoàn thành ngày")
 
@@ -1349,13 +1343,6 @@ def create_theme_charts(wb, theme):
             "categories": [SH_STATS, 1, 22, 2, 22],
             "values": [SH_STATS, 1, 23, 2, 23],
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
-            "data_labels": {
-                "percentage": True,
-                "custom": [
-                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
-                    {"delete": True},
-                ],
-            },
         })
         style_chart_common(c1, theme, "🌙 Vòng tròn tiến độ ngày")
 
@@ -1394,13 +1381,6 @@ def create_theme_charts(wb, theme):
             "categories": [SH_STATS, 1, 22, 2, 22],
             "values": [SH_STATS, 1, 23, 2, 23],
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
-            "data_labels": {
-                "percentage": True,
-                "custom": [
-                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
-                    {"delete": True},
-                ],
-            },
         })
         style_chart_common(c1, theme, "🍯 Hoàn thành mục tiêu ngày")
 
@@ -1460,13 +1440,6 @@ def create_theme_charts(wb, theme):
             "categories": [SH_STATS, 1, 22, 2, 22],
             "values": [SH_STATS, 1, 23, 2, 23],
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
-            "data_labels": {
-                "percentage": True,
-                "custom": [
-                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
-                    {"delete": True},
-                ],
-            },
         })
         style_chart_common(c1, theme, "🧸 Hoàn thành mục tiêu ngày")
 
@@ -1569,13 +1542,6 @@ def create_theme_charts(wb, theme):
             "categories": [SH_STATS, 1, 22, 2, 22],
             "values": [SH_STATS, 1, 23, 2, 23],
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
-            "data_labels": {
-                "percentage": True,
-                "custom": [
-                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
-                    {"delete": True},
-                ],
-            },
         })
         style_chart_common(c1, theme, "🌸 Hoàn thành mục tiêu ngày")
 
@@ -1622,13 +1588,6 @@ def create_theme_charts(wb, theme):
             "categories": [SH_STATS, 1, 22, 2, 22],
             "values": [SH_STATS, 1, 23, 2, 23],
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
-            "data_labels": {
-                "percentage": True,
-                "custom": [
-                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
-                    {"delete": True},
-                ],
-            },
         })
         style_chart_common(c1, theme, "🌠 Tỷ lệ hoàn thành ngày")
 
