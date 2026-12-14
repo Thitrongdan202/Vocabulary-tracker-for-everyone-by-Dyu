@@ -9,7 +9,7 @@
 [![Templates](https://img.shields.io/badge/Templates-10%20Themes%20%C3%97%204%20Editions-5A9B67?style=for-the-badge)](#-choose-your-edition--download)
 [![4 Sheets Clean](https://img.shields.io/badge/Architecture-4%20Clean%20Sheets-7E6BC4?style=for-the-badge)](#-clean-4-sheet-architecture-no-_database)
 
-*Unified under a single master layout featuring **crisp anime landscape banners**, **60 high-res 640×640 chibi pet sprites**, **1-click native pastel checkboxes**, a repeatable **Fisher-Yates `🎲 Đổ Xúc Xắc` randomizer button**, **2-way `Vocab Bank ↔ Dashboard` SRS lifecycle with auto-promote**, **4 clean visible sheets**, and a **top-left celebration toast** that never overlaps data tables!*
+*Unified under a single master layout featuring **crisp anime landscape banners**, **60 high-res 2D hand-drawn chibi cat & Japanese dog sprites**, **handwritten `Dancing Script` + `Mali` paired with `Be Vietnam Pro` typography**, **1-click native pastel checkboxes**, a repeatable **Fisher-Yates `🎲 Đổ Xúc Xắc` randomizer button**, **2-way `Vocab Bank ↔ Dashboard` SRS lifecycle with auto-promote**, **4 clean visible sheets**, and a **top-left celebration toast** that never overlaps data tables!*
 
 </div>
 

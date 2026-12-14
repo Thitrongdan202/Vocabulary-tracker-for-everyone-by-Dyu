@@ -9,7 +9,7 @@
 [![Templates](https://img.shields.io/badge/Templates-10%20Ch%E1%BB%A7%20%C4%90%E1%BB%81%20%C3%97%204%20Bi%E1%BA%BFn%20Th%E1%BB%83-5A9B67?style=for-the-badge)](#-chọn-phiên-bản-phù-hợp-với-bạn--tải-về)
 [![4 Sheets Clean](https://img.shields.io/badge/C%E1%BA%A5u%20Tr%C3%BAc-4%20Sheet%20G%E1%BB%8Dn%20S%E1%BA%A1ch-7E6BC4?style=for-the-badge)](#-cấu-trúc-4-sheet-gọn-sạch-không-_database)
 
-*Thiết kế đồng nhất theo khung Master Layout chuẩn mực với **tranh phong cảnh anime sắc nét**, **60 sprite mèo/chó chibi 640×640 độ phân giải cao**, **ô tích Native Checkbox 1-click chuẩn pastel dịu**, **nút `🎲 Đổ Xúc Xắc` xáo trộn từ cần ôn Fisher-Yates**, **liên kết 2 chiều `Kho Từ Vựng ↔ Dashboard` tự động đẩy `Mới học → Đang ôn`**, **4 sheet hiển thị gọn sạch** và thông báo ăn mừng gọn đẹp ở **góc trái trên**!*
+*Thiết kế đồng nhất theo khung Master Layout chuẩn mực với **tranh phong cảnh anime sắc nét**, **trọn bộ 60 sprite mèo & cún Nhật chibi vẽ tay 2D độ phân giải cao**, **hệ font viết tay `Dancing Script` + `Mali` phối `Be Vietnam Pro` chuẩn dấu tiếng Việt**, **ô tích Native Checkbox 1-click chuẩn pastel dịu**, **nút `🎲 Đổ Xúc Xắc` xáo trộn từ cần ôn Fisher-Yates**, **liên kết 2 chiều `Kho Từ Vựng ↔ Dashboard` tự động đẩy `Mới học → Đang ôn`**, **4 sheet hiển thị gọn sạch** và thông báo ăn mừng gọn đẹp ở **góc trái trên**!*
 
 </div>
 

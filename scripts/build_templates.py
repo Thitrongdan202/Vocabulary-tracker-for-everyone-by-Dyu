@@ -33,7 +33,8 @@ QR_PATH = ASSETS / "qr_monster.png"
 VBA_DIR = ROOT / "vba_scripts"
 VBA_BIN = VBA_DIR / "vbaProject.bin"
 
-FONT_TITLE = "Quicksand"
+FONT_HERO = "Dancing Script"
+FONT_HEADING = "Mali"
 FONT_BODY = "Be Vietnam Pro"
 
 SH_GUIDE = "📖 Hướng Dẫn"
@@ -103,8 +104,8 @@ def make_formats(wb, theme, is_mobile=False):
             valign="bottom",
         ),
         "plaque_title": f(
-            font_name=FONT_TITLE,
-            font_size=18 if not is_mobile else 17,
+            font_name=FONT_HERO,
+            font_size=26 if not is_mobile else 24,
             bold=True,
             font_color=t["accent_dark"],
             bg_color="#FFFFFF",
@@ -112,6 +113,7 @@ def make_formats(wb, theme, is_mobile=False):
             border_color=t["border"],
             align="center",
             valign="vcenter",
+            text_wrap=True,
         ),
         "plaque_sub": f(
             font_size=9.5 if not is_mobile else 10.5,
@@ -129,8 +131,8 @@ def make_formats(wb, theme, is_mobile=False):
             border_color=t["border"],
         ),
         "card_title": f(
-            font_name=FONT_TITLE,
-            font_size=14 if is_mobile else 12,
+            font_name=FONT_HEADING,
+            font_size=13.5 if is_mobile else 12.5,
             bold=True,
             font_color=t["accent_dark"],
             bg_color=t["bg_soft"],
@@ -140,8 +142,8 @@ def make_formats(wb, theme, is_mobile=False):
             indent=1,
         ),
         "card_title_center": f(
-            font_name=FONT_TITLE,
-            font_size=14 if is_mobile else 12,
+            font_name=FONT_HEADING,
+            font_size=13.5 if is_mobile else 12.5,
             bold=True,
             font_color=t["accent_dark"],
             bg_color=t["bg_soft"],
@@ -176,7 +178,7 @@ def make_formats(wb, theme, is_mobile=False):
             align="center",
         ),
         "kpi_val": f(
-            font_name=FONT_TITLE,
+            font_name=FONT_BODY,
             font_size=22 if is_mobile else 20,
             bold=True,
             font_color=t["accent_dark"],
@@ -186,7 +188,7 @@ def make_formats(wb, theme, is_mobile=False):
             align="center",
         ),
         "kpi_pct": f(
-            font_name=FONT_TITLE,
+            font_name=FONT_BODY,
             font_size=22 if is_mobile else 20,
             bold=True,
             font_color=t["accent_dark"],
@@ -239,8 +241,8 @@ def make_formats(wb, theme, is_mobile=False):
             align="center",
         ),
         "stage_badge": f(
-            font_name=FONT_TITLE,
-            font_size=14 if is_mobile else 12,
+            font_name=FONT_HEADING,
+            font_size=13.5 if is_mobile else 12,
             bold=True,
             font_color=t["accent_dark"],
             bg_color=t["accent_light"],
@@ -249,7 +251,7 @@ def make_formats(wb, theme, is_mobile=False):
             align="center",
         ),
         "stage_pct": f(
-            font_name=FONT_TITLE,
+            font_name=FONT_BODY,
             font_size=18 if is_mobile else 16,
             bold=True,
             font_color=t["text_dark"],
@@ -270,7 +272,7 @@ def make_formats(wb, theme, is_mobile=False):
             align="center",
         ),
         "tbl_hdr": f(
-            font_name=FONT_TITLE,
+            font_name=FONT_BODY,
             font_size=hdr_sz,
             bold=True,
             font_color="#FFFFFF",
@@ -373,8 +375,8 @@ def make_formats(wb, theme, is_mobile=False):
             text_wrap=True,
         ),
         "sec_banner": f(
-            font_name=FONT_TITLE,
-            font_size=15 if is_mobile else 14,
+            font_name=FONT_HEADING,
+            font_size=16 if is_mobile else 16.5,
             bold=True,
             font_color=t["text_dark"],
             bg_color=t["accent_light"],
@@ -393,8 +395,8 @@ def make_formats(wb, theme, is_mobile=False):
             text_wrap=True,
         ),
         "qr_title": f(
-            font_name=FONT_TITLE,
-            font_size=13,
+            font_name=FONT_HEADING,
+            font_size=12.5,
             bold=True,
             font_color=t["accent_dark"],
             bg_color=t["accent_light"],
@@ -424,7 +426,7 @@ def make_formats(wb, theme, is_mobile=False):
             text_wrap=True,
         ),
         "strip_cap": f(
-            font_name=FONT_TITLE,
+            font_name=FONT_BODY,
             font_size=9.5,
             bold=True,
             font_color=t["accent_dark"],
@@ -520,31 +522,31 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
 
         ws.set_row(5, 20)
         ws.merge_range("B6:E6", f"VOCABULARY / DYU • {theme['num']:02d}", fmt["plaque_kicker"])
-        ws.set_row(6, 30)
+        ws.set_row(6, 44)
         ws.merge_range("B7:E7", theme["en_name"], fmt["plaque_title"])
         ws.set_row(7, 22)
         ws.merge_range("B8:E8", theme["scene_vn"], fmt["plaque_sub"])
 
         cards = [
-            ("🎯 1. Chỉnh mục tiêu 6–10 từ/ngày",
-             f"Mở tab {sh_dash} -> chọn ô 'Mục tiêu (6–10)' (mặc định 8 từ). Tích ☑ từng từ khi thuộc!"),
-            (f"🎉 2. Nuôi {pet} lớn & Ăn mừng 100%",
+            ("🎯 1. Chỉnh Mục Tiêu 6–10 Từ/Ngày",
+             f"Mở tab {sh_dash} -> chọn ô 'Mục tiêu (6–10)' (mặc định 8 từ). Tích 1-click từng từ khi thuộc!"),
+            (f"🎉 2. Nuôi {pet.capitalize()} Lớn & Ăn Mừng 100%",
              f"{pet.capitalize()} lớn qua 6 mốc: 0% Ngủ say -> 20% Tỉnh giấc -> 40% Đọc thẻ -> 70% Cổ vũ -> 90% Phụ kiện -> 100% Ăn mừng!"),
             ("🃏 3. Flashcard Che Nghĩa / Che Từ & SRS",
-             "Mở tab 📚 Kho Từ Vựng (nguồn dữ liệu trung tâm duy nhất) -> bật Che Nghĩa / Che Từ để dò bài. Lịch ôn SRS (+1/+3/+7/+14 ngày) chạy tự động!"),
-            (f"✨ 4. Phiên bản {ed_title}", ed_desc),
+             "Mở tab 📚 Kho Từ Vựng (nguồn dữ liệu trung tâm) -> bật Che Nghĩa / Che Từ để dò bài. Lịch ôn SRS (+1/+3/+7/+14 ngày) chạy tự động!"),
+            (f"✨ 4. Phiên Bản {ed_title}", ed_desc),
         ]
         cur_r = 9
         for title, body in cards:
-            ws.set_row(cur_r, 28)
+            ws.set_row(cur_r, 34)
             ws.merge_range(cur_r, 1, cur_r, 4, title, fmt["card_title"])
-            ws.set_row(cur_r + 1, 90)
+            ws.set_row(cur_r + 1, 92)
             ws.merge_range(cur_r + 1, 1, cur_r + 1, 4, body, fmt["card_body"])
             ws.set_row(cur_r + 2, 10)
             cur_r += 3
 
-        ws.set_row(cur_r, 30)
-        ws.merge_range(cur_r, 1, cur_r, 4, "⚡ Ủng hộ Dyu 1 lon Monster nhé!", fmt["qr_title"])
+        ws.set_row(cur_r, 34)
+        ws.merge_range(cur_r, 1, cur_r, 4, "⚡ Mời Dyu một lon Monster nhé!", fmt["qr_title"])
         for rr in range(cur_r + 1, cur_r + 16):
             ws.set_row(rr, 22)
         ws.merge_range(cur_r + 1, 1, cur_r + 15, 4, "", fmt["card_body_center"])
@@ -560,27 +562,27 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
     paint_canvas(ws, 46, 15, fmt["canvas"])
 
     # Rows 1..6: Left crisp white Title Plaque (B1:E6) + Right crisp full-bleed Anime Scenery Banner (G1:N6)!
-    for r in range(6):
-        ws.set_row(r, 24)
+    for r, rh in enumerate([22, 22, 38, 38, 22, 22]):
+        ws.set_row(r, rh)
     ws.merge_range("B1:E2", f"VOCABULARY / DYU  •  {theme['num']:02d}", fmt["plaque_kicker"])
     ws.merge_range("B3:E4", theme["en_name"], fmt["plaque_title"])
     ws.merge_range("B5:E6", theme["scene_vn"], fmt["plaque_sub"])
     ws.merge_range("G1:N6", "", fmt["banner_frame"])
     # For non-COM editions (Google Sheets), insert cropped banner directly; COM editions refine exact pixel fit!
     if edition not in ("pro_macro", "excel_universal_offline"):
-        b_buf = cropped_banner_bytes(theme["banner_path"], 960, 210)
-        ws.insert_image("G1", "guide_banner.png", {"image_data": b_buf, "x_offset": 2, "y_offset": 2, "x_scale": 0.87, "y_scale": 0.88})
+        b_buf = cropped_banner_bytes(theme["banner_path"], 960, 220)
+        ws.insert_image("G1", "guide_banner.png", {"image_data": b_buf, "x_offset": 2, "y_offset": 2, "x_scale": 0.87, "y_scale": 0.96})
 
     ws.set_row(6, 10)
-    ws.set_row(7, 32)
-    ws.merge_range("B8:N8", f"✨ HƯỚNG DẪN SỬ DỤNG NHANH  —  {theme['vn_name'].upper()}  ({ed_title}) ✨", fmt["sec_banner"])
+    ws.set_row(7, 42)
+    ws.merge_range("B8:N8", f"✨ Hướng Dẫn Sử Dụng Nhanh — {theme['vn_name']} ({ed_title}) ✨", fmt["sec_banner"])
     ws.set_row(8, 10)
 
     # 4 Guide Cards (B10:J30) + VietQR Card (L10:N30)
-    ws.set_row(9, 28)
-    ws.merge_range("B10:E10", "🎯 BƯỚC 1: Chỉnh Mục Tiêu 6–10 Từ/Ngày", fmt["card_title"])
-    ws.merge_range("G10:J10", f"🎉 BƯỚC 2: Tích Từ & Hiệu Ứng {pet.capitalize()} Ăn Mừng", fmt["card_title"])
-    ws.merge_range("L10:N10", "⚡ Ủng hộ Dyu lon Monster", fmt["qr_title"])
+    ws.set_row(9, 32)
+    ws.merge_range("B10:E10", "🎯 Bước 1: Mục Tiêu 6–10 Từ & Đổ Xúc Xắc", fmt["card_title"])
+    ws.merge_range("G10:J10", f"🎉 Bước 2: Tích Từ & Hiệu Ứng {pet.capitalize()} Ăn Mừng", fmt["card_title"])
+    ws.merge_range("L10:N10", "⚡ Mời Dyu một lon Monster", fmt["qr_title"])
 
     for r in range(10, 19):
         ws.set_row(r, 21)
@@ -601,9 +603,9 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
     )
 
     ws.set_row(19, 10)
-    ws.set_row(20, 28)
-    ws.merge_range("B21:E21", "🃏 BƯỚC 3: Flashcard Che Nghĩa/Che Từ & SRS", fmt["card_title"])
-    ws.merge_range("G21:J21", "✨ BƯỚC 4: 4 Sheet Gọn Sạch — Không _Database", fmt["card_title"])
+    ws.set_row(20, 32)
+    ws.merge_range("B21:E21", "🃏 Bước 3: Flashcard Che Nghĩa/Che Từ & SRS", fmt["card_title"])
+    ws.merge_range("G21:J21", "✨ Bước 4: 4 Sheet Gọn Sạch & Lưu Tự Động", fmt["card_title"])
 
     for r in range(21, 30):
         ws.set_row(r, 21)
@@ -623,15 +625,15 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
 
     # Bottom 6-Stage Evolution Showcase Strip (Rows 32..44) — uses Astra's locked growth_strip.png!
     ws.set_row(30, 10)
-    ws.set_row(31, 28)
-    ws.merge_range("B32:N32", f"🐾 6 KHOẢNH KHẮC TIẾN HÓA CỦA {theme['vn_name'].upper()} (0% → 100% ĂN MỪNG: {theme['celebrate_vn'].upper()})", fmt["card_title_center"])
+    ws.set_row(31, 32)
+    ws.merge_range("B32:N32", f"🐾 Sáu Khoảnh Khắc Của {theme['vn_name']} (0% → 100% Ăn Mừng: {theme['celebrate_vn']})", fmt["card_title_center"])
 
     if theme["strip_has_labels"]:
         for r in range(32, 43):
             ws.set_row(r, 22)
         ws.merge_range("B33:N43", "", fmt["card_body_center"])
         s_buf = png_bytes_96dpi(theme["sprite_dir"] / "growth_strip.png", 1180, 260)
-        ws.insert_image("B33", "growth_strip.png", {"image_data": s_buf, "x_offset": 30, "y_offset": 12, "x_scale": 1.0, "y_scale": 1.0})
+        ws.insert_image("B33", "growth_strip.png", {"image_data": s_buf, "x_offset": 32, "y_offset": 28, "x_scale": 1.0, "y_scale": 1.0})
     else:
         # For Dogs (06-10), Astra's growth_strip.png is 1410x235 art-only -> normalize to exact 96 DPI fit!
         for r in range(32, 41):
@@ -667,8 +669,8 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
     ws.set_column(13, 16, 9, None, {"hidden": True})  # Hidden: N=SRS_Rank, O=LastReviewDate, P=Pool_Order, Q=Pool_Rank
 
     ws.set_row(0, 10)
-    ws.set_row(1, 34)
-    ws.merge_range("B2:M2", f"📚 KHO TỪ VỰNG TRUNG TÂM & FLASHCARD SRS  —  {theme['vn_name']}", fmt["sec_banner"])
+    ws.set_row(1, 42)
+    ws.merge_range("B2:M2", f"📚 Kho Từ Vựng & Flashcard SRS — {theme['vn_name']}", fmt["sec_banner"])
     ws.set_row(2, 24)
     ws.merge_range("B3:M3", "Nguồn dữ liệu trung tâm duy nhất • Tự tính lịch ôn Spaced Repetition (+1 / +3 / +7 / +14 ngày) • Bật Che Nghĩa / Che Từ để dò bài!", fmt["tip_bar"])
     ws.set_row(3, 8)
@@ -811,8 +813,8 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     paint_canvas(ws, 36, len(col_w), fmt["canvas"])
 
     ws.set_row(0, 10)
-    ws.set_row(1, 36)
-    ws.merge_range("B2:K2", f"📊 THỐNG KÊ TUẦN & THÁNG  —  {theme['vn_name']}", fmt["sec_banner"])
+    ws.set_row(1, 42)
+    ws.merge_range("B2:K2", f"📊 Thống Kê Tuần & Tháng — {theme['vn_name']}", fmt["sec_banner"])
     ws.set_row(2, 8)
 
     # ------------------------------------------------------------------
@@ -1021,8 +1023,8 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     # DYNAMIC 5-WEEK CALENDAR TABLE (Rows 11..17 — exact calendar weeks of C4/E4!)
     # ------------------------------------------------------------------
     ws.set_row(9, 10)
-    ws.set_row(10, 28)
-    ws.merge_range("B11:K11", '="📅 CHI TIẾT 5 TUẦN THÁNG "&$C$4&"/"&$E$4&" & XẾP HẠNG CHĂM CHỈ (RANK S / A / B / C)"', fmt["card_title"])
+    ws.set_row(10, 32)
+    ws.merge_range("B11:K11", '="📅 Chi Tiết 5 Tuần Tháng "&$C$4&"/"&$E$4&" & Xếp Hạng Chăm Chỉ (Rank S / A / B / C)"', fmt["card_title"])
 
     ws.set_row(11, 36)
     w_hdrs = [
@@ -1067,9 +1069,9 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
 
     # Unlockable Badges (Cols B..G — Col G width 21 so '★ Đã mở khóa' sits cleanly on 1 SINGLE LINE!)
     ws.set_row(17, 12)
-    ws.set_row(18, 28)
-    ws.merge_range("B19:G19", "🏆 HUY HIỆU MỞ KHÓA (TỰ ĐỘNG THEO THÁNG)", fmt["card_title"])
-    ws.merge_range("I19:K19", "📈 TIẾN ĐỘ 5 TUẦN TRONG THÁNG", fmt["card_title"])
+    ws.set_row(18, 32)
+    ws.merge_range("B19:G19", "🏆 Huy Hiệu Mở Khóa (Tự Động Theo Tháng)", fmt["card_title"])
+    ws.merge_range("I19:K19", "📈 Tiến Độ 5 Tuần Trong Tháng", fmt["card_title"])
 
     ws.set_row(19, 32)
     ws.merge_range("B20:C20", "Huy hiệu", fmt["tbl_hdr"])
@@ -1098,8 +1100,8 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     ws.conditional_format("G21:G26", {"type": "text", "criteria": "containing", "value": "Chưa mở", "format": fmt["cf_locked"]})
 
     ws.set_row(26, 10)
-    ws.set_row(27, 28)
-    ws.merge_range("B28:G28", "🎖️ THANG XẾP HẠNG CHĂM CHỈ", fmt["card_title"])
+    ws.set_row(27, 32)
+    ws.merge_range("B28:G28", "🎖️ Thang Xếp Hạng Chăm Chỉ", fmt["card_title"])
     ws.set_row(28, 46)
     ws.merge_range(
         "B29:G29",
@@ -1124,7 +1126,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
         "fill": {"color": theme["secondary"]},
         "border": {"none": True},
     })
-    ch.set_title({"name": "Từ mới & Lượt ôn 5 tuần", "name_font": {"name": FONT_TITLE, "size": 11, "bold": True, "color": theme["text_dark"]}})
+    ch.set_title({"name": "Từ mới & Lượt ôn 5 tuần", "name_font": {"name": FONT_HEADING, "size": 12, "bold": True, "color": theme["text_dark"]}})
     ch.set_chartarea({"fill": {"color": "#FFFFFF"}, "border": {"color": theme["border"], "width": 1.25}})
     ch.set_plotarea({"fill": {"color": theme["card_cream"]}, "border": {"none": True}})
     ch.set_legend({"position": "bottom", "font": {"name": FONT_BODY, "size": 9, "color": theme["text_dark"]}})
@@ -1140,7 +1142,7 @@ def style_chart_common(chart, theme, title_txt):
     chart.show_hidden_data()
     chart.set_title({
         "name": title_txt,
-        "name_font": {"name": FONT_TITLE, "size": 11, "bold": True, "color": theme["text_dark"]},
+        "name_font": {"name": FONT_HEADING, "size": 12, "bold": True, "color": theme["text_dark"]},
     })
     chart.set_chartarea({"fill": {"color": "#FFFFFF"}, "border": {"color": theme["border"], "width": 1.5}})
     chart.set_plotarea({"fill": {"color": theme["card_cream"]}, "border": {"none": True}})
@@ -1167,7 +1169,7 @@ def create_theme_charts(wb, theme):
             "data_labels": {
                 "percentage": True,
                 "custom": [
-                    {"font": {"name": FONT_TITLE, "size": 12, "bold": True, "color": "#FFFFFF"}},
+                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
                     {"delete": True},
                 ],
             },
@@ -1264,7 +1266,7 @@ def create_theme_charts(wb, theme):
             "data_labels": {
                 "percentage": True,
                 "custom": [
-                    {"font": {"name": FONT_TITLE, "size": 12, "bold": True, "color": "#FFFFFF"}},
+                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
                     {"delete": True},
                 ],
             },
@@ -1309,7 +1311,7 @@ def create_theme_charts(wb, theme):
             "data_labels": {
                 "percentage": True,
                 "custom": [
-                    {"font": {"name": FONT_TITLE, "size": 12, "bold": True, "color": "#FFFFFF"}},
+                    {"font": {"name": FONT_BODY, "size": 12, "bold": True, "color": "#FFFFFF"}},
                     {"delete": True},
                 ],
             },
@@ -1461,7 +1463,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.write_formula("R11", f"='{SH_STATS}'!$F$8", fmt["kpi_pct"])
 
         ws.set_row(9, 10)
-        ws.set_row(10, 28)
+        ws.set_row(10, 32)
         ws.merge_range("B11:E11", f"{icon} {theme['vn_name']}", fmt["card_title_center"])
         for r in range(11, 19):
             ws.set_row(r, 28)
@@ -1503,8 +1505,8 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.merge_range("D30:E30", '="Tháng: "&TEXT(R11,"0%")', fmt["kpi_sub"])
 
         ws.set_row(30, 12)
-        ws.set_row(31, 30)
-        ws.merge_range("B32:E32", "🎯 TÍCH 6–10 TỪ HÔM NAY (Chọn Dropdown / Gõ tay)", fmt["card_title"])
+        ws.set_row(31, 32)
+        ws.merge_range("B32:E32", "🎯 Mục Tiêu 6–10 Từ Hôm Nay", fmt["card_title"])
         ws.set_row(32, 40)
         ws.write("B33", "Tích", fmt["tbl_hdr"])
         ws.write("C33", "Từ vựng ▼", fmt["tbl_hdr"])
@@ -1536,7 +1538,8 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
 
         for r in range(43, 93):
             ws.set_row(r, 22)
-        ws.merge_range("B45:E45", "📊 BIỂU ĐỒ CHUYÊN BIỆT", fmt["card_title_center"])
+        ws.set_row(44, 32)
+        ws.merge_range("B45:E45", "📊 Biểu Đồ Thống Kê Chuyên Biệt", fmt["card_title_center"])
         ws.insert_chart("B46", c1, {"x_offset": 4, "y_offset": 6, "x_scale": 0.96, "y_scale": 0.90})
         ws.insert_chart("B60", c2, {"x_offset": 4, "y_offset": 6, "x_scale": 0.96, "y_scale": 0.90})
         ws.insert_chart("B74", c3, {"x_offset": 4, "y_offset": 6, "x_scale": 0.96, "y_scale": 0.90})
@@ -1547,7 +1550,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     # ------------------------------------------------------------------
     col_w = [
         2.5,               # A margin
-        13.5, 13.5, 13.5,  # B..D: Title Plaque / Pet Companion Card
+        15.5, 15.5, 15.5,  # B..D: Title Plaque (wide enough for 26pt Dancing Script!) / Pet Card
         2.2,               # E gutter
         8.5, 15.5, 11.5,   # F..H: Checkbox / Date / Word
         12, 11.5, 15,      # I..K: Phonetic / Meaning
@@ -1561,15 +1564,15 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     paint_canvas(ws, 57, 20, fmt["canvas"])
 
     # Rows 1..6: Left crisp Milk-White Title Plaque (B1:D6) + Right Full-Bleed Anime Scenery Banner (F1:S6)!
-    for r in range(6):
-        ws.set_row(r, 24)
+    for r, rh in enumerate([22, 22, 38, 38, 22, 22]):
+        ws.set_row(r, rh)
     ws.merge_range("B1:D2", f"VOCABULARY / DYU  •  {theme['num']:02d}", fmt["plaque_kicker"])
     ws.merge_range("B3:D4", theme["en_name"], fmt["plaque_title"])
     ws.merge_range("B5:D6", theme["scene_vn"], fmt["plaque_sub"])
     ws.merge_range("F1:S6", "", fmt["banner_frame"])
     if edition not in ("pro_macro", "excel_universal_offline"):
-        b_buf = cropped_banner_bytes(theme["banner_path"], 1140, 200)
-        ws.insert_image("F1", "dash_banner.png", {"image_data": b_buf, "x_offset": 2, "y_offset": 2, "x_scale": 1.07, "y_scale": 0.93})
+        b_buf = cropped_banner_bytes(theme["banner_path"], 1140, 220)
+        ws.insert_image("F1", "dash_banner.png", {"image_data": b_buf, "x_offset": 2, "y_offset": 2, "x_scale": 1.07, "y_scale": 1.0})
 
     ws.set_row(6, 10)
     # Row 8 (index 7): Date, Daily Target (6-10) & Full-Width Status Bar
@@ -1620,13 +1623,14 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.merge_range("R12:S12", "tháng đang xem", fmt["kpi_sub"])
 
     # Left Column (B10:D26): Pet Companion Stage Card (Crisp white frame showing Astra's 640x640 art!)
-    ws.merge_range("B10:D10", f"{icon} {pet.upper()} ĐỒNG HÀNH", fmt["card_title_center"])
+    ws.set_row(9, 30)
+    ws.merge_range("B10:D10", f"{icon} {pet.capitalize()} Đồng Hành", fmt["card_title_center"])
     for r in range(13, 26):
         ws.set_row(r, 31)
     ws.merge_range("B11:D19", "", fmt["card_body_center"])
     if edition != "pro_macro":
         h_buf = png_bytes_96dpi(hero_sprite, 260, 260)
-        ws.insert_image("B11", "hero_pet.png", {"image_data": h_buf, "x_offset": 26, "y_offset": 12, "x_scale": 1.0, "y_scale": 1.0})
+        ws.insert_image("B11", "hero_pet.png", {"image_data": h_buf, "x_offset": 40, "y_offset": 14, "x_scale": 1.0, "y_scale": 1.0})
 
     ws.set_row(19, 30)
     ws.merge_range(
@@ -1643,8 +1647,8 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.merge_range("B22:D22", '=REPT("█",MIN(10,ROUND(C21*10,0)))&REPT("░",MAX(0,10-ROUND(C21*10,0)))', fmt["progress_bar"])
 
     ws.set_row(22, 30)
-    ws.set_row(23, 30)
-    ws.merge_range("B24:D24", "🐾 6 MỐC TIẾN HÓA NGÀY", fmt["card_title_center"])
+    ws.set_row(23, 32)
+    ws.merge_range("B24:D24", "🐾 Sáu Mốc Tiến Hóa Ngày", fmt["card_title_center"])
     ws.set_row(24, 30)
     ws.set_row(25, 30)
     for col_i, txt in enumerate(["0% Ngủ", "20% Tỉnh", "40% Thẻ"]):
@@ -1659,12 +1663,12 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.conditional_format("D26", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_on"]})
 
     # Middle Panel (F14:M25): Daily 6-10 Word Checklist with 🎲 Đổ Xúc Xắc + Hybrid Dropdown/Manual Input!
-    ws.set_row(13, 32)
+    ws.set_row(13, 33)
     if edition in ("pro_macro", "excel_universal_offline"):
-        ws.merge_range("F14:K14", "🎯 MỤC TIÊU TỪ VỰNG HÔM NAY (Chọn Dropdown / Gõ tay)", fmt["card_title"])
+        ws.merge_range("F14:K14", "🎯 Mục Tiêu Từ Vựng Hôm Nay (Dropdown / Gõ tay)", fmt["card_title"])
         ws.merge_range("L14:M14", "", fmt["pill_tray"])
     else:
-        ws.merge_range("F14:M14", "🎯 MỤC TIÊU TỪ VỰNG HÔM NAY (Chọn Dropdown / Gõ tay / Menu 🎲 Đổ Xúc Xắc)", fmt["card_title"])
+        ws.merge_range("F14:M14", "🎯 Mục Tiêu Từ Vựng Hôm Nay (Dropdown / Gõ tay / Xúc Xắc)", fmt["card_title"])
     ws.set_row(14, 30)
     ws.write("F15", "Tích", fmt["tbl_hdr"])
     ws.merge_range("G15:H15", "Từ vựng ▼", fmt["tbl_hdr"])
@@ -1710,8 +1714,8 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
 
     # Middle-Bottom Panel (B28:S35): SRS Review Queue with 1-Click 'Đã ôn' + Quick 'Mức ôn' Dropdown!
     ws.set_row(26, 12)
-    ws.set_row(27, 28)
-    ws.merge_range("B28:S28", "🔔 TỪ CẦN ÔN HÔM NAY — TÍCH 1-CLICK 'ĐÃ ÔN' HOẶC ĐỔI 'MỨC ÔN' ĐỂ ĐẨY LỊCH SRS (+1/+3/+7/+14 NGÀY)", fmt["card_title"])
+    ws.set_row(27, 32)
+    ws.merge_range("B28:S28", "🔔 Từ Cần Ôn Hôm Nay — Tích 1-Click 'Đã Ôn' Hoặc Đổi 'Mức Ôn' Đẩy Lịch SRS", fmt["card_title"])
     ws.set_row(28, 30)
     ws.write("B29", "Đã ôn", fmt["tbl_hdr"])
     ws.merge_range("C29:D29", "Từ vựng", fmt["tbl_hdr"])
@@ -1749,8 +1753,8 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
 
     # Bottom Analytics Deck (B38:S55): Chart 2 (Left) & Chart 3 (Right)
     ws.set_row(36, 12)
-    ws.set_row(37, 28)
-    ws.merge_range("B38:S38", f"📊 CỤM BIỂU ĐỒ ĐẶC TRƯNG — {theme['charts_vn'].upper()}", fmt["card_title"])
+    ws.set_row(37, 32)
+    ws.merge_range("B38:S38", f"📊 Cụm Biểu Đồ Đặc Trưng — {theme['charts_vn']}", fmt["card_title"])
     for r in range(38, 56):
         ws.set_row(r, 22)
     ws.insert_chart("B39", c2, {"x_offset": 4, "y_offset": 4, "x_scale": 1.60, "y_scale": 1.22})
