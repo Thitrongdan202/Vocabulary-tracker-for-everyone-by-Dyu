@@ -414,9 +414,9 @@ def write_cfb(entries: list, out_path: Path):
 
 
 def compile_vba_project(vba_dir: Path, out_bin: Path, sheet_codenames=None):
-    """Compile ThisWorkbook, Sheet1..Sheet5 (4 visible + Sheet5 _History xlSheetVeryHidden), and modTracker."""
+    """Compile ThisWorkbook, Sheet1..Sheet6 (4 visible + Sheet5 _History + Sheet6 _Calc xlSheetVeryHidden), and modTracker."""
     if sheet_codenames is None:
-        sheet_codenames = ["Sheet1", "Sheet2", "Sheet3", "Sheet4", "Sheet5"]
+        sheet_codenames = ["Sheet1", "Sheet2", "Sheet3", "Sheet4", "Sheet5", "Sheet6"]
 
     mod_src = (vba_dir / "modTracker.bas").read_text(encoding="utf-8")
 

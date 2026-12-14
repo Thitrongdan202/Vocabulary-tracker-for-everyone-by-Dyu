@@ -67,6 +67,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--min-num", type=int, default=1)
     parser.add_argument("--max-num", type=int, default=999)
+    parser.add_argument("--edition", type=str, default="all")
     args = parser.parse_args()
     selected = [t for t in THEMES if args.min_num <= t["num"] <= args.max_num]
 
@@ -76,14 +77,15 @@ def main():
     excel.ScreenUpdating = False
     excel.AutomationSecurity = 3
 
-    editions = [
+    all_editions = [
         ("pro_macro", "xlsm", "ProMacro"),
         ("excel_universal_offline", "xlsx", "UniversalOffline"),
         ("google_sheets_edition", "xlsx", "GoogleSheets"),
         ("mobile_portrait_sheets", "xlsx", "MobilePortrait"),
     ]
+    editions = all_editions if args.edition == "all" else [e for e in all_editions if e[0] == args.edition]
 
-    total_expected = len(selected) * 4
+    total_expected = len(selected) * len(editions)
     total_errors = 0
     checked = 0
 
@@ -103,9 +105,11 @@ def main():
                 assert "Thống Kê" in vis_names[3], f"Sheet 4 must be Thống Kê, got {vis_names[3]}"
                 for i in range(1, wb.Sheets.Count + 1):
                     sn = wb.Sheets(i).Name
-                    assert "_Database" not in sn and "_Calc" not in sn, f"Forbidden tab found: {sn}"
+                    assert "_Database" not in sn, f"Forbidden _Database tab found: {sn}"
                 if ext == "xlsm":
-                    assert wb.Sheets.Count == 5 and wb.Sheets(5).Name == "_History" and wb.Sheets(5).Visible == 2, f"_History must be xlSheetVeryHidden in {fpath.name}"
+                    assert wb.Sheets.Count == 6, f"Expected 6 sheets (4 visible + _History + _Calc) in {fpath.name}, got {wb.Sheets.Count}"
+                    assert wb.Sheets(5).Name == "_History" and wb.Sheets(5).Visible == 2, f"_History must be xlSheetVeryHidden in {fpath.name}"
+                    assert wb.Sheets(6).Name == "_Calc" and wb.Sheets(6).Visible == 2, f"_Calc must be xlSheetVeryHidden in {fpath.name}"
                 elif folder == "excel_universal_offline":
                     assert wb.Sheets.Count == 5 and wb.Sheets(5).Name == "_PetFrames" and wb.Sheets(5).Visible == 2, f"_PetFrames must be xlSheetVeryHidden in {fpath.name}"
                 else:
@@ -146,10 +150,11 @@ def main():
                     d_shps = {ws_dash.Shapes(k).Name for k in range(1, ws_dash.Shapes.Count + 1)}
                     v_shps = {ws_voc.Shapes(k).Name for k in range(1, ws_voc.Shapes.Count + 1)}
                     s_shps = {ws_st.Shapes(k).Name for k in range(1, ws_st.Shapes.Count + 1)}
-                    for req in ["BTN_PREV_DAY", "BTN_TODAY", "BTN_NEXT_DAY", "BTN_FX_TOGGLE", "BTN_UNDO", "BTN_DEMO_FX", "BTN_ROLL_DICE", "SPR_HERO_S0", "SPR_HERO_S5", "FX_PET_HALO", "CHK_DAY_1", "CHK_DAY_10", "CHK_SRS_1", "CHK_SRS_6"]:
+                    for req in ["BTN_PREV_DAY", "BTN_TODAY", "BTN_NEXT_DAY", "BTN_FX_TOGGLE", "BTN_UNDO", "BTN_DEMO_FX", "BTN_ROLL_DICE", "PetStage_0", "PetStage_5", "FX_PET_HALO", "CHK_DAY_1", "CHK_DAY_10", "CHK_SRS_1", "CHK_SRS_6"]:
                         assert req in d_shps, f"Missing shape {req} in {fpath.name}"
                     assert "CELEB_BANNER" not in d_shps, f"Old overlapping CELEB_BANNER found in {fpath.name}"
                     assert ws_dash.Shapes("CHK_DAY_1").Width <= 14.0, f"CHK_DAY_1 too large in {fpath.name}"
+                    assert int(ws_dash.Shapes("PetStage_5").Fill.Type) == 6, f"PetStage_5 must be UserPicture fill (Type=6) in {fpath.name}"
                     for req in ["BTN_HIDE_MEANING", "BTN_HIDE_WORD"]:
                         assert req in v_shps, f"Missing shape {req} in {fpath.name}"
                     for req in ["BTN_PREV_MONTH", "BTN_THIS_MONTH", "BTN_NEXT_MONTH"]:

@@ -41,6 +41,7 @@ FONT_BODY = "Be Vietnam Pro"
 SH_GUIDE = "📖 Hướng Dẫn"
 SH_VOCAB = "📚 Kho Từ Vựng"
 SH_STATS = "📊 Thống Kê Tuần & Tháng"
+SH_CALC = "_Calc"
 
 TODAY = date.today()
 
@@ -1239,8 +1240,8 @@ def style_chart_common(chart, theme, title_txt):
     chart.set_legend({"position": "bottom", "font": {"name": FONT_BODY, "size": 8.5, "color": theme["text_dark"]}})
 
 
-def create_theme_charts(wb, theme):
-    """3 signature charts per theme reading live from SH_STATS hidden Cols N..Y — ZERO 0% stray labels!"""
+def create_theme_charts(wb, theme, use_calc_buf=False):
+    """3 signature charts per theme reading live from SH_STATS (or _Calc display buffer on ProMacro!)."""
     prof = theme["chart_profile"]
     accent = theme["accent"]
     sec = theme["secondary"]
@@ -1248,13 +1249,34 @@ def create_theme_charts(wb, theme):
     soft = theme["accent_light"]
     dark = theme["text_dark"]
 
+    donut_cats = [SH_CALC, 1, 0, 2, 0] if use_calc_buf else [SH_STATS, 1, 22, 2, 22]
+    donut_vals = [SH_CALC, 1, 1, 2, 1] if use_calc_buf else [SH_STATS, 1, 23, 2, 23]
+    month_vals = [SH_CALC, 1, 3, 2, 3] if use_calc_buf else [SH_STATS, 1, 24, 2, 24]
+    gauge_cats = [SH_CALC, 4, 0, 6, 0] if use_calc_buf else [SH_STATS, 5, 22, 7, 22]
+    gauge_vals = [SH_CALC, 4, 1, 6, 1] if use_calc_buf else [SH_STATS, 5, 23, 7, 23]
+    aurora_g_v = [SH_CALC, 4, 1, 6, 1] if use_calc_buf else [SH_STATS, 1, 39, 3, 39]
+    cum30_vals = [SH_CALC, 1, 6, 30, 6] if use_calc_buf else [SH_STATS, 1, 17, 30, 17]
+    d14_vals = [SH_CALC, 17, 5, 30, 5] if use_calc_buf else [SH_STATS, 17, 15, 30, 15]
+    d7_vals = [SH_CALC, 24, 5, 30, 5] if use_calc_buf else [SH_STATS, 24, 15, 30, 15]
+    wk5_pct = [SH_CALC, 1, 8, 5, 8] if use_calc_buf else [SH_STATS, 19, 23, 23, 23]
+    wk5_new = [SH_CALC, 1, 7, 5, 7] if use_calc_buf else [SH_STATS, 12, 4, 16, 4]
+    m_new_v = [SH_CALC, 1, 9, 1, 9] if use_calc_buf else [SH_STATS, 16, 21, 16, 21]
+    m_rev_v = [SH_CALC, 2, 9, 2, 9] if use_calc_buf else [SH_STATS, 17, 21, 17, 21]
+    m_mas_v = [SH_CALC, 3, 9, 3, 9] if use_calc_buf else [SH_STATS, 18, 21, 18, 21]
+    cum_m_vals = [SH_CALC, 1, 10, 30, 10] if use_calc_buf else [SH_STATS, 1, 40, 30, 40]
+    cum_l_vals = [SH_CALC, 1, 11, 30, 11] if use_calc_buf else [SH_STATS, 1, 41, 30, 41]
+    wk_m_new = [SH_CALC, 1, 12, 5, 12] if use_calc_buf else [SH_STATS, 12, 42, 16, 42]
+    wk_m_rev = [SH_CALC, 1, 13, 5, 13] if use_calc_buf else [SH_STATS, 12, 43, 16, 43]
+    wk_m_mas = [SH_CALC, 1, 14, 5, 14] if use_calc_buf else [SH_STATS, 12, 44, 16, 44]
+    this_wk_v = [SH_CALC, 24, 5, 30, 5] if use_calc_buf else [SH_STATS, 10, 23, 16, 23]
+
     if prof == "calico":
         c1 = wb.add_chart({"type": "doughnut"})
         c1.set_hole_size(64)
         c1.add_series({
             "name": "Mục tiêu ngày",
-            "categories": [SH_STATS, 1, 22, 2, 22],
-            "values": [SH_STATS, 1, 23, 2, 23],
+            "categories": donut_cats,
+            "values": donut_vals,
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
         })
         style_chart_common(c1, theme, "🌸 Tỷ lệ hoàn thành ngày")
@@ -1263,7 +1285,7 @@ def create_theme_charts(wb, theme):
         c2.add_series({
             "name": "Tổng từ tích lũy 30 ngày",
             "categories": [SH_STATS, 1, 14, 30, 14],
-            "values": [SH_STATS, 1, 17, 30, 17],
+            "values": cum30_vals,
             "fill": {"color": soft},
             "border": {"color": accent, "width": 2.2},
         })
@@ -1291,9 +1313,9 @@ def create_theme_charts(wb, theme):
         c1.set_hole_size(62)
         c1.set_rotation(270)
         c1.add_series({
-            "name": "Tiến độ Tháng",
-            "categories": [SH_STATS, 5, 22, 7, 22],
-            "values": [SH_STATS, 5, 23, 7, 23],
+            "name": "Tiến độ hôm nay",
+            "categories": gauge_cats,
+            "values": gauge_vals,
             "points": [
                 {"fill": {"color": accent}},
                 {"fill": {"color": soft}},
@@ -1307,7 +1329,7 @@ def create_theme_charts(wb, theme):
         c2.add_series({
             "name": "Từ mới",
             "categories": [SH_STATS, 17, 14, 30, 14],
-            "values": [SH_STATS, 17, 15, 30, 15],
+            "values": d14_vals,
             "fill": {"color": accent},
             "border": {"none": True},
         })
@@ -1326,7 +1348,7 @@ def create_theme_charts(wb, theme):
         c3.add_series({
             "name": "7 ngày qua",
             "categories": [SH_STATS, 24, 14, 30, 14],
-            "values": [SH_STATS, 24, 15, 30, 15],
+            "values": d7_vals,
             "fill": {"color": ter},
             "border": {"none": True},
             "gap": 110,
@@ -1343,8 +1365,8 @@ def create_theme_charts(wb, theme):
         c1.set_hole_size(68)
         c1.add_series({
             "name": "Tiến độ ngày",
-            "categories": [SH_STATS, 1, 22, 2, 22],
-            "values": [SH_STATS, 1, 23, 2, 23],
+            "categories": donut_cats,
+            "values": donut_vals,
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
         })
         style_chart_common(c1, theme, "🌙 Vòng tròn tiến độ ngày")
@@ -1364,7 +1386,7 @@ def create_theme_charts(wb, theme):
         c3.add_series({
             "name": "Hoàn thành tuần",
             "categories": [SH_STATS, 19, 22, 23, 22],
-            "values": [SH_STATS, 19, 23, 23, 23],
+            "values": wk5_pct,
             "line": {"color": accent, "width": 2.6},
             "marker": {"type": "circle", "size": 7, "fill": {"color": ter}, "border": {"color": accent}},
             "smooth": True,
@@ -1381,8 +1403,8 @@ def create_theme_charts(wb, theme):
         c1.set_hole_size(60)
         c1.add_series({
             "name": "Mục tiêu ngày",
-            "categories": [SH_STATS, 1, 22, 2, 22],
-            "values": [SH_STATS, 1, 23, 2, 23],
+            "categories": donut_cats,
+            "values": donut_vals,
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
         })
         style_chart_common(c1, theme, "🍯 Hoàn thành mục tiêu ngày")
@@ -1391,7 +1413,7 @@ def create_theme_charts(wb, theme):
         c2.add_series({
             "name": "Từ học/ngày",
             "categories": [SH_STATS, 17, 14, 30, 14],
-            "values": [SH_STATS, 17, 15, 30, 15],
+            "values": d14_vals,
             "fill": {"color": sec},
             "border": {"none": True},
         })
@@ -1412,21 +1434,21 @@ def create_theme_charts(wb, theme):
         c3.add_series({
             "name": "Mới học",
             "categories": [SH_STATS, 16, 20, 16, 20],
-            "values": [SH_STATS, 16, 21, 16, 21],
+            "values": m_new_v,
             "fill": {"color": ter},
             "data_labels": {"value": True, "font": {"name": FONT_BODY, "size": 9.5, "bold": True, "color": "#FFFFFF"}},
         })
         c3.add_series({
             "name": "Đang ôn",
             "categories": [SH_STATS, 16, 20, 16, 20],
-            "values": [SH_STATS, 17, 21, 17, 21],
+            "values": m_rev_v,
             "fill": {"color": sec},
             "data_labels": {"value": True, "font": {"name": FONT_BODY, "size": 9.5, "bold": True, "color": dark}},
         })
         c3.add_series({
             "name": "Thuộc lòng",
             "categories": [SH_STATS, 16, 20, 16, 20],
-            "values": [SH_STATS, 18, 21, 18, 21],
+            "values": m_mas_v,
             "fill": {"color": accent},
             "data_labels": {"value": True, "font": {"name": FONT_BODY, "size": 9.5, "bold": True, "color": "#FFFFFF"}},
         })
@@ -1440,8 +1462,8 @@ def create_theme_charts(wb, theme):
         c1.set_hole_size(64)
         c1.add_series({
             "name": "Mục tiêu ngày",
-            "categories": [SH_STATS, 1, 22, 2, 22],
-            "values": [SH_STATS, 1, 23, 2, 23],
+            "categories": donut_cats,
+            "values": donut_vals,
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
         })
         style_chart_common(c1, theme, "🧸 Hoàn thành mục tiêu ngày")
@@ -1450,7 +1472,7 @@ def create_theme_charts(wb, theme):
         c2.add_series({
             "name": "Tổng từ tích lũy",
             "categories": [SH_STATS, 1, 14, 30, 14],
-            "values": [SH_STATS, 1, 17, 30, 17],
+            "values": cum30_vals,
             "line": {"color": accent, "width": 2.4},
             "marker": {"type": "circle", "size": 5, "fill": {"color": sec}, "border": {"color": accent}},
         })
@@ -1491,9 +1513,9 @@ def create_theme_charts(wb, theme):
         c1.set_hole_size(62)
         c1.set_rotation(270)
         c1.add_series({
-            "name": "Tỷ lệ Thuộc lòng",
-            "categories": [SH_STATS, 5, 22, 7, 22],
-            "values": [SH_STATS, 1, 39, 3, 39],
+            "name": "Tiến độ hôm nay",
+            "categories": gauge_cats,
+            "values": aurora_g_v,
             "points": [
                 {"fill": {"color": accent}},
                 {"fill": {"color": soft}},
@@ -1507,7 +1529,7 @@ def create_theme_charts(wb, theme):
         c2.add_series({
             "name": "Từ mới",
             "categories": [SH_STATS, 17, 14, 30, 14],
-            "values": [SH_STATS, 17, 15, 30, 15],
+            "values": d14_vals,
             "fill": {"color": accent},
             "border": {"none": True},
         })
@@ -1542,8 +1564,8 @@ def create_theme_charts(wb, theme):
         c1.set_hole_size(64)
         c1.add_series({
             "name": "Mục tiêu ngày",
-            "categories": [SH_STATS, 1, 22, 2, 22],
-            "values": [SH_STATS, 1, 23, 2, 23],
+            "categories": donut_cats,
+            "values": donut_vals,
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
         })
         style_chart_common(c1, theme, "🌸 Hoàn thành mục tiêu ngày")
@@ -1552,14 +1574,14 @@ def create_theme_charts(wb, theme):
         c2.add_series({
             "name": "Đã thuộc lòng",
             "categories": [SH_STATS, 1, 14, 30, 14],
-            "values": [SH_STATS, 1, 40, 30, 40],
+            "values": cum_m_vals,
             "fill": {"color": accent},
             "border": {"color": accent, "width": 1.6},
         })
         c2.add_series({
             "name": "Đang ôn & Mới học",
             "categories": [SH_STATS, 1, 14, 30, 14],
-            "values": [SH_STATS, 1, 41, 30, 41],
+            "values": cum_l_vals,
             "fill": {"color": sec},
             "border": {"color": sec, "width": 1.6},
         })
@@ -1571,7 +1593,7 @@ def create_theme_charts(wb, theme):
         c3.add_series({
             "name": "7 ngày qua",
             "categories": [SH_STATS, 24, 14, 30, 14],
-            "values": [SH_STATS, 24, 15, 30, 15],
+            "values": d7_vals,
             "fill": {"color": ter},
             "border": {"none": True},
             "gap": 110,
@@ -1588,8 +1610,8 @@ def create_theme_charts(wb, theme):
         c1.set_hole_size(66)
         c1.add_series({
             "name": "Mục tiêu ngày",
-            "categories": [SH_STATS, 1, 22, 2, 22],
-            "values": [SH_STATS, 1, 23, 2, 23],
+            "categories": donut_cats,
+            "values": donut_vals,
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
         })
         style_chart_common(c1, theme, "🌠 Tỷ lệ hoàn thành ngày")
@@ -1598,7 +1620,7 @@ def create_theme_charts(wb, theme):
         c2.add_series({
             "name": "Từ mới trong tuần",
             "categories": [SH_STATS, 12, 1, 16, 1],
-            "values": [SH_STATS, 12, 4, 16, 4],
+            "values": wk5_new,
             "fill": {"color": sec},
             "border": {"none": True},
         })
@@ -1632,14 +1654,14 @@ def create_theme_charts(wb, theme):
         c1.set_hole_size(48)
         c1.add_series({
             "name": "Mục tiêu Ngày",
-            "categories": [SH_STATS, 1, 22, 2, 22],
-            "values": [SH_STATS, 1, 23, 2, 23],
+            "categories": donut_cats,
+            "values": donut_vals,
             "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
         })
         c1.add_series({
             "name": "Mục tiêu Tháng",
-            "categories": [SH_STATS, 1, 22, 2, 22],
-            "values": [SH_STATS, 1, 24, 2, 24],
+            "categories": donut_cats,
+            "values": month_vals,
             "points": [{"fill": {"color": sec}}, {"fill": {"color": "#E6F2F2"}}],
         })
         style_chart_common(c1, theme, "🐚 Dual Donut — Ngày & Tháng")
@@ -1648,21 +1670,21 @@ def create_theme_charts(wb, theme):
         c2.add_series({
             "name": "Mới học",
             "categories": [SH_STATS, 12, 1, 16, 1],
-            "values": [SH_STATS, 12, 42, 16, 42],
+            "values": wk_m_new,
             "fill": {"color": ter},
             "border": {"none": True},
         })
         c2.add_series({
             "name": "Đang ôn",
             "categories": [SH_STATS, 12, 1, 16, 1],
-            "values": [SH_STATS, 12, 43, 16, 43],
+            "values": wk_m_rev,
             "fill": {"color": sec},
             "border": {"none": True},
         })
         c2.add_series({
             "name": "Thuộc lòng",
             "categories": [SH_STATS, 12, 1, 16, 1],
-            "values": [SH_STATS, 12, 44, 16, 44],
+            "values": wk_m_mas,
             "fill": {"color": accent},
             "border": {"none": True},
         })
@@ -1674,7 +1696,7 @@ def create_theme_charts(wb, theme):
         c3.add_series({
             "name": "Tổng từ tích lũy",
             "categories": [SH_STATS, 1, 14, 30, 14],
-            "values": [SH_STATS, 1, 17, 30, 17],
+            "values": cum30_vals,
             "line": {"color": accent, "width": 2.6},
             "marker": {"type": "circle", "size": 4, "fill": {"color": sec}, "border": {"color": accent}},
             "smooth": True,
@@ -1690,14 +1712,14 @@ def create_theme_charts(wb, theme):
     c1.set_hole_size(48)
     c1.add_series({
         "name": "Mục tiêu Ngày",
-        "categories": [SH_STATS, 1, 22, 2, 22],
-        "values": [SH_STATS, 1, 23, 2, 23],
+        "categories": donut_cats,
+        "values": donut_vals,
         "points": [{"fill": {"color": accent}}, {"fill": {"color": soft}}],
     })
     c1.add_series({
         "name": "Mục tiêu Tháng",
-        "categories": [SH_STATS, 1, 22, 2, 22],
-        "values": [SH_STATS, 1, 24, 2, 24],
+        "categories": donut_cats,
+        "values": month_vals,
         "points": [{"fill": {"color": sec}}, {"fill": {"color": "#E6F2F2"}}],
     })
     style_chart_common(c1, theme, "☁️ Dual Donut — Ngày & Tháng")
@@ -1706,7 +1728,7 @@ def create_theme_charts(wb, theme):
     c2.add_series({
         "name": "Tuần này",
         "categories": [SH_STATS, 10, 22, 16, 22],
-        "values": [SH_STATS, 10, 23, 16, 23],
+        "values": this_wk_v,
         "fill": {"color": accent},
         "border": {"none": True},
     })
@@ -1744,7 +1766,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.hide_gridlines(2)
     ws.set_zoom(86 if not is_mobile else 100)
 
-    c1, c2, c3 = create_theme_charts(wb, theme)
+    c1, c2, c3 = create_theme_charts(wb, theme, use_calc_buf=(edition == "pro_macro"))
     hero_sprite = theme["sprite_dir"] / "stage_5_celebrate.png"
     daily_target = theme["daily_target"]
     icon = theme["dash_icon"]
@@ -2167,6 +2189,83 @@ def build_pet_frames_sheet(wb, ws_pf, theme, sh_dash):
 
 
 # =============================================================================
+# SYSTEM SHEET 6 (ONLY IN PRO_MACRO): `_Calc` (xlSheetVeryHidden!)
+# Dedicated tween display buffer for silky 14-frame Ease-Out Cubic animations!
+# =============================================================================
+def build_calc_sheet(ws, theme, fmt, sh_dash):
+    ws.write_string("A1", "Donut_Cat", fmt["calc_cell"])
+    ws.write_string("B1", "Disp_TodayPct", fmt["calc_cell"])
+    ws.write_string("D1", "Disp_MonthPct", fmt["calc_cell"])
+    ws.write_string("F1", "Disp_DayWords30", fmt["calc_cell"])
+    ws.write_string("G1", "Disp_CumWords30", fmt["calc_cell"])
+    ws.write_string("H1", "Disp_Wk5New", fmt["calc_cell"])
+    ws.write_string("I1", "Disp_Wk5Pct", fmt["calc_cell"])
+    ws.write_string("J1", "Disp_Mastery3", fmt["calc_cell"])
+    ws.write_string("K1", "Disp_CumMastered", fmt["calc_cell"])
+    ws.write_string("L1", "Disp_CumLearning", fmt["calc_cell"])
+    ws.write_string("M1", "Disp_WkNew", fmt["calc_cell"])
+    ws.write_string("N1", "Disp_WkRev", fmt["calc_cell"])
+    ws.write_string("O1", "Disp_WkMas", fmt["calc_cell"])
+    ws.write_string("R1", "PetBaseL", fmt["calc_cell"])
+    ws.write_string("S1", "PetBaseT", fmt["calc_cell"])
+    ws.write_string("T1", "PetBaseW", fmt["calc_cell"])
+    ws.write_string("U1", "PetBaseH", fmt["calc_cell"])
+    ws.write_string("V1", "LiveTargets", fmt["calc_cell"])
+
+    # Primary Donut (B2:B3) + Radial Gauge (B5:B7) + Dual Donut Month (D2:D3)
+    ws.write_string("A2", "Hoàn thành", fmt["calc_cell"])
+    ws.write_number("B2", 1.0, fmt["calc_pct"])
+    ws.write_string("A3", "Còn lại", fmt["calc_cell"])
+    ws.write_number("B3", 0.0, fmt["calc_pct"])
+
+    ws.write_string("A5", "Đạt được", fmt["calc_cell"])
+    ws.write_number("B5", 1.0, fmt["calc_pct"])
+    ws.write_string("A6", "Chưa đạt", fmt["calc_cell"])
+    ws.write_number("B6", 0.0, fmt["calc_pct"])
+    ws.write_string("A7", "Nền", fmt["calc_cell"])
+    ws.write_number("B7", 1.0, fmt["calc_pct"])
+
+    ws.write_number("D2", 0.63, fmt["calc_pct"])
+    ws.write_number("D3", 0.37, fmt["calc_pct"])
+
+    # 30-Day Rolling series (Days 1..29 live formulas; Day 30 = Today numeric tween cell!)
+    for i in range(29):
+        r = 1 + i
+        ex_r = r + 1
+        ws.write_formula(r, 5, f"='{SH_STATS}'!P{ex_r}", fmt["calc_cell"])
+        ws.write_formula(r, 6, f"='{SH_STATS}'!R{ex_r}", fmt["calc_cell"])
+        ws.write_formula(r, 10, f"='{SH_STATS}'!AO{ex_r}", fmt["calc_cell"])
+        ws.write_formula(r, 11, f"='{SH_STATS}'!AP{ex_r}", fmt["calc_cell"])
+    ws.write_number(30, 5, theme["daily_target"], fmt["calc_cell"])  # F31 Disp_TodayWords
+    ws.write_number(30, 6, 38, fmt["calc_cell"])                     # G31 Disp_TodayCum
+    ws.write_number(30, 10, 24, fmt["calc_cell"])                    # K31 Disp_CumMastered
+    ws.write_number(30, 11, 16, fmt["calc_cell"])                    # L31 Disp_CumLearning
+
+    # 5-Week Display arrays (H2:H6, I2:I6, M2:O6) + Mastery 3-Level (J2:J4) — snapped accurately by COM!
+    for w_idx in range(5):
+        ws.write_number(1 + w_idx, 7, 0, fmt["calc_cell"])
+        ws.write_number(1 + w_idx, 8, 0.0, fmt["calc_pct"])
+        ws.write_number(1 + w_idx, 12, 0, fmt["calc_cell"])
+        ws.write_number(1 + w_idx, 13, 0, fmt["calc_cell"])
+        ws.write_number(1 + w_idx, 14, 0, fmt["calc_cell"])
+    for m_idx in range(3):
+        ws.write_number(1 + m_idx, 9, 0, fmt["calc_cell"])
+
+    # Live Target Formulas evaluated ONCE before Manual-calc tween loop (V2:V10)
+    ws.write_formula("V2", f"=MIN(1,'{sh_dash}'!$C$21)", fmt["calc_pct"])
+    ws.write_formula("V3", f"='{sh_dash}'!$F$11", fmt["calc_cell"])
+    ws.write_formula("V4", f"=MIN(1,'{sh_dash}'!$R$11)", fmt["calc_pct"])
+    ws.write_formula("V5", f"='{SH_STATS}'!$R$30", fmt["calc_cell"])
+    ws.write_formula("V6", f"='{SH_STATS}'!$V$17", fmt["calc_cell"])
+    ws.write_formula("V7", f"='{SH_STATS}'!$V$18", fmt["calc_cell"])
+    ws.write_formula("V8", f"='{SH_STATS}'!$V$19", fmt["calc_cell"])
+    ws.write_formula("V9", f"='{SH_STATS}'!$AO$31", fmt["calc_cell"])
+    ws.write_formula("V10", f"='{SH_STATS}'!$AP$31", fmt["calc_cell"])
+
+    ws.very_hidden()
+
+
+# =============================================================================
 # MASTER BUILDER FOR ALL 40 WORKBOOKS (10 THEMES x 4 EDITIONS)
 # =============================================================================
 def build_single_workbook(theme, edition, out_path: Path):
@@ -2193,21 +2292,26 @@ def build_single_workbook(theme, edition, out_path: Path):
     ws_vocab = wb.add_worksheet(SH_VOCAB)
     ws_stats = wb.add_worksheet(SH_STATS)
     ws_hist = None
+    ws_calc = None
     ws_pf = None
 
     if edition == "pro_macro":
         ws_hist = wb.add_worksheet("_History")
+        ws_calc = wb.add_worksheet(SH_CALC)
         wb.set_vba_name("ThisWorkbook")
         ws_guide.set_vba_name("Sheet1")
         ws_dash.set_vba_name("Sheet2")
         ws_vocab.set_vba_name("Sheet3")
         ws_stats.set_vba_name("Sheet4")
         ws_hist.set_vba_name("Sheet5")
+        ws_calc.set_vba_name("Sheet6")
     elif edition == "excel_universal_offline":
         ws_pf = wb.add_worksheet("_PetFrames")
 
     build_vocab_sheet(wb, ws_vocab, theme, fmt, vocab_rows, edition, sh_dash, is_mobile=is_mobile)
     build_stats_sheet(wb, ws_stats, theme, fmt, sh_dash, edition, is_mobile=is_mobile)
+    if ws_calc is not None:
+        build_calc_sheet(ws_calc, theme, fmt, sh_dash)
     build_dashboard_sheet(wb, ws_dash, theme, fmt, vocab_rows, edition, is_mobile=is_mobile)
     build_guide_sheet(wb, ws_guide, theme, fmt, edition, sh_dash, is_mobile=is_mobile)
     if ws_hist is not None:
@@ -2231,23 +2335,26 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--min-num", type=int, default=1)
     parser.add_argument("--max-num", type=int, default=999)
+    parser.add_argument("--edition", type=str, default="all")
     args = parser.parse_args()
 
     selected = [t for t in THEMES if args.min_num <= t["num"] <= args.max_num]
-    if args.min_num <= 10 or not VBA_BIN.exists():
+    if args.edition in ("all", "pro_macro") or not VBA_BIN.exists():
         print("1/2 Compiling unified 4-sheet VBA binary (vbaProject.bin)...")
         compile_vba_project(VBA_DIR, VBA_BIN)
     else:
-        print("1/2 Using existing locked vbaProject.bin (keeping 01-10 untouched)...")
+        print("1/2 Skipping VBA compile...")
 
-    total_expected = len(selected) * 4
-    print(f"2/2 Building {total_expected} clean 4-sheet workbooks (themes {args.min_num:02d}-{max(t['num'] for t in selected):02d} x 4 editions, LOCKED Astra assets)...")
-    editions = [
+    all_editions = [
         ("pro_macro", "xlsm", "ProMacro"),
         ("excel_universal_offline", "xlsx", "UniversalOffline"),
         ("google_sheets_edition", "xlsx", "GoogleSheets"),
         ("mobile_portrait_sheets", "xlsx", "MobilePortrait"),
     ]
+    editions = all_editions if args.edition == "all" else [e for e in all_editions if e[0] == args.edition]
+
+    total_expected = len(selected) * len(editions)
+    print(f"2/2 Building {total_expected} clean 4-sheet workbooks (themes {args.min_num:02d}-{max(t['num'] for t in selected):02d} x {len(editions)} edition(s), LOCKED Astra assets)...")
 
     count = 0
     for theme in selected:

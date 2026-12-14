@@ -248,7 +248,7 @@ def add_pet_halo_fx(ws_dash, theme: dict, pl: float, pt: float, side: float):
     halo.Visible = -1  # Initial state is 8/8 = 100% with FX: BẬT
 
 
-def fix_donut_center_textbox(ws_dash, ws_stats, theme: dict):
+def fix_donut_center_textbox(ws_dash, ws_stats, theme: dict, target_formula: str = None):
     """
     Disable ALL Donut slice data labels and embed a crisp formula-linked transparent TextBox
     (`DONUT_PCT_LBL`) dead-center inside Chart 1's hollow white center (always live Today %)!
@@ -272,7 +272,8 @@ def fix_donut_center_textbox(ws_dash, ws_stats, theme: dict):
             pass
 
     prof = theme["chart_profile"]
-    target_formula = f"='{ws_dash.Name}'!$C$21"
+    if not target_formula:
+        target_formula = f"='{ws_dash.Name}'!$C$21"
     if prof in ("ragdoll", "aurora"):
         y_ratio = 0.56
         font_sz = 17.0
@@ -413,21 +414,28 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
         ]
         add_pill_row(ws_stats, "B5:K5", stats_pills, inset=8.0, gap=14.0, max_h=27.0, fsize=10.5)
 
-        # Ensure internal _History sheet stays xlSheetVeryHidden (2)
+        # Ensure internal _History & _Calc sheets stay xlSheetVeryHidden (2)
+        ws_calc = wb.Worksheets("_Calc")
         if wb.Sheets.Count >= 5:
             wb.Sheets(5).Visible = 2
+        ws_calc.Visible = 2
 
         # 4. Custom 1-click Pastel Rounded-Rectangle CheckBoxes (Habit Tracker aesthetic, ZERO black Form CheckBoxes!)
         day_coords = [(r, 6) for r in range(16, 26)]
         srs_coords = [(r, 2) for r in range(30, 36)]
         add_pastel_shape_checkboxes(ws_dash, theme, day_coords, srs_coords, on_action="ToggleVocabCheck")
 
-        # 5. Named Sprite Stack SPR_HERO_S0..S5 directly from Astra's 640x640 transparent PNGs!
+        # 5. Pet Companion Stack PetStage_0..5 as borderless msoShapeRectangle + Fill.UserPicture (enables Cross-Fade Transparency!)
         stage_box = ws_dash.Range("B11:D19")
         pad = 10.0
-        side = min(stage_box.Width - 2 * pad, stage_box.Height - 2 * pad)
-        pl = stage_box.Left + (stage_box.Width - side) / 2.0
-        pt = stage_box.Top + (stage_box.Height - side) / 2.0
+        side = min(float(stage_box.Width) - 2.0 * pad, float(stage_box.Height) - 2.0 * pad)
+        pl = float(stage_box.Left) + (float(stage_box.Width) - side) / 2.0
+        pt = float(stage_box.Top) + (float(stage_box.Height) - side) / 2.0
+
+        ws_calc.Range("R2").Value = pl
+        ws_calc.Range("S2").Value = pt
+        ws_calc.Range("T2").Value = side
+        ws_calc.Range("U2").Value = side
 
         stage_files = [
             "stage_0_sleep.png",
@@ -439,14 +447,42 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
         ]
         for st, fname in enumerate(stage_files):
             img_path = str(theme["sprite_dir"] / fname)
-            pic = ws_dash.Shapes.AddPicture(img_path, 0, -1, pl, pt, side, side)
-            pic.Name = f"SPR_HERO_S{st}"
-            pic.Visible = -1 if st == 5 else 0
-            pic.Placement = 1
+            shp = ws_dash.Shapes.AddShape(1, pl, pt, side, side)  # msoShapeRectangle = 1
+            shp.Name = f"PetStage_{st}"
+            shp.LockAspectRatio = -1
+            shp.Line.Visible = 0
+            shp.Fill.UserPicture(img_path)
+            shp.Fill.Transparency = 0.0
+            shp.Visible = -1 if st == 5 else 0
+            shp.Placement = 1
 
-        # 6. Zero-Lag Pet-Frame Halo FX (`FX_PET_HALO` strictly inside B11:D19) + Centered Donut TextBox!
+        # 6. Zero-Lag Pet-Frame Halo FX + Evaluate live targets & snap _Calc display cells + Centered Donut TextBox!
         add_pet_halo_fx(ws_dash, theme, pl, pt, side)
-        fix_donut_center_textbox(ws_dash, ws_stats, theme)
+        excel.CalculateFull()
+
+        t_pct = max(0.0, min(1.0, float(ws_calc.Range("V2").Value or 0.0)))
+        t_words = float(ws_calc.Range("V3").Value or 0.0)
+        t_mo = max(0.0, min(1.0, float(ws_calc.Range("V4").Value or 0.0)))
+        prev_cum = float(ws_calc.Range("V5").Value or 0.0)
+        ws_calc.Range("B2").Value = t_pct
+        ws_calc.Range("B3").Value = 1.0 - t_pct
+        ws_calc.Range("B5").Value = t_pct
+        ws_calc.Range("B6").Value = 1.0 - t_pct
+        ws_calc.Range("B7").Value = 1.0
+        ws_calc.Range("D2").Value = t_mo
+        ws_calc.Range("D3").Value = 1.0 - t_mo
+        ws_calc.Range("F31").Value = t_words
+        ws_calc.Range("G31").Value = prev_cum + t_words
+        ws_calc.Range("J2").Value = float(ws_calc.Range("V6").Value or 0.0)
+        ws_calc.Range("J3").Value = float(ws_calc.Range("V7").Value or 0.0)
+        ws_calc.Range("J4").Value = float(ws_calc.Range("V8").Value or 0.0)
+        ws_calc.Range("K31").Value = float(ws_calc.Range("V9").Value or 0.0)
+        ws_calc.Range("L31").Value = float(ws_calc.Range("V10").Value or 0.0)
+        ws_calc.Range("H2:H6").Value = ws_stats.Range("E13:E17").Value
+        ws_calc.Range("I2:I6").Value = ws_stats.Range("H13:H17").Value
+        ws_calc.Range("M2:O6").Value = ws_stats.Range("AQ13:AS17").Value
+
+        fix_donut_center_textbox(ws_dash, ws_stats, theme, target_formula="='_Calc'!$B$2")
 
         ws_guide.Activate()
         excel.CalculateFull()
@@ -502,6 +538,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--min-num", type=int, default=1)
     parser.add_argument("--max-num", type=int, default=999)
+    parser.add_argument("--edition", type=str, default="all")
     args = parser.parse_args()
     selected = [t for t in THEMES if args.min_num <= t["num"] <= args.max_num]
 
@@ -514,22 +551,26 @@ def main():
     with tempfile.TemporaryDirectory(prefix="vocab_banners_") as td:
         tmp_dir = Path(td)
         try:
-            print(f"=== ENHANCING {len(selected)*4} WORKBOOKS (PRO + OFFLINE + GS + MOBILE DONUT CENTER) VIA COM ===")
+            print(f"=== ENHANCING EDITION='{args.edition}' FOR {len(selected)} THEMES VIA COM ===")
             for idx, theme in enumerate(selected, start=1):
-                pro_p = ROOT / "templates" / "pro_macro" / f"{theme['file_stem']}_ProMacro.xlsm"
-                enhance_pro_macro(excel, theme, pro_p, tmp_dir)
-                print(f"  [PRO {theme['num']:02d} ({idx:02d}/{len(selected)})]     Banners + PastelCheckShapes + CELEB_BANNER + DonutPct -> {pro_p.name}")
+                if args.edition in ("all", "pro_macro"):
+                    pro_p = ROOT / "templates" / "pro_macro" / f"{theme['file_stem']}_ProMacro.xlsm"
+                    enhance_pro_macro(excel, theme, pro_p, tmp_dir)
+                    print(f"  [PRO {theme['num']:02d} ({idx:02d}/{len(selected)})]     PetStage_0..5 + _Calc Tween + DonutPct -> {pro_p.name}")
 
-                off_p = ROOT / "templates" / "excel_universal_offline" / f"{theme['file_stem']}_UniversalOffline.xlsx"
-                enhance_universal_offline(excel, theme, off_p, tmp_dir)
-                print(f"  [OFFLINE {theme['num']:02d} ({idx:02d}/{len(selected)})] Banners + FormCheckBoxes + LinkedPet + DonutPct  -> {off_p.name}")
+                if args.edition in ("all", "excel_universal_offline"):
+                    off_p = ROOT / "templates" / "excel_universal_offline" / f"{theme['file_stem']}_UniversalOffline.xlsx"
+                    enhance_universal_offline(excel, theme, off_p, tmp_dir)
+                    print(f"  [OFFLINE {theme['num']:02d} ({idx:02d}/{len(selected)})] Banners + FormCheckBoxes + LinkedPet + DonutPct  -> {off_p.name}")
 
-                gs_p = ROOT / "templates" / "google_sheets_edition" / f"{theme['file_stem']}_GoogleSheets.xlsx"
-                enhance_donut_only(excel, theme, gs_p)
+                if args.edition in ("all", "google_sheets_edition"):
+                    gs_p = ROOT / "templates" / "google_sheets_edition" / f"{theme['file_stem']}_GoogleSheets.xlsx"
+                    enhance_donut_only(excel, theme, gs_p)
 
-                mob_p = ROOT / "templates" / "mobile_portrait_sheets" / f"{theme['file_stem']}_MobilePortrait.xlsx"
-                enhance_donut_only(excel, theme, mob_p)
-            print(f"Done! All {len(selected)*4} workbooks enhanced cleanly via Excel COM.")
+                if args.edition in ("all", "mobile_portrait_sheets"):
+                    mob_p = ROOT / "templates" / "mobile_portrait_sheets" / f"{theme['file_stem']}_MobilePortrait.xlsx"
+                    enhance_donut_only(excel, theme, mob_p)
+            print("Done! COM enhancement complete.")
         finally:
             excel.Quit()
 
