@@ -91,6 +91,15 @@ def make_formats(wb, theme, is_mobile=False):
         return wb.add_format(props)
 
     return {
+        "flat_tip": f(
+            font_size=9.5 if not is_mobile else 10,
+            italic=True,
+            font_color=t["accent_dark"],
+            bg_color=t["card_cream"],
+            align="center",
+            valign="vcenter",
+            text_wrap=True,
+        ),
         "canvas": f(bg_color=t["bg_outer"]),
         # Crisp Milk-White Header Title Plaque (Sakura Shiba Inu style — never drowns text!)
         "plaque_kicker": f(
@@ -513,20 +522,20 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
             f"• Chuyển [Hôm qua]/[Hôm nay]/[Ngày mai] & [Tháng trước]/[Tháng này]/[Tháng sau] tự động Save & Load mượt mà!"
         ),
         "excel_universal_offline": (
-            "Excel Universal Offline (.xlsx)",
-            f"• Form Control CheckBox 1-click + công thức chuẩn + Linked Picture -> tương thích mượt Office 2016/2019/2021/365!\n"
-            f"• Không cần Macro, mở dùng offline ngay: bấm 1-click cột F trên {sh_dash} -> Donut & ảnh {pet} tự đổi qua 6 mốc!\n"
-            f"• Trong 📚 Kho Từ Vựng: bấm 1-click 2 ô CheckBox 'Che Nghĩa' / 'Che Từ' để dò bài tức thì!"
+            "Excel Offline Mọi Đời",
+            f"• Dùng ô tích bấm thẳng cực nhạy + ảnh {pet} tự lớn qua 6 mốc khi tích từ — chạy mượt mọi bản Excel Win/Mac!\n"
+            f"• Không cần bật Macro: bấm thẳng vào ô vuông cột Tích trên {sh_dash} để thấy {pet} lớn dần từng bước.\n"
+            f"• Trong 📚 Kho Từ Vựng: bấm ô vuông Che Nghĩa hoặc Che Từ để tự dò bài mọi lúc mọi nơi!"
         ),
         "google_sheets_edition": (
-            "Google Sheets Edition (.xlsx)",
+            "Google Sheets Desktop",
             f"• Tải lên Google Drive -> Mở bằng Google Trang tính (Google Sheets Desktop).\n"
-            f"• Hỗ trợ Native Checkbox 1-chạm trên bảng tích từ & SRS, chỉ gồm 4 sheet gọn sạch không tab thừa!"
+            f"• Bố cục 4 thẻ bảng gọn gàng, sạch sẽ, hỗ trợ ô tích 1 chạm trên Google Sheets!"
         ),
         "mobile_portrait_sheets": (
-            "Mobile Portrait Sheets (.xlsx)",
-            f"• Bố cục 1 cột dọc bo tròn, font chữ to rõ (12–22pt) tối ưu cho điện thoại & iPad.\n"
-            f"• Hỗ trợ Checkbox 1-chạm mượt mà để tích 6–10 từ/ngày và dò bài Flashcard bằng 1 tay trên Google Sheets Mobile."
+            "Mobile Portrait Sheets",
+            f"• Thiết kế 1 cột dọc bo tròn, chữ to rõ tối ưu cho điện thoại & iPad.\n"
+            f"• Chạm nhẹ vào ô vuông để tích thuộc 6–10 từ mỗi ngày và dò bài bằng 1 tay trên Google Sheets Mobile."
         ),
     }
     ed_title, ed_desc = edition_notes[edition]
@@ -550,13 +559,13 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
         ws.merge_range("B8:E8", theme["scene_vn"], fmt["plaque_sub"])
 
         cards = [
-            ("🎯 1. Chỉnh Mục Tiêu 6–10 Từ/Ngày",
-             f"Mở tab {sh_dash} -> chọn ô 'Mục tiêu (6–10)' (mặc định 8 từ). Tích 1-click từng từ khi thuộc!"),
+            ("🎯 1. Chọn Mục Tiêu Ngày (6–10 Từ)",
+             f"Mở {sh_dash} -> chọn số từ ở ô Mục tiêu ngày (gợi ý 6–10 từ, mặc định 8). Bấm thẳng vào ô vuông để tích thuộc nhé!"),
             (f"🎉 2. Nuôi {pet.capitalize()} Lớn & Ăn Mừng 100%",
              f"{pet.capitalize()} lớn qua 6 mốc: 0% Ngủ say -> 20% Tỉnh giấc -> 40% Đọc thẻ -> 70% Cổ vũ -> 90% Phụ kiện -> 100% Ăn mừng!"),
-            ("🃏 3. Flashcard Che Nghĩa / Che Từ & SRS",
-             "Mở tab 📚 Kho Từ Vựng (nguồn dữ liệu trung tâm) -> bật Che Nghĩa / Che Từ để dò bài. Lịch ôn SRS (+1/+3/+7/+14 ngày) chạy tự động!"),
-            (f"✨ 4. Phiên Bản {ed_title}", ed_desc),
+            ("🃏 3. Tự Dò Bài Che Nghĩa / Che Từ",
+             "Mở 📚 Kho Từ Vựng -> bật Che Nghĩa hoặc Che Từ để dò bài. Hệ thống tự nhắc các từ cần ôn lại lên Dashboard!"),
+            (f"✨ 4. {ed_title}", ed_desc),
         ]
         cur_r = 9
         for title, body in cards:
@@ -602,40 +611,40 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
 
     # 4 Guide Cards (B10:J30) + VietQR Card (L10:N30)
     ws.set_row(9, 32)
-    ws.merge_range("B10:E10", "🎯 Bước 1: Mục Tiêu 6–10 Từ & Đổ Xúc Xắc", fmt["card_title"])
-    ws.merge_range("G10:J10", f"🎉 Bước 2: Tích Từ & Hiệu Ứng {pet.capitalize()} Ăn Mừng", fmt["card_title"])
+    ws.merge_range("B10:E10", "🎯 Bước 1: Chọn Mục Tiêu & Bộ Từ Hôm Nay", fmt["card_title"])
+    ws.merge_range("G10:J10", f"🎉 Bước 2: Tích Thuộc & Đón {pet.capitalize()} Lớn Lên", fmt["card_title"])
     ws.merge_range("L10:N10", "⚡ Mời Dyu một lon Monster", fmt["qr_title"])
 
     for r in range(10, 19):
         ws.set_row(r, 21)
     ws.merge_range(
         "B11:E19",
-        f"1. Chuyển sang tab {sh_dash}, chọn 'Mục tiêu (6–10)' ở J8.\n"
-        f"2. Bấm nút [🎲 Đổ Xúc Xắc] để rút ngẫu nhiên 10 từ cần ôn, hoặc chọn từ ở Dropdown / gõ tay trực tiếp.\n"
-        f"3. Nhấn 1 click vào ô tích pastel chuẩn đẹp: từ chuyển 'Đã thuộc' ở cả Dashboard lẫn Kho Từ Vựng (bỏ tích -> 'Chưa ôn').\n"
-        f"4. Bấm [Hôm qua] • [Hôm nay] • [Ngày mai] để tự lưu & nạp dữ liệu từng ngày mượt mà!",
+        f"1. Chuyển sang {sh_dash}, chọn số lượng ở ô 'Mục tiêu ngày' (gợi ý 6–10 từ/ngày).\n"
+        f"2. Chọn sẵn từ trong danh sách hoặc gõ tay trực tiếp bất kỳ từ mới nào bạn thích.\n"
+        f"3. Bấm thẳng vào ô vuông màu pastel dịu để tích đã thuộc (bấm lại nếu muốn bỏ tích).\n"
+        f"4. Thao tác nhẹ nhàng, sạch sẽ — không hiện chữ kỹ thuật rườm rà!",
         fmt["card_body"],
     )
     ws.merge_range(
         "G11:J19",
-        f"1. Tích 1-click giúp {pet} tiến hóa qua 6 mốc (0% → 100%); chạm 100% sẽ hiện thẻ ăn mừng gọn ở GÓC TRÁI TRÊN (không che bảng).\n"
-        f"2. Vòng đời 3 cấp: 'Mới học' → 'Đang ôn' → 'Thuộc lòng'. Khi học hết nhóm 'Đang ôn', hệ thống tự đẩy 10 từ 'Mới học' lên 'Đang ôn'!\n"
-        f"3. Bảng SRS: tích 1-click 'Đã ôn' hoặc đổi 'Mức ôn ▼' để tự đẩy lịch ôn +1/+3/+7/+14 ngày!",
+        f"1. Mỗi lần tích thêm 1 từ, vòng tròn tiến độ và {pet} sẽ lớn dần qua 6 khoảnh khắc siêu cưng.\n"
+        f"2. Hoàn thành hết đợt từ 'Đang ôn', hệ thống tự đẩy thêm từ 'Mới học' sang 'Đang ôn' để bạn học tiếp.\n"
+        f"3. Ở bảng Từ Cần Ôn Hôm Nay: bấm tích 'Đã ôn' hoặc đổi 'Mức ôn' để tự động nhắc lại sau +1/+3/+7/+14 ngày!",
         fmt["card_body"],
     )
 
     ws.set_row(19, 10)
     ws.set_row(20, 32)
-    ws.merge_range("B21:E21", "🃏 Bước 3: Flashcard Che Nghĩa/Che Từ & SRS", fmt["card_title"])
-    ws.merge_range("G21:J21", "✨ Bước 4: 4 Sheet Gọn Sạch & Lưu Tự Động", fmt["card_title"])
+    ws.merge_range("B21:E21", "🃏 Bước 3: Tự Dò Bài Che Nghĩa / Che Từ", fmt["card_title"])
+    ws.merge_range("G21:J21", f"✨ Bước 4: Về Bản {ed_title}", fmt["card_title"])
 
     for r in range(21, 30):
         ws.set_row(r, 21)
     ws.merge_range(
         "B22:E30",
-        f"1. Mở tab 📚 Kho Từ Vựng (nguồn dữ liệu trung tâm duy nhất, có sẵn 40 từ IELTS / HSK / JLPT / Giao tiếp).\n"
-        f"2. Bấm nút bo tròn [Che Nghĩa] hoặc [Che Từ] (ĐANG BẬT) để ẩn đáp án tự dò bài cực nhanh.\n"
-        f"3. Cột 'Ngày ôn tiếp theo' tự tính lịch Spaced Repetition (+1, +3, +7, +14 ngày) và tự đẩy lên {sh_dash}!",
+        f"1. Mở 📚 Kho Từ Vựng (có sẵn 40 từ mẫu IELTS / HSK / JLPT / Giao tiếp để bạn bắt đầu ngay).\n"
+        f"2. Bật chế độ Che Nghĩa hoặc Che Từ để tự kiểm tra trí nhớ nhanh.\n"
+        f"3. Cột 'Ngày ôn tiếp theo' tự động tính lịch nhắc lại và đưa từ cần ôn lên {sh_dash}!",
         fmt["card_body"],
     )
     ws.merge_range("G22:J30", ed_desc, fmt["card_body"])
@@ -692,9 +701,9 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
 
     ws.set_row(0, 10)
     ws.set_row(1, 42)
-    ws.merge_range("B2:M2", f"📚 Kho Từ Vựng & Flashcard SRS — {theme['vn_name']}", fmt["sec_banner"])
+    ws.merge_range("B2:M2", f"📚 Kho Từ Vựng & Tự Dò Bài — {theme['vn_name']}", fmt["sec_banner"])
     ws.set_row(2, 24)
-    ws.merge_range("B3:M3", "Nguồn dữ liệu trung tâm duy nhất • Tự tính lịch ôn Spaced Repetition (+1 / +3 / +7 / +14 ngày) • Bật Che Nghĩa / Che Từ để dò bài!", fmt["tip_bar"])
+    ws.merge_range("B3:M3", "Kho lưu trữ toàn bộ từ vựng của bạn • Tự tính lịch nhắc ôn lại (+1 / +3 / +7 / +14 ngày) • Bật Che Nghĩa / Che Từ để dò bài!", fmt["tip_bar"])
     ws.set_row(3, 8)
 
     ws.set_row(4, 34)
@@ -703,7 +712,7 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
         ws.merge_range("E5:G5", "", fmt["pill_tray"])
         ws.merge_range(
             "H5:M5",
-            f'=IF(AND(\'{SH_STATS}\'!$AB$18=FALSE,\'{SH_STATS}\'!$AB$19=FALSE),"👀 Đang hiển thị đầy đủ — Bấm nút bo tròn bên trái để bật chế độ Flashcard!",IF(\'{SH_STATS}\'!$AB$18,"🙈 ĐANG CHE NGHĨA — Hãy tự nhớ nghĩa Tiếng Việt!","🙈 ĐANG CHE TỪ — Hãy nhìn nghĩa đoán lại từ vựng!"))',
+            f'=IF(AND(\'{SH_STATS}\'!$AB$18=FALSE,\'{SH_STATS}\'!$AB$19=FALSE),"👀 Đang hiển thị đầy đủ — Bấm nút Che Nghĩa / Che Từ bên trái để dò bài nhé!",IF(\'{SH_STATS}\'!$AB$18,"🙈 Đang che nghĩa — Hãy tự nhớ lại nghĩa Tiếng Việt nhé!","🙈 Đang che từ — Hãy nhìn nghĩa đoán lại từ vựng nhé!"))',
             fmt["tip_bar"],
         )
     elif edition == "excel_universal_offline":
@@ -717,7 +726,7 @@ def build_vocab_sheet(wb, ws, theme, fmt, vocab_rows, edition, sh_dash, is_mobil
 
         ws.merge_range(
             "H5:M5",
-            '=IF(AND(D5=FALSE,G5=FALSE),"👀 Đang hiển thị đầy đủ — Tích 1-click vào ô Che Nghĩa hoặc Che Từ bên trái để dò bài!",IF(D5=TRUE,"🙈 ĐANG CHE NGHĨA — Hãy tự nhớ nghĩa Tiếng Việt!","🙈 ĐANG CHE TỪ — Hãy nhìn nghĩa đoán lại từ vựng!"))',
+            '=IF(AND(D5=FALSE,G5=FALSE),"👀 Đang hiển thị đầy đủ — Bấm vào ô vuông Che Nghĩa hoặc Che Từ bên trái để tự dò bài nhé!",IF(D5=TRUE,"🙈 Đang che nghĩa — Hãy tự nhớ lại nghĩa Tiếng Việt nhé!","🙈 Đang che từ — Hãy nhìn nghĩa đoán lại từ vựng nhé!"))',
             fmt["tip_bar"],
         )
     else:
@@ -876,11 +885,12 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     ws.data_validation("E4", {"validate": "list", "source": "=$AF$25:$AF$30", "input_title": "Chọn Năm", "input_message": "Chọn năm 2025 – 2030"})
     ws.data_validation("G4", {"validate": "list", "source": "=$AF$5:$AF$10", "input_title": "Lọc theo Tuần", "input_message": "Xem Cả tháng hoặc soi chi tiết Tuần 1 – Tuần 5"})
 
-    if edition in ("pro_macro", "excel_universal_offline"):
+    if edition == "pro_macro":
         ws.set_row(4, 34)
         ws.merge_range("B5:K5", "", fmt["pill_tray"])
     else:
-        ws.set_row(4, 10)
+        ws.set_row(4, 24)
+        ws.merge_range("B5:K5", "✨ Mẹo nhỏ: Chọn Tháng, Năm hoặc Tuần ở trên để xem lại hành trình học tập chi tiết của bạn nhé!", fmt["flat_tip"])
     ws.set_row(5, 10)
 
     # ------------------------------------------------------------------
@@ -1045,7 +1055,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
     ws.set_row(8, 20)
     kpis = [
         ("B", "C", "TỔNG TỪ HỌC TRONG KỲ", f'=IF($AF$2="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3,\'{SH_VOCAB}\'!$C$8:$C$250,"<>"))', fmt["kpi_val"], '="Tháng "&$C$4&"/"&$E$4&" ("&$G$4&")"'),
-        ("D", "E", "TỔNG LƯỢT ÔN SRS", f'=IF($AF$2="",0,SUMIFS(\'{SH_VOCAB}\'!$K$8:$K$250,\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3))', fmt["kpi_val"], "lượt ôn trong kỳ đang xem"),
+        ("D", "E", "TỔNG LƯỢT ÔN TẬP", f'=IF($AF$2="",0,SUMIFS(\'{SH_VOCAB}\'!$K$8:$K$250,\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3))', fmt["kpi_val"], "lượt ôn trong kỳ đang xem"),
         ("F", "G", "HOÀN THÀNH KỲ NÀY", '=IF($G$4="Cả tháng",IFERROR(SUM(E13:E17)/SUM(G13:G17),0),IFERROR(INDEX(H13:H17,MATCH($G$4,B13:B17,0)),0))', fmt["kpi_pct"], "so với mục tiêu kỳ đang xem"),
         ("H", "I", "STREAK CAO NHẤT THÁNG", "=MAX(AI2:AI32)", fmt["kpi_val"], "ngày liên tiếp trong tháng"),
         ("J", "K", "TỪ ĐÃ THUỘC LÒNG", f'=IF($AF$2="",0,COUNTIFS(\'{SH_VOCAB}\'!$I$8:$I$250,">="&$AF$2,\'{SH_VOCAB}\'!$I$8:$I$250,"<="&$AF$3,\'{SH_VOCAB}\'!$J$8:$J$250,"Thuộc lòng"))', fmt["kpi_val"], "từ đạt mốc Thuộc lòng"),
@@ -1123,7 +1133,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
         ("💧 Chuỗi 7 Ngày Bền Bỉ", "Đạt Streak >= 7 ngày liên tiếp trong tháng", "=MAX(AI2:AI32)", 7),
         ("📚 Thủ Khoa Từ Vựng", "Lưu trữ >= 35 từ trong Kho Từ Vựng", f"=COUNTA('{SH_VOCAB}'!C8:C250)", 35),
         ("🎯 Kỷ Luật Thép", "Đạt >= 20 từ ở mốc Thuộc lòng", f'=COUNTIF(\'{SH_VOCAB}\'!J8:J250,"Thuộc lòng")', 20),
-        ("🧠 Bậc Thầy Trí Nhớ", "Hoàn thành >= 30 lượt ôn SRS trong tháng", "=SUM(F13:F17)", 30),
+        ("🧠 Bậc Thầy Trí Nhớ", "Hoàn thành >= 30 lượt ôn tập trong tháng", "=SUM(F13:F17)", 30),
         ("👑 Nhà Vô Địch Tuần S", "Đạt ít nhất 1 tuần xếp hạng Rank S", '=COUNTIF(J13:J17,"*Rank S*")', 1),
     ]
     for idx, (bname, bdesc, val_f, req) in enumerate(badges):
@@ -1159,7 +1169,7 @@ def build_stats_sheet(wb, ws, theme, fmt, sh_dash, edition, is_mobile=False):
         "border": {"none": True},
     })
     ch.add_series({
-        "name": "Lượt ôn SRS",
+        "name": "Lượt ôn tập",
         "categories": [SH_STATS, 12, 1, 16, 1],
         "values": [SH_STATS, 12, 5, 16, 5],
         "fill": {"color": theme["secondary"]},
@@ -1268,13 +1278,13 @@ def create_theme_charts(wb, theme):
             "border": {"none": True},
         })
         c2.add_series({
-            "name": "Lượt ôn SRS",
+            "name": "Lượt ôn tập",
             "categories": [SH_STATS, 17, 14, 30, 14],
             "values": [SH_STATS, 17, 16, 30, 16],
             "fill": {"color": sec},
             "border": {"none": True},
         })
-        style_chart_common(c2, theme, "🌿 Từ mới vs Lượt ôn (14 ngày)")
+        style_chart_common(c2, theme, "🌿 Từ mới vs Lượt ôn tập (14 ngày)")
         c2.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}})
         c2.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#E6EFE7"}}})
 
@@ -1443,13 +1453,13 @@ def create_theme_charts(wb, theme):
 
     c3 = wb.add_chart({"type": "area"})
     c3.add_series({
-        "name": "Lượt ôn SRS",
+        "name": "Lượt ôn tập",
         "categories": [SH_STATS, 17, 14, 30, 14],
         "values": [SH_STATS, 17, 16, 30, 16],
         "fill": {"color": soft},
         "border": {"color": accent, "width": 2.2},
     })
-    style_chart_common(c3, theme, "🌈 Nhịp ôn tập SRS 14 ngày")
+    style_chart_common(c3, theme, "🌈 Nhịp ôn tập 14 ngày")
     c3.set_legend({"none": True})
     c3.set_x_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}})
     c3.set_y_axis({"num_font": {"name": FONT_BODY, "size": 8, "color": dark}, "major_gridlines": {"visible": True, "line": {"color": "#E4F0F7"}}})
@@ -1491,9 +1501,9 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.merge_range("B8:C8", "🗓️ Ngày học:", fmt["ctrl_label"])
         ws.merge_range("D8:E8", TODAY, fmt["ctrl_date"])
         ws.set_row(8, 28)
-        ws.merge_range("B9:C9", "🎯 Mục tiêu (6–10):", fmt["ctrl_label"])
+        ws.merge_range("B9:C9", "🎯 Mục tiêu ngày:", fmt["ctrl_label"])
         ws.merge_range("D9:E9", daily_target, fmt["ctrl_input"])
-        ws.data_validation("D9", {"validate": "list", "source": ["6", "7", "8", "9", "10"]})
+        ws.data_validation("D9", {"validate": "list", "source": ["6", "7", "8", "9", "10"], "input_title": "Mục tiêu ngày", "input_message": "Chọn gợi ý từ 6 đến 10 từ mỗi ngày nhé!"})
 
         # Hidden sync refs G8, J8, R11 so Stats & Vocab formulas stay 100% consistent!
         ws.set_column(6, 18, 2, None, {"hidden": True})
@@ -1527,9 +1537,9 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.merge_range("B25:C25", "=COUNTIF(B34:B43,TRUE)", fmt["kpi_val"])
         ws.merge_range("B26:C26", '="Mục tiêu: "&D9&" từ"', fmt["kpi_sub"])
 
-        ws.merge_range("D24:E24", "CẦN ÔN SRS", fmt["kpi_label"])
+        ws.merge_range("D24:E24", "TỪ CẦN ÔN HÔM NAY", fmt["kpi_label"])
         ws.merge_range("D25:E25", f"=COUNTIFS('{SH_VOCAB}'!$L$8:$L$250,\"<=\"&D8,'{SH_VOCAB}'!$C$8:$C$250,\"<>\",'{SH_VOCAB}'!$J$8:$J$250,\"<>Thuộc lòng\")", fmt["kpi_val"])
-        ws.merge_range("D26:E26", "lịch ôn tự động", fmt["kpi_sub"])
+        ws.merge_range("D26:E26", "tự nhắc từ Kho Từ Vựng", fmt["kpi_sub"])
 
         ws.set_row(26, 8)
         ws.set_row(27, 24)
@@ -1543,9 +1553,10 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.merge_range("D29:E29", f"=IFERROR(SUM('{SH_STATS}'!$P$25:$P$31)/(D9*2),0)", fmt["kpi_pct"])
         ws.merge_range("D30:E30", '="Tháng: "&TEXT(R11,"0%")', fmt["kpi_sub"])
 
-        ws.set_row(30, 12)
+        ws.set_row(30, 24)
+        ws.merge_range("B31:E31", "✨ Chạm ô vuông để tích thuộc • Chọn từ sẵn hoặc tự gõ mới nha!", fmt["flat_tip"])
         ws.set_row(31, 32)
-        ws.merge_range("B32:E32", "🎯 Mục Tiêu 6–10 Từ Hôm Nay", fmt["card_title"])
+        ws.merge_range("B32:E32", "🎯 Mục Tiêu Hôm Nay (Chọn từ trong kho hoặc tự gõ)", fmt["card_title"])
         ws.set_row(32, 40)
         ws.write("B33", "Tích", fmt["tbl_hdr"])
         ws.write("C33", "Từ vựng ▼", fmt["tbl_hdr"])
@@ -1619,21 +1630,26 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.merge_range("B8:D8", f"{icon} {theme['vn_name']}", fmt["card_title_center"])
     ws.write_string("F8", "🗓️ Ngày:", fmt["ctrl_label"])
     ws.write_datetime("G8", TODAY, fmt["ctrl_date"])
-    ws.merge_range("H8:I8", "🎯 Mục tiêu (6–10):", fmt["ctrl_label"])
+    ws.merge_range("H8:I8", "🎯 Mục tiêu ngày:", fmt["ctrl_label"])
     ws.write_number("J8", daily_target, fmt["ctrl_input"])
-    ws.data_validation("J8", {"validate": "list", "source": ["6", "7", "8", "9", "10"]})
+    ws.data_validation("J8", {"validate": "list", "source": ["6", "7", "8", "9", "10"], "input_title": "Mục tiêu ngày", "input_message": "Gợi ý chọn từ 6 đến 10 từ mỗi ngày nhé!"})
     ws.merge_range(
         "K8:S8",
         f'="📌 Đang xem ngày "&TEXT(G8,"dd/mm/yyyy")&"  •  Tích đủ "&J8&" từ hôm nay để {pet} ăn mừng 100%!"',
         fmt["tip_bar"],
     )
 
-    # Row 9 (index 8): Sleek Pastel Pill Action Tray (excel_com_enhancer injects Rounded Rectangle Shapes!)
-    if edition in ("pro_macro", "excel_universal_offline"):
+    # Row 9 (index 8): Real VBA pill tray ONLY on Pro Macro; non-macro editions show 1 gentle flat tip strip!
+    if edition == "pro_macro":
         ws.set_row(8, 34)
         ws.merge_range("B9:S9", "", fmt["pill_tray"])
     else:
-        ws.set_row(8, 10)
+        ws.set_row(8, 25)
+        ws.merge_range(
+            "B9:S9",
+            "✨ Mẹo nhỏ: Bấm thẳng vào ô vuông để tích thuộc từ • Chọn sẵn từ trong kho hoặc tự gõ từ mới để nuôi bé lớn dần nha!",
+            fmt["flat_tip"],
+        )
 
     # Rows 10..12: 5 Full Crisp Milk-White KPI Cards (Synchronized for ALL 10 Templates!)
     ws.set_row(9, 25)
@@ -1645,9 +1661,9 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.merge_range("F11:H11", "=COUNTIF(F16:F25,TRUE)", fmt["kpi_val"])
     ws.merge_range("F12:H12", '="Mục tiêu: "&$J$8&" từ/ngày"', fmt["kpi_sub"])
 
-    ws.merge_range("I10:K10", "TỪ CẦN ÔN SRS", fmt["kpi_label"])
+    ws.merge_range("I10:K10", "TỪ CẦN ÔN HÔM NAY", fmt["kpi_label"])
     ws.merge_range("I11:K11", f"=COUNTIFS('{SH_VOCAB}'!$L$8:$L$250,\"<=\"&$G$8,'{SH_VOCAB}'!$C$8:$C$250,\"<>\",'{SH_VOCAB}'!$J$8:$J$250,\"<>Thuộc lòng\")", fmt["kpi_val"])
-    ws.merge_range("I12:K12", "tự lọc từ Kho Từ Vựng", fmt["kpi_sub"])
+    ws.merge_range("I12:K12", "tự nhắc từ Kho Từ Vựng", fmt["kpi_sub"])
 
     ws.merge_range("L10:N10", "CHUỖI STREAK 🔥", fmt["kpi_label"])
     ws.merge_range("L11:N11", f"=MAX('{SH_STATS}'!$S$2:$S$31)", fmt["kpi_val"])
@@ -1701,13 +1717,13 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.conditional_format("C26", {"type": "formula", "criteria": "=$C$21>=0.85", "format": fmt["cf_stage_on"]})
     ws.conditional_format("D26", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_on"]})
 
-    # Middle Panel (F14:M25): Daily 6-10 Word Checklist with 🎲 Đổ Xúc Xắc + Hybrid Dropdown/Manual Input!
+    # Middle Panel (F14:M25): Daily 6-10 Word Checklist with 🎲 Đổ Xúc Xắc (Pro Macro ONLY) + Hybrid Dropdown/Manual!
     ws.set_row(13, 33)
-    if edition in ("pro_macro", "excel_universal_offline"):
-        ws.merge_range("F14:K14", "🎯 Mục Tiêu Từ Vựng Hôm Nay (Dropdown / Gõ tay)", fmt["card_title"])
+    if edition == "pro_macro":
+        ws.merge_range("F14:K14", "🎯 Mục Tiêu Từ Vựng Hôm Nay (Chọn từ trong kho hoặc tự gõ)", fmt["card_title"])
         ws.merge_range("L14:M14", "", fmt["pill_tray"])
     else:
-        ws.merge_range("F14:M14", "🎯 Mục Tiêu Từ Vựng Hôm Nay (Dropdown / Gõ tay / Xúc Xắc)", fmt["card_title"])
+        ws.merge_range("F14:M14", "🎯 Mục Tiêu Từ Vựng Hôm Nay (Chọn từ trong kho hoặc tự gõ)", fmt["card_title"])
     ws.set_row(14, 30)
     ws.write("F15", "Tích", fmt["tbl_hdr"])
     ws.merge_range("G15:H15", "Từ vựng ▼", fmt["tbl_hdr"])
@@ -1756,10 +1772,10 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     # Right Top Panel (O14:S25): Chart 1 (Donut / Gauge / Progress Ring / Dual Donut)
     ws.insert_chart("O14", c1, {"x_offset": 4, "y_offset": 2, "x_scale": 0.96, "y_scale": 1.32})
 
-    # Middle-Bottom Panel (B28:S35): SRS Review Queue with 1-Click 'Đã ôn' + Quick 'Mức ôn' Dropdown!
+    # Middle-Bottom Panel (B28:S35): SRS Review Queue (gentle wording!)
     ws.set_row(26, 12)
     ws.set_row(27, 32)
-    ws.merge_range("B28:S28", "🔔 Từ Cần Ôn Hôm Nay — Tích 1-Click 'Đã Ôn' Hoặc Đổi 'Mức Ôn' Đẩy Lịch SRS", fmt["card_title"])
+    ws.merge_range("B28:S28", "🔔 Từ Cần Ôn Hôm Nay (Tự nhắc ôn lại từ Kho Từ Vựng)", fmt["card_title"])
     ws.set_row(28, 30)
     ws.write("B29", "Đã ôn", fmt["tbl_hdr"])
     ws.merge_range("C29:D29", "Từ vựng", fmt["tbl_hdr"])

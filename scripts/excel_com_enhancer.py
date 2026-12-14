@@ -283,37 +283,10 @@ def enhance_universal_offline(excel, theme, fpath: Path, tmp_dir: Path):
         ws_guide = wb.Sheets(1)
         ws_dash = wb.Sheets(2)
         ws_vocab = wb.Sheets(3)
-        ws_stats = wb.Sheets(4)
         ws_pf = wb.Worksheets("_PetFrames")
-
-        bgr_soft = hex_to_bgr(theme["bg_soft"])
-        bgr_act = hex_to_bgr(theme["accent_light"])
-        bgr_line = hex_to_bgr(theme["accent"])
-        bgr_ink = hex_to_bgr(theme["text_dark"])
 
         add_cropped_banner(ws_guide, theme["banner_path"], "G1:N6", "GuideBanner", tmp_dir)
         add_cropped_banner(ws_dash, theme["banner_path"], "F1:S6", "DashBanner", tmp_dir)
-
-        off_pills = [
-            {"name": "PILL_OFF_1", "text": "✨ Universal Offline", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_OFF_2", "text": "🎯 Mục tiêu 6–10 ở J8", "weight": 1.06, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_OFF_3", "text": "☑ Tích 1-click mọi Office", "weight": 1.08, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_OFF_4", "text": "📚 4 Sheet gọn sạch", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_OFF_5", "text": "🐾 Tự lớn 6 mốc", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
-        ]
-        add_pill_row(ws_dash, "B9:S9", off_pills, inset=7.0, gap=10.0, max_h=27.0, fsize=10.0)
-
-        off_dice = [
-            {"name": "PILL_DICE_HINT", "text": "🎲 Dropdown / Gõ tay", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
-        ]
-        add_pill_row(ws_dash, "L14:M14", off_dice, inset=4.0, gap=0.0, max_h=25.0, fsize=9.5)
-
-        off_stats_pills = [
-            {"name": "PILL_ST_1", "text": "📅 Chọn Tháng & Năm tại C4 – E4", "weight": 1.1, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_ST_2", "text": "🔎 Lọc chi tiết Tuần 1–5 tại G4", "weight": 1.1, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink},
-            {"name": "PILL_ST_3", "text": "📊 Tự tính đúng lịch 5 Tuần & Biểu đồ", "weight": 1.15, "fill": bgr_act, "border": bgr_line, "font": bgr_ink},
-        ]
-        add_pill_row(ws_stats, "B5:K5", off_stats_pills, inset=8.0, gap=12.0, max_h=27.0, fsize=10.0)
 
         # 1-Click Form Control CheckBoxes on Dashboard (F16:F25 + B30:B35) AND Vocab Flashcards (D5, G5)!
         dash_cb_coords = [(r, 6) for r in range(16, 26)] + [(r, 2) for r in range(30, 36)]

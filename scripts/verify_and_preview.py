@@ -134,6 +134,13 @@ def main():
                         assert req in v_shps, f"Missing shape {req} in {fpath.name}"
                     for req in ["BTN_PREV_MONTH", "BTN_THIS_MONTH", "BTN_NEXT_MONTH"]:
                         assert req in s_shps, f"Missing shape {req} in {fpath.name}"
+                else:
+                    for si in range(1, 5):
+                        ws_chk = wb.Sheets(si)
+                        for k in range(1, ws_chk.Shapes.Count + 1):
+                            shp = ws_chk.Shapes(k)
+                            assert not str(shp.Name).startswith("PILL_"), f"Fake pill shape {shp.Name} found in non-macro {fpath.name} sheet {si}"
+                            assert int(shp.Type) != 1, f"Forbidden AutoShape (Type=1, {shp.Name}) in non-macro {fpath.name} sheet {si}"
 
                 wb_errs = []
                 for i in range(1, wb.Sheets.Count + 1):
@@ -171,6 +178,12 @@ def main():
                     if theme["num"] == 6:
                         gsz6 = capture_range_png(wb.Sheets(1), "A1:O43", PREVIEWS / "06_Sakura_Guide_preview.png")
                         print(f"     -> Dog Guide Preview: 06_Sakura_Guide_preview.png {gsz6}")
+                    excel.ScreenUpdating = False
+
+                if folder == "excel_universal_offline" and theme["num"] == 1:
+                    excel.ScreenUpdating = True
+                    osz = capture_range_png(dash, "A1:T36", PREVIEWS / "00_Offline_Universal_preview.png")
+                    print(f"     -> Offline Preview: 00_Offline_Universal_preview.png {osz}")
                     excel.ScreenUpdating = False
 
                 if folder == "mobile_portrait_sheets" and theme["num"] == 1:
