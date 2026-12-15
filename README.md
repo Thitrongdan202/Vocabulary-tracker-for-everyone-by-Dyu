@@ -29,6 +29,25 @@
 
 ---
 
+## ⚡ Tải Nhanh Bằng 1 Dòng Lệnh (Không Cần Tải Từng File)
+
+Dán **1 dòng lệnh** bên dưới để mở trình chọn tương tác theo phiên bản *(Pro Macro `.xlsm` / Universal Offline `.xlsx` / Google Sheets / Mobile)* và theo nhóm thú cưng hoặc từng mẫu lẻ (`01`–`20`), đọc trực tiếp từ [`manifest.json`](./manifest.json):
+
+- **Windows (PowerShell):**
+  ```powershell
+  irm https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/install.ps1 | iex
+  ```
+- **macOS / Linux (Terminal):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/install.sh | bash
+  ```
+
+> 💡 **2 điểm tiện lợi sẵn có:**
+> 1. Trình cài đặt cho phép chọn nhanh **từng mẫu lẻ** (vd: `1, 6, 11, 15`), **theo nhóm thú cưng** (`cats`, `dogs`, `capybaras`, `bears`, `friends`), hoặc **tải cả bộ** (`All`) chỉ trong vài giây.
+> 2. Bản PowerShell tự động chạy `Unblock-File` sau khi tải xong để gỡ cờ chặn Internet của Windows — nhờ vậy bạn mở bản **Excel Pro Macro (`.xlsm`)** mượt mà ngay, không bị thanh đỏ chặn Macro.
+
+---
+
 ## 🐱 Bộ Sưu Tập 01–05: 5 Bé Mèo Chibi Pastel
 
 | # | Bộ Template Mèo & Phong Cảnh Anime | Cụm Biểu Đồ Đặc Trưng & Hiệu Ứng 100% | Ảnh Preview Thực Tế |

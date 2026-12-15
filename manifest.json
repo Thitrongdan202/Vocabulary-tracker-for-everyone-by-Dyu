@@ -1,0 +1,882 @@
+{
+  "name": "Vocabulary Tracker for Everyone by Dyu",
+  "version": "v6.0",
+  "author": "Dyu (Thân Trọng Duy)",
+  "repository": "https://github.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu",
+  "raw_base": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main",
+  "total_templates": 20,
+  "total_files": 80,
+  "groups": [
+    {
+      "id": "cats",
+      "range": "01-05",
+      "count": 5,
+      "name_vi": "5 Mèo Chibi",
+      "name_en": "5 Chibi Cats",
+      "emoji": "🐱"
+    },
+    {
+      "id": "dogs",
+      "range": "06-10",
+      "count": 5,
+      "name_vi": "5 Chó Nhật Chibi",
+      "name_en": "5 Chibi Japanese Dogs",
+      "emoji": "🐶"
+    },
+    {
+      "id": "capybaras",
+      "range": "11-13",
+      "count": 3,
+      "name_vi": "3 Capybara Chill",
+      "name_en": "3 Cozy Capybaras",
+      "emoji": "🍊"
+    },
+    {
+      "id": "bears",
+      "range": "14-17",
+      "count": 4,
+      "name_vi": "4 Gấu (Panda, Lotso, Gấu Nâu, Gấu Trắng)",
+      "name_en": "4 Adorable Bears (Panda, Lotso, Caramel, Polar)",
+      "emoji": "🐼"
+    },
+    {
+      "id": "friends",
+      "range": "18-20",
+      "count": 3,
+      "name_vi": "Thỏ, Chim Cánh Cụt & Hải Cẩu",
+      "name_en": "Bunny, Penguin & Pearl Seal",
+      "emoji": "🐰"
+    }
+  ],
+  "editions": {
+    "pro_macro": {
+      "name_vi": "Excel Pro Macro (.xlsm)",
+      "name_en": "Excel Pro Macro (.xlsm)",
+      "folder": "templates/pro_macro"
+    },
+    "excel_universal_offline": {
+      "name_vi": "Excel Universal Offline (.xlsx)",
+      "name_en": "Excel Universal Offline (.xlsx)",
+      "folder": "templates/excel_universal_offline"
+    },
+    "google_sheets_edition": {
+      "name_vi": "Google Sheets Desktop (.xlsx)",
+      "name_en": "Google Sheets Desktop (.xlsx)",
+      "folder": "templates/google_sheets_edition"
+    },
+    "mobile_portrait_sheets": {
+      "name_vi": "Google Sheets Mobile (.xlsx)",
+      "name_en": "Google Sheets Mobile (.xlsx)",
+      "folder": "templates/mobile_portrait_sheets"
+    }
+  },
+  "extras": {
+    "google_apps_script": {
+      "path": "vba_scripts/GoogleAppsScript_SaveHistory.gs",
+      "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/vba_scripts/GoogleAppsScript_SaveHistory.gs",
+      "size_bytes": 9601
+    }
+  },
+  "templates": [
+    {
+      "id": 1,
+      "num": "01",
+      "group": "cats",
+      "kind": "cat",
+      "icon": "🐱",
+      "stem": "01_Strawberry_Mochi_Calico",
+      "en_name": "Strawberry Mochi Calico",
+      "vn_name": "Mèo Tam Thể Bánh Dâu",
+      "scene_vn": "Tiệm bánh dâu ngọt ngào",
+      "scene_en": "Cozy Strawberry Bakery",
+      "celebrate_vn": "Hoa anh đào & tim hồng lấp lánh",
+      "celebrate_en": "Sakura petals & pastel pink hearts",
+      "charts_vn": "Donut Ring + Smooth Area 30 ngày + Horizontal Bar top chủ đề",
+      "charts_en": "Donut Ring + 30-Day Smooth Area + Top Topics Horizontal Bar",
+      "accent": "#D96B8A",
+      "preview": "previews/01_Strawberry_Mochi_Calico_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/01_Strawberry_Mochi_Calico_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/01_Strawberry_Mochi_Calico_ProMacro.xlsm",
+          "size_bytes": 6057880
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/01_Strawberry_Mochi_Calico_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/01_Strawberry_Mochi_Calico_UniversalOffline.xlsx",
+          "size_bytes": 3605426
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/01_Strawberry_Mochi_Calico_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/01_Strawberry_Mochi_Calico_GoogleSheets.xlsx",
+          "size_bytes": 1614573
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/01_Strawberry_Mochi_Calico_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/01_Strawberry_Mochi_Calico_MobilePortrait.xlsx",
+          "size_bytes": 696643
+        }
+      }
+    },
+    {
+      "id": 2,
+      "num": "02",
+      "group": "cats",
+      "kind": "cat",
+      "icon": "🐱",
+      "stem": "02_Matcha_Cream_Ragdoll",
+      "en_name": "Matcha Cream Ragdoll",
+      "vn_name": "Mèo Ragdoll Trà Matcha",
+      "scene_vn": "Vườn trà matcha an yên",
+      "scene_en": "Zen Matcha Tea Garden",
+      "celebrate_vn": "Lá trà matcha & bong bóng pastel",
+      "celebrate_en": "Swirling matcha leaves & pastel bubbles",
+      "charts_vn": "Stacked Column (Từ mới vs Đã ôn) + Radial Gauge tháng + Sparkline Bars",
+      "charts_en": "Stacked Column (New vs Reviewed) + Monthly Radial Gauge + Sparkline Bars",
+      "accent": "#5A9B67",
+      "preview": "previews/02_Matcha_Cream_Ragdoll_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/02_Matcha_Cream_Ragdoll_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/02_Matcha_Cream_Ragdoll_ProMacro.xlsm",
+          "size_bytes": 6034761
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/02_Matcha_Cream_Ragdoll_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/02_Matcha_Cream_Ragdoll_UniversalOffline.xlsx",
+          "size_bytes": 3587461
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/02_Matcha_Cream_Ragdoll_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/02_Matcha_Cream_Ragdoll_GoogleSheets.xlsx",
+          "size_bytes": 1605518
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/02_Matcha_Cream_Ragdoll_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/02_Matcha_Cream_Ragdoll_MobilePortrait.xlsx",
+          "size_bytes": 694624
+        }
+      }
+    },
+    {
+      "id": 3,
+      "num": "03",
+      "group": "cats",
+      "kind": "cat",
+      "icon": "🐱",
+      "stem": "03_Lavender_Starlight_Fold",
+      "en_name": "Lavender Starlight Fold",
+      "vn_name": "Mèo Tai Cụp Tím Mộng Mơ",
+      "scene_vn": "Cửa sổ trăng sao lofi",
+      "scene_en": "Lofi Starlight Window",
+      "celebrate_vn": "Mưa sao băng tím & trăng lưỡi liềm",
+      "celebrate_en": "Purple shooting stars & glowing crescent moon",
+      "charts_vn": "Radar Chart 5 loại từ + Line Chart tốc độ nhớ tuần + Progress Ring",
+      "charts_en": "5-Part-of-Speech Radar + Weekly Retention Line + Progress Ring",
+      "accent": "#7E6BC4",
+      "preview": "previews/03_Lavender_Starlight_Fold_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/03_Lavender_Starlight_Fold_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/03_Lavender_Starlight_Fold_ProMacro.xlsm",
+          "size_bytes": 5941895
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/03_Lavender_Starlight_Fold_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/03_Lavender_Starlight_Fold_UniversalOffline.xlsx",
+          "size_bytes": 3392434
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/03_Lavender_Starlight_Fold_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/03_Lavender_Starlight_Fold_GoogleSheets.xlsx",
+          "size_bytes": 1522237
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/03_Lavender_Starlight_Fold_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/03_Lavender_Starlight_Fold_MobilePortrait.xlsx",
+          "size_bytes": 666123
+        }
+      }
+    },
+    {
+      "id": 4,
+      "num": "04",
+      "group": "cats",
+      "kind": "cat",
+      "icon": "🐱",
+      "stem": "04_Honey_Apricot_Munchkin",
+      "en_name": "Honey Apricot Munchkin",
+      "vn_name": "Mèo Chân Ngắn Cam Mật Ong",
+      "scene_vn": "Ban công nắng thu dịu êm",
+      "scene_en": "Sunlit Autumn Balcony",
+      "celebrate_vn": "Giọt mật ong, hoa cúc & vương miện",
+      "celebrate_en": "Golden honey drops, daisies & crown",
+      "charts_vn": "Combo Column + Line (Từ/ngày vs KPI) + 100% Stacked Bar mức thuộc + Donut",
+      "charts_en": "Column + KPI Line Combo + 100% Stacked Mastery Bar + Donut",
+      "accent": "#DE8538",
+      "preview": "previews/04_Honey_Apricot_Munchkin_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/04_Honey_Apricot_Munchkin_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/04_Honey_Apricot_Munchkin_ProMacro.xlsm",
+          "size_bytes": 6155736
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/04_Honey_Apricot_Munchkin_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/04_Honey_Apricot_Munchkin_UniversalOffline.xlsx",
+          "size_bytes": 3528423
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/04_Honey_Apricot_Munchkin_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/04_Honey_Apricot_Munchkin_GoogleSheets.xlsx",
+          "size_bytes": 1592651
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/04_Honey_Apricot_Munchkin_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/04_Honey_Apricot_Munchkin_MobilePortrait.xlsx",
+          "size_bytes": 698449
+        }
+      }
+    },
+    {
+      "id": 5,
+      "num": "05",
+      "group": "cats",
+      "kind": "cat",
+      "icon": "🐱",
+      "stem": "05_Cloud_Sky_Shorthair",
+      "en_name": "Cloud Sky Shorthair",
+      "vn_name": "Mèo Anh Lông Ngắn Mây Xanh",
+      "scene_vn": "Bầu trời mây Ghibli",
+      "scene_en": "Ghibli Fluffy Cloud Sky",
+      "celebrate_vn": "Cầu vồng pastel & chim giấy",
+      "celebrate_en": "Pastel rainbow arc & origami birds",
+      "charts_vn": "Clustered Bar (Tuần này vs Tuần trước) + Area Spline SRS + Dual Donut",
+      "charts_en": "This vs Last Week Clustered Bar + SRS Area Spline + Dual Donut",
+      "accent": "#4A9FD6",
+      "preview": "previews/05_Cloud_Sky_Shorthair_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/05_Cloud_Sky_Shorthair_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/05_Cloud_Sky_Shorthair_ProMacro.xlsm",
+          "size_bytes": 5628107
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/05_Cloud_Sky_Shorthair_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/05_Cloud_Sky_Shorthair_UniversalOffline.xlsx",
+          "size_bytes": 3073129
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/05_Cloud_Sky_Shorthair_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/05_Cloud_Sky_Shorthair_GoogleSheets.xlsx",
+          "size_bytes": 1419256
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/05_Cloud_Sky_Shorthair_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/05_Cloud_Sky_Shorthair_MobilePortrait.xlsx",
+          "size_bytes": 641877
+        }
+      }
+    },
+    {
+      "id": 6,
+      "num": "06",
+      "group": "dogs",
+      "kind": "dog",
+      "icon": "🐶",
+      "stem": "06_Sakura_Shiba_Inu",
+      "en_name": "Sakura Shiba Inu",
+      "vn_name": "Cún Shiba Hoa Anh Đào",
+      "scene_vn": "Hiên nhà mùa hoa anh đào",
+      "scene_en": "Sakura Veranda in Kyoto",
+      "celebrate_vn": "Cánh hoa anh đào & vòng hoa xuân",
+      "celebrate_en": "Drifting sakura petals & spring wreath",
+      "charts_vn": "Donut Ring + Smooth Area 30 ngày + Horizontal Bar top chủ đề",
+      "charts_en": "Donut Ring + 30-Day Smooth Area + Top Topics Horizontal Bar",
+      "accent": "#E0638D",
+      "preview": "previews/06_Sakura_Shiba_Inu_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/06_Sakura_Shiba_Inu_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/06_Sakura_Shiba_Inu_ProMacro.xlsm",
+          "size_bytes": 5795193
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/06_Sakura_Shiba_Inu_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/06_Sakura_Shiba_Inu_UniversalOffline.xlsx",
+          "size_bytes": 3318919
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/06_Sakura_Shiba_Inu_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/06_Sakura_Shiba_Inu_GoogleSheets.xlsx",
+          "size_bytes": 1661858
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/06_Sakura_Shiba_Inu_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/06_Sakura_Shiba_Inu_MobilePortrait.xlsx",
+          "size_bytes": 699004
+        }
+      }
+    },
+    {
+      "id": 7,
+      "num": "07",
+      "group": "dogs",
+      "kind": "dog",
+      "icon": "🐶",
+      "stem": "07_Yuzu_Akita_Pup",
+      "en_name": "Yuzu Akita Pup",
+      "vn_name": "Cún Akita Suối Yuzu",
+      "scene_vn": "Suối nước nóng giữa rừng tre",
+      "scene_en": "Yuzu Onsen in Bamboo Forest",
+      "celebrate_vn": "Quả yuzu vàng & làn hơi ấm an yên",
+      "celebrate_en": "Golden yuzu citrus & warm onsen steam",
+      "charts_vn": "Stacked Column (Từ mới vs Đã ôn) + Radial Gauge tháng + Sparkline Bars",
+      "charts_en": "Stacked Column (New vs Reviewed) + Monthly Radial Gauge + Sparkline Bars",
+      "accent": "#DDA032",
+      "preview": "previews/07_Yuzu_Akita_Pup_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/07_Yuzu_Akita_Pup_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/07_Yuzu_Akita_Pup_ProMacro.xlsm",
+          "size_bytes": 5322538
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/07_Yuzu_Akita_Pup_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/07_Yuzu_Akita_Pup_UniversalOffline.xlsx",
+          "size_bytes": 3065039
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/07_Yuzu_Akita_Pup_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/07_Yuzu_Akita_Pup_GoogleSheets.xlsx",
+          "size_bytes": 1564497
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/07_Yuzu_Akita_Pup_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/07_Yuzu_Akita_Pup_MobilePortrait.xlsx",
+          "size_bytes": 681291
+        }
+      }
+    },
+    {
+      "id": 8,
+      "num": "08",
+      "group": "dogs",
+      "kind": "dog",
+      "icon": "🐶",
+      "stem": "08_Matcha_Japanese_Spitz",
+      "en_name": "Matcha Japanese Spitz",
+      "vn_name": "Cún Spitz Trà Matcha Kyoto",
+      "scene_vn": "Phòng trà Kyoto xanh mát",
+      "scene_en": "Kyoto Matcha Tearoom",
+      "celebrate_vn": "Lá trà Kyoto & nơ xanh thanh tao",
+      "celebrate_en": "Kyoto tea leaves & zen ribbon",
+      "charts_vn": "Radar Chart 5 loại từ + Line Chart tốc độ nhớ tuần + Progress Ring",
+      "charts_en": "5-Part-of-Speech Radar + Weekly Retention Line + Progress Ring",
+      "accent": "#529E76",
+      "preview": "previews/08_Matcha_Japanese_Spitz_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/08_Matcha_Japanese_Spitz_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/08_Matcha_Japanese_Spitz_ProMacro.xlsm",
+          "size_bytes": 4941375
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/08_Matcha_Japanese_Spitz_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/08_Matcha_Japanese_Spitz_UniversalOffline.xlsx",
+          "size_bytes": 3011068
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/08_Matcha_Japanese_Spitz_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/08_Matcha_Japanese_Spitz_GoogleSheets.xlsx",
+          "size_bytes": 1535292
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/08_Matcha_Japanese_Spitz_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/08_Matcha_Japanese_Spitz_MobilePortrait.xlsx",
+          "size_bytes": 673763
+        }
+      }
+    },
+    {
+      "id": 9,
+      "num": "09",
+      "group": "dogs",
+      "kind": "dog",
+      "icon": "🐶",
+      "stem": "09_Maple_Chin_Pup",
+      "en_name": "Maple Chin Pup",
+      "vn_name": "Cún Chin Lá Phong Đỏ",
+      "scene_vn": "Lá phong trên hiên đền mùa thu",
+      "scene_en": "Autumn Maple Shrine Veranda",
+      "celebrate_vn": "Lá phong đỏ rực & nắng chiều ấm áp",
+      "celebrate_en": "Crimson maple leaves & warm shrine glow",
+      "charts_vn": "Combo Column + Line (Từ/ngày vs KPI) + 100% Stacked Bar mức thuộc + Donut",
+      "charts_en": "Column + KPI Line Combo + 100% Stacked Mastery Bar + Donut",
+      "accent": "#DE7549",
+      "preview": "previews/09_Maple_Chin_Pup_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/09_Maple_Chin_Pup_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/09_Maple_Chin_Pup_ProMacro.xlsm",
+          "size_bytes": 5916280
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/09_Maple_Chin_Pup_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/09_Maple_Chin_Pup_UniversalOffline.xlsx",
+          "size_bytes": 3291948
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/09_Maple_Chin_Pup_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/09_Maple_Chin_Pup_GoogleSheets.xlsx",
+          "size_bytes": 1646174
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/09_Maple_Chin_Pup_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/09_Maple_Chin_Pup_MobilePortrait.xlsx",
+          "size_bytes": 694933
+        }
+      }
+    },
+    {
+      "id": 10,
+      "num": "10",
+      "group": "dogs",
+      "kind": "dog",
+      "icon": "🐶",
+      "stem": "10_Snow_Hokkaido_Ken",
+      "en_name": "Snow Hokkaido Ken",
+      "vn_name": "Cún Hokkaido Đêm Tuyết",
+      "scene_vn": "Đêm tuyết lung linh ở Hokkaido",
+      "scene_en": "Starry Snow Night in Hokkaido",
+      "celebrate_vn": "Bông tuyết pha lê & ánh đèn mùa đông",
+      "celebrate_en": "Crystal snowflakes & winter starlight",
+      "charts_vn": "Clustered Bar (Tuần này vs Tuần trước) + Area Spline SRS + Dual Donut",
+      "charts_en": "This vs Last Week Clustered Bar + SRS Area Spline + Dual Donut",
+      "accent": "#529CD2",
+      "preview": "previews/10_Snow_Hokkaido_Ken_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/10_Snow_Hokkaido_Ken_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/10_Snow_Hokkaido_Ken_ProMacro.xlsm",
+          "size_bytes": 6069934
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/10_Snow_Hokkaido_Ken_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/10_Snow_Hokkaido_Ken_UniversalOffline.xlsx",
+          "size_bytes": 3461171
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/10_Snow_Hokkaido_Ken_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/10_Snow_Hokkaido_Ken_GoogleSheets.xlsx",
+          "size_bytes": 1718527
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/10_Snow_Hokkaido_Ken_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/10_Snow_Hokkaido_Ken_MobilePortrait.xlsx",
+          "size_bytes": 707641
+        }
+      }
+    },
+    {
+      "id": 11,
+      "num": "11",
+      "group": "capybaras",
+      "kind": "capybara",
+      "icon": "🍊",
+      "stem": "11_Yuzu_Onsen_Capybara",
+      "en_name": "Yuzu Onsen Capybara",
+      "vn_name": "Capybara Suối Yuzu",
+      "scene_vn": "Suối nước nóng Yuzu mùa thu",
+      "scene_en": "Autumn Yuzu Onsen Spa",
+      "celebrate_vn": "Bong bóng ấm & trái yuzu vàng tươi",
+      "celebrate_en": "Warm bubbles & fresh golden yuzu",
+      "charts_vn": "Donut Ring + Smooth Area 30 ngày + Horizontal Bar top chủ đề",
+      "charts_en": "Donut Ring + 30-Day Smooth Area + Top Topics Horizontal Bar",
+      "accent": "#E68D2E",
+      "preview": "previews/11_Yuzu_Onsen_Capybara_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/11_Yuzu_Onsen_Capybara_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/11_Yuzu_Onsen_Capybara_ProMacro.xlsm",
+          "size_bytes": 6356055
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/11_Yuzu_Onsen_Capybara_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/11_Yuzu_Onsen_Capybara_UniversalOffline.xlsx",
+          "size_bytes": 3574053
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/11_Yuzu_Onsen_Capybara_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/11_Yuzu_Onsen_Capybara_GoogleSheets.xlsx",
+          "size_bytes": 1683587
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/11_Yuzu_Onsen_Capybara_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/11_Yuzu_Onsen_Capybara_MobilePortrait.xlsx",
+          "size_bytes": 688529
+        }
+      }
+    },
+    {
+      "id": 12,
+      "num": "12",
+      "group": "capybaras",
+      "kind": "capybara",
+      "icon": "🧺",
+      "stem": "12_Matcha_Picnic_Capybara",
+      "en_name": "Matcha Picnic Capybara",
+      "vn_name": "Capybara Picnic Thảo Nguyên",
+      "scene_vn": "Thảm picnic giữa đồng cỏ xanh mát",
+      "scene_en": "Sunlit Matcha Meadow Picnic",
+      "celebrate_vn": "Cỏ bốn lá & hoa cúc trắng bay",
+      "celebrate_en": "Four-leaf clovers & white daisies",
+      "charts_vn": "Stacked Column (Mới vs Ôn 14 ngày) + Radial Gauge tháng + Mini Bars 7 ngày",
+      "charts_en": "14-Day Stacked Column + Monthly Radial Gauge + 7-Day Mini Bars",
+      "accent": "#619E6A",
+      "preview": "previews/12_Matcha_Picnic_Capybara_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/12_Matcha_Picnic_Capybara_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/12_Matcha_Picnic_Capybara_ProMacro.xlsm",
+          "size_bytes": 6487964
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/12_Matcha_Picnic_Capybara_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/12_Matcha_Picnic_Capybara_UniversalOffline.xlsx",
+          "size_bytes": 3684356
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/12_Matcha_Picnic_Capybara_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/12_Matcha_Picnic_Capybara_GoogleSheets.xlsx",
+          "size_bytes": 1721247
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/12_Matcha_Picnic_Capybara_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/12_Matcha_Picnic_Capybara_MobilePortrait.xlsx",
+          "size_bytes": 699317
+        }
+      }
+    },
+    {
+      "id": 13,
+      "num": "13",
+      "group": "capybaras",
+      "kind": "capybara",
+      "icon": "🌅",
+      "stem": "13_Sunset_Beach_Capybara",
+      "en_name": "Sunset Beach Capybara",
+      "vn_name": "Capybara Biển Hoàng Hôn",
+      "scene_vn": "Bãi biển san hô ánh tím hoàng hôn",
+      "scene_en": "Coral Sunset Beach Cove",
+      "celebrate_vn": "Sao biển & bong bóng ánh hoàng hôn",
+      "celebrate_en": "Starfish & iridescent sunset bubbles",
+      "charts_vn": "Combo Column + Line (Từ/ngày vs KPI) + 100% Stacked Bar + Donut",
+      "charts_en": "Combo Column + KPI Line + 100% Mastery Stacked Bar + Donut",
+      "accent": "#E87A70",
+      "preview": "previews/13_Sunset_Beach_Capybara_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/13_Sunset_Beach_Capybara_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/13_Sunset_Beach_Capybara_ProMacro.xlsm",
+          "size_bytes": 6152227
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/13_Sunset_Beach_Capybara_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/13_Sunset_Beach_Capybara_UniversalOffline.xlsx",
+          "size_bytes": 3374664
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/13_Sunset_Beach_Capybara_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/13_Sunset_Beach_Capybara_GoogleSheets.xlsx",
+          "size_bytes": 1583786
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/13_Sunset_Beach_Capybara_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/13_Sunset_Beach_Capybara_MobilePortrait.xlsx",
+          "size_bytes": 647682
+        }
+      }
+    },
+    {
+      "id": 14,
+      "num": "14",
+      "group": "bears",
+      "kind": "panda",
+      "icon": "🐼",
+      "stem": "14_Bamboo_Mochi_Panda",
+      "en_name": "Bamboo Mochi Panda",
+      "vn_name": "Gấu Trúc Mochi Rừng Trúc",
+      "scene_vn": "Vườn trúc xanh mát buổi sớm mai",
+      "scene_en": "Serene Bamboo Grove Sanctuary",
+      "celebrate_vn": "Lá trúc non & hoa mai nhỏ xinh",
+      "celebrate_en": "Fresh bamboo leaves & tiny blossoms",
+      "charts_vn": "Radar Chart 5 loại từ + Smooth Line 5 tuần + Progress Ring",
+      "charts_en": "5-Part-of-Speech Radar + 5-Week Smooth Line + Progress Ring",
+      "accent": "#4F9670",
+      "preview": "previews/14_Bamboo_Mochi_Panda_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/14_Bamboo_Mochi_Panda_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/14_Bamboo_Mochi_Panda_ProMacro.xlsm",
+          "size_bytes": 5875981
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/14_Bamboo_Mochi_Panda_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/14_Bamboo_Mochi_Panda_UniversalOffline.xlsx",
+          "size_bytes": 3662168
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/14_Bamboo_Mochi_Panda_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/14_Bamboo_Mochi_Panda_GoogleSheets.xlsx",
+          "size_bytes": 1708935
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/14_Bamboo_Mochi_Panda_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/14_Bamboo_Mochi_Panda_MobilePortrait.xlsx",
+          "size_bytes": 695165
+        }
+      }
+    },
+    {
+      "id": 15,
+      "num": "15",
+      "group": "bears",
+      "kind": "bear",
+      "icon": "🍓",
+      "stem": "15_Berry_Plush_Lotso",
+      "en_name": "Berry Plush Lotso",
+      "vn_name": "Gấu Dâu Bông Mâm Xôi",
+      "scene_vn": "Tiệm gấu bông dâu kem ngọt ngào",
+      "scene_en": "Berry Plush Bakery Parlour",
+      "celebrate_vn": "Trái dâu hồng, ruy băng & tim ngọt",
+      "celebrate_en": "Pink strawberries, ribbons & hearts",
+      "charts_vn": "Clustered Bar (Tuần này vs Tuần trước) + Area Spline 14 ngày + Dual Donut",
+      "charts_en": "This vs Last Week Clustered Bar + 14-Day Area Spline + Dual Donut",
+      "accent": "#D86C93",
+      "preview": "previews/15_Berry_Plush_Lotso_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/15_Berry_Plush_Lotso_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/15_Berry_Plush_Lotso_ProMacro.xlsm",
+          "size_bytes": 6571061
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/15_Berry_Plush_Lotso_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/15_Berry_Plush_Lotso_UniversalOffline.xlsx",
+          "size_bytes": 3705798
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/15_Berry_Plush_Lotso_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/15_Berry_Plush_Lotso_GoogleSheets.xlsx",
+          "size_bytes": 1730283
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/15_Berry_Plush_Lotso_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/15_Berry_Plush_Lotso_MobilePortrait.xlsx",
+          "size_bytes": 687217
+        }
+      }
+    },
+    {
+      "id": 16,
+      "num": "16",
+      "group": "bears",
+      "kind": "bear",
+      "icon": "🧸",
+      "stem": "16_Caramel_Latte_Bear",
+      "en_name": "Caramel Latte Bear",
+      "vn_name": "Gấu Nâu Cà Phê Caramel",
+      "scene_vn": "Quán cà phê bánh sừng bò ấm áp",
+      "scene_en": "Cozy Caramel Croissant Cafe",
+      "celebrate_vn": "Sao vàng, bánh sừng bò & tim ấm",
+      "celebrate_en": "Golden stars, croissants & warm hearts",
+      "charts_vn": "Stacked Bar ngang (Tiến độ từng chủ đề) + Line with Markers 30 ngày + Donut",
+      "charts_en": "Topic Progress Horizontal Stacked Bar + 30-Day Marker Line + Donut",
+      "accent": "#B57B52",
+      "preview": "previews/16_Caramel_Latte_Bear_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/16_Caramel_Latte_Bear_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/16_Caramel_Latte_Bear_ProMacro.xlsm",
+          "size_bytes": 6194601
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/16_Caramel_Latte_Bear_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/16_Caramel_Latte_Bear_UniversalOffline.xlsx",
+          "size_bytes": 3768519
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/16_Caramel_Latte_Bear_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/16_Caramel_Latte_Bear_GoogleSheets.xlsx",
+          "size_bytes": 1750775
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/16_Caramel_Latte_Bear_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/16_Caramel_Latte_Bear_MobilePortrait.xlsx",
+          "size_bytes": 698109
+        }
+      }
+    },
+    {
+      "id": 17,
+      "num": "17",
+      "group": "bears",
+      "kind": "bear",
+      "icon": "❄️",
+      "stem": "17_Aurora_Polar_Bear",
+      "en_name": "Aurora Polar Bear",
+      "vn_name": "Gấu Bắc Cực Đêm Cực Quang",
+      "scene_vn": "Bầu trời cực quang xanh tím lấp lánh",
+      "scene_en": "Shimmering Aurora Ice Valley",
+      "celebrate_vn": "Dải cực quang & bông tuyết pha lê",
+      "celebrate_en": "Aurora ribbons & crystal snowflakes",
+      "charts_vn": "Clustered Column (Từ mới vs Mục tiêu) + Radial Gauge thuộc lòng + Horizontal Bar từ loại",
+      "charts_en": "New vs Target Clustered Column + Mastery Radial Gauge + POS Bar",
+      "accent": "#57A3B0",
+      "preview": "previews/17_Aurora_Polar_Bear_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/17_Aurora_Polar_Bear_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/17_Aurora_Polar_Bear_ProMacro.xlsm",
+          "size_bytes": 5789537
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/17_Aurora_Polar_Bear_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/17_Aurora_Polar_Bear_UniversalOffline.xlsx",
+          "size_bytes": 3358353
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/17_Aurora_Polar_Bear_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/17_Aurora_Polar_Bear_GoogleSheets.xlsx",
+          "size_bytes": 1586532
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/17_Aurora_Polar_Bear_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/17_Aurora_Polar_Bear_MobilePortrait.xlsx",
+          "size_bytes": 657260
+        }
+      }
+    },
+    {
+      "id": 18,
+      "num": "18",
+      "group": "friends",
+      "kind": "bunny",
+      "icon": "🐰",
+      "stem": "18_Peachy_Clover_Bunny",
+      "en_name": "Peachy Clover Bunny",
+      "vn_name": "Thỏ Hồng Đồng Cỏ Ba Lá",
+      "scene_vn": "Đồi hoa đào và cỏ ba lá pastel",
+      "scene_en": "Peachy Blossom Clover Hill",
+      "celebrate_vn": "Cánh hoa đào & bướm pastel bay lượn",
+      "celebrate_en": "Peach blossoms & pastel butterflies",
+      "charts_vn": "Stacked Area (Mới học vs Đã thuộc tích lũy) + Donut Ring + Sparkline 7 ngày",
+      "charts_en": "Cumulative Stacked Area + Donut Ring + 7-Day Sparkline Columns",
+      "accent": "#E88267",
+      "preview": "previews/18_Peachy_Clover_Bunny_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/18_Peachy_Clover_Bunny_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/18_Peachy_Clover_Bunny_ProMacro.xlsm",
+          "size_bytes": 6199789
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/18_Peachy_Clover_Bunny_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/18_Peachy_Clover_Bunny_UniversalOffline.xlsx",
+          "size_bytes": 3896012
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/18_Peachy_Clover_Bunny_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/18_Peachy_Clover_Bunny_GoogleSheets.xlsx",
+          "size_bytes": 1800513
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/18_Peachy_Clover_Bunny_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/18_Peachy_Clover_Bunny_MobilePortrait.xlsx",
+          "size_bytes": 708293
+        }
+      }
+    },
+    {
+      "id": 19,
+      "num": "19",
+      "group": "friends",
+      "kind": "penguin",
+      "icon": "🐧",
+      "stem": "19_Starry_Ice_Penguin",
+      "en_name": "Starry Ice Penguin",
+      "vn_name": "Cánh Cụt Băng Đêm Sao",
+      "scene_vn": "Đêm băng xanh lấp lánh mưa sao băng",
+      "scene_en": "Starry Blue Iceberg Night",
+      "celebrate_vn": "Mưa sao băng xanh & nốt nhạc vui",
+      "celebrate_en": "Blue shooting stars & music notes",
+      "charts_vn": "Combo Bar + Target Line (5 tuần vs KPI) + Radar 5 chủ đề + Donut",
+      "charts_en": "5-Week Combo vs KPI Target Line + 5-Topic Radar + Donut",
+      "accent": "#5A8EC9",
+      "preview": "previews/19_Starry_Ice_Penguin_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/19_Starry_Ice_Penguin_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/19_Starry_Ice_Penguin_ProMacro.xlsm",
+          "size_bytes": 5688592
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/19_Starry_Ice_Penguin_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/19_Starry_Ice_Penguin_UniversalOffline.xlsx",
+          "size_bytes": 3419965
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/19_Starry_Ice_Penguin_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/19_Starry_Ice_Penguin_GoogleSheets.xlsx",
+          "size_bytes": 1600333
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/19_Starry_Ice_Penguin_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/19_Starry_Ice_Penguin_MobilePortrait.xlsx",
+          "size_bytes": 669142
+        }
+      }
+    },
+    {
+      "id": 20,
+      "num": "20",
+      "group": "friends",
+      "kind": "seal",
+      "icon": "🦭",
+      "stem": "20_Milky_Pearl_Seal",
+      "en_name": "Milky Pearl Seal",
+      "vn_name": "Hải Cẩu Ngọc Trai Biển",
+      "scene_vn": "Vịnh biển ngọc trai xanh dịu êm",
+      "scene_en": "Milky Pearl Shell Cove",
+      "celebrate_vn": "Bong bóng ngọc trai & vỏ sò pastel",
+      "celebrate_en": "Pearl bubbles & pastel seashells",
+      "charts_vn": "100% Stacked Column (Mức nhớ theo tuần) + Smooth Line tích lũy + Dual Donut",
+      "charts_en": "Weekly 100% Mastery Stacked Column + Cumulative Smooth Line + Dual Donut",
+      "accent": "#539CB8",
+      "preview": "previews/20_Milky_Pearl_Seal_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/20_Milky_Pearl_Seal_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/20_Milky_Pearl_Seal_ProMacro.xlsm",
+          "size_bytes": 6177726
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/20_Milky_Pearl_Seal_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/20_Milky_Pearl_Seal_UniversalOffline.xlsx",
+          "size_bytes": 3624468
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/20_Milky_Pearl_Seal_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/20_Milky_Pearl_Seal_GoogleSheets.xlsx",
+          "size_bytes": 1690973
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/20_Milky_Pearl_Seal_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/20_Milky_Pearl_Seal_MobilePortrait.xlsx",
+          "size_bytes": 686835
+        }
+      }
+    }
+  ]
+}

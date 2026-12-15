@@ -29,6 +29,25 @@
 
 ---
 
+## ⚡ 1-Line Quick Download (No Manual File-by-File Clicking)
+
+Paste **1 command** below to launch the interactive selector by edition *(Pro Macro `.xlsm` / Universal Offline `.xlsx` / Google Sheets / Mobile)* and by pet group or individual template (`01`–`20`), powered by [`manifest.json`](./manifest.json):
+
+- **Windows (PowerShell):**
+  ```powershell
+  irm https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/install.ps1 | iex
+  ```
+- **macOS / Linux (Terminal):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/install.sh | bash
+  ```
+
+> 💡 **Two built-in conveniences:**
+> 1. Pick **individual templates** (e.g. `1, 6, 11, 15`), **pet groups** (`cats`, `dogs`, `capybaras`, `bears`, `friends`), or **the full set** (`All`) interactively in seconds.
+> 2. On Windows, the PowerShell installer automatically runs `Unblock-File` after every download to clear the Mark-of-the-Web flag so **Excel Pro Macro (`.xlsm`)** workbooks open smoothly without red macro-block warnings.
+
+---
+
 ## 🐱 Collection 01–05: 5 Kawaii Chibi Cats
 
 | # | Cat Theme & Anime Scenery | Signature 3-Chart Suite & 100% Celebration FX | Live Pro Macro Preview |
