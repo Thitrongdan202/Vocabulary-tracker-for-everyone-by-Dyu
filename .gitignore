@@ -16,3 +16,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Private Google Apps Script batch tools & injection logs (do not publish)
+gs/
+*INJECTED_SCRIPTS_LOG.json
+
