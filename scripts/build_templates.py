@@ -663,14 +663,14 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
     ws.set_row(31, 32)
     ws.merge_range("B32:N32", f"🐾 Sáu Khoảnh Khắc Của {theme['vn_name']} (0% → 100% Ăn Mừng: {theme['celebrate_vn']})", fmt["card_title_center"])
 
-    if theme["strip_has_labels"]:
+    if theme["strip_has_labels"] and (theme["sprite_dir"] / "growth_strip.png").exists():
         for r in range(32, 43):
             ws.set_row(r, 22)
         ws.merge_range("B33:N43", "", fmt["card_body_center"])
         s_buf = png_bytes_96dpi(theme["sprite_dir"] / "growth_strip.png", 1180, 260)
         ws.insert_image("B33", "growth_strip.png", {"image_data": s_buf, "x_offset": 32, "y_offset": 28, "x_scale": 1.0, "y_scale": 1.0})
-    else:
-        # For Dogs (06-10), Astra's growth_strip.png is 1410x235 art-only -> normalize to exact 96 DPI fit!
+    elif (theme["sprite_dir"] / "growth_strip.png").exists():
+        # For Dogs (06-10) & 11-20 with art-only growth_strip.png -> normalize to exact 96 DPI fit!
         for r in range(32, 41):
             ws.set_row(r, 22)
         ws.merge_range("B33:N41", "", fmt["card_body_center"])
@@ -680,10 +680,43 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
         ws.set_row(42, 10)
         caps = [
             ("B42:C42", "0% (0 từ)\nNgủ say"),
-            ("D42:E42", "20% (1–2 từ)\nTỉnh giấc"),
-            ("F42:G42", "40% (3–4 từ)\nĐọc thẻ"),
-            ("H42:I42", "70% (5–7 từ)\nCổ vũ"),
-            ("J42:K42", "90% (8–9 từ)\nPhụ kiện"),
+            ("D42:E42", "10% (1+ từ)\nTỉnh giấc"),
+            ("F42:G42", "35% (3–4 từ)\nĐọc thẻ"),
+            ("H42:I42", "60% (5–6 từ)\nCổ vũ"),
+            ("J42:K42", "80% (7–9 từ)\nPhụ kiện"),
+            ("L42:N42", "100% Đủ KPI\nĂn mừng!"),
+        ]
+        for rng, txt in caps:
+            ws.merge_range(rng, txt, fmt["strip_cap"])
+    else:
+        for r in range(32, 41):
+            ws.set_row(r, 22)
+        ws.merge_range("B33:N41", "", fmt["card_body_center"])
+        stage_files = [
+            "stage_0_sleep.png",
+            "stage_1_wakeup.png",
+            "stage_2_study.png",
+            "stage_3_confident.png",
+            "stage_4_crowned.png",
+            "stage_5_celebrate.png",
+        ]
+        for s_idx, s_fname in enumerate(stage_files):
+            sp_buf = png_bytes_96dpi(theme["sprite_dir"] / s_fname, 168, 168)
+            ws.insert_image("B33", f"guide_stage_{s_idx}.png", {
+                "image_data": sp_buf,
+                "x_offset": 38 + s_idx * 196,
+                "y_offset": 16,
+                "x_scale": 1.0,
+                "y_scale": 1.0,
+            })
+        ws.set_row(41, 34)
+        ws.set_row(42, 10)
+        caps = [
+            ("B42:C42", "0% (0 từ)\nNgủ say"),
+            ("D42:E42", "10% (1+ từ)\nTỉnh giấc"),
+            ("F42:G42", "35% (3–4 từ)\nĐọc thẻ"),
+            ("H42:I42", "60% (5–6 từ)\nCổ vũ"),
+            ("J42:K42", "80% (7–9 từ)\nPhụ kiện"),
             ("L42:N42", "100% Đủ KPI\nĂn mừng!"),
         ]
         for rng, txt in caps:
@@ -1813,7 +1846,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.insert_image("B12", "mob_hero.png", {"image_data": h_buf, "x_offset": 105, "y_offset": 10, "x_scale": 1.0, "y_scale": 1.0})
 
         ws.set_row(19, 30)
-        ws.merge_range("B20:E20", '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.85,"👑 90% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 70% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 40% ĐANG HỌC CHĂM CHỈ",IF(C21>0,"🐾 20% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))', fmt["stage_badge"])
+        ws.merge_range("B20:E20", '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.8,"👑 80% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 60% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 35% ĐANG HỌC CHĂM CHỈ",IF(C21>=0.1,"🐾 10% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))', fmt["stage_badge"])
         ws.conditional_format("B20:E20", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_100"]})
         ws.set_row(20, 28)
         ws.write_string("B21", "Đạt:", fmt["ctrl_label"])
@@ -1983,7 +2016,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.set_row(19, 32)
     ws.merge_range(
         "B20:D20",
-        '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.85,"👑 90% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 70% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 40% ĐANG HỌC CHĂM CHỈ",IF(C21>0,"🐾 20% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))',
+        '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.8,"👑 80% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 60% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 35% ĐANG HỌC CHĂM CHỈ",IF(C21>=0.1,"🐾 10% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))',
         fmt["stage_badge"],
     )
     ws.conditional_format("B20:D20", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_100"]})
@@ -2000,15 +2033,15 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.merge_range("B24:D24", "🐾 Sáu Mốc Tiến Hóa Ngày", fmt["card_title_center"])
     ws.set_row(24, 30)
     ws.set_row(25, 30)
-    for col_i, txt in enumerate(["0% Ngủ", "20% Tỉnh", "40% Thẻ"]):
+    for col_i, txt in enumerate(["0% Ngủ", "10% Tỉnh", "35% Thẻ"]):
         ws.write_string(24, 1 + col_i, txt, fmt["tbl_center"])
-    for col_i, txt in enumerate(["70% Cổ vũ", "90% Mũ", "100% 🎉"]):
+    for col_i, txt in enumerate(["60% Cổ vũ", "80% Mũ", "100% 🎉"]):
         ws.write_string(25, 1 + col_i, txt, fmt["tbl_center"])
     ws.conditional_format("B25", {"type": "formula", "criteria": "=$C$21>=0", "format": fmt["cf_stage_on"]})
-    ws.conditional_format("C25", {"type": "formula", "criteria": "=$C$21>0", "format": fmt["cf_stage_on"]})
+    ws.conditional_format("C25", {"type": "formula", "criteria": "=$C$21>=0.1", "format": fmt["cf_stage_on"]})
     ws.conditional_format("D25", {"type": "formula", "criteria": "=$C$21>=0.35", "format": fmt["cf_stage_on"]})
     ws.conditional_format("B26", {"type": "formula", "criteria": "=$C$21>=0.60", "format": fmt["cf_stage_on"]})
-    ws.conditional_format("C26", {"type": "formula", "criteria": "=$C$21>=0.85", "format": fmt["cf_stage_on"]})
+    ws.conditional_format("C26", {"type": "formula", "criteria": "=$C$21>=0.80", "format": fmt["cf_stage_on"]})
     ws.conditional_format("D26", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_on"]})
 
     # Middle Panel (F14:M25): Daily 6-10 Word Checklist with 🎲 Đổ Xúc Xắc (Pro Macro ONLY) + Hybrid Dropdown/Manual!
@@ -2180,9 +2213,9 @@ def build_pet_frames_sheet(wb, ws_pf, theme, sh_dash):
         ws_pf.insert_image(r, 1, f"pf_{i}.png", {"image_data": img_buf, "x_offset": 18, "y_offset": 10, "x_scale": 1.0, "y_scale": 1.0})
 
     # Stage Index 1..6 driven live from % Daily Completion ('🐱/🐶 Dashboard'!$C$21):
-    #   0% -> 1 | 1–25% -> 2 | 26–50% -> 3 | 51–75% -> 4 | 76–99% -> 5 | 100% -> 6
+    #   0% -> 1 | 10% -> 2 | 35% -> 3 | 60% -> 4 | 80% -> 5 | 100% -> 6
     pct_ref = f"'{sh_dash}'!$C$21"
-    idx_formula = f"=IF({pct_ref}>=1,6,IF({pct_ref}>0.75,5,IF({pct_ref}>0.5,4,IF({pct_ref}>0.25,3,IF({pct_ref}>0,2,1)))))"
+    idx_formula = f"=IF({pct_ref}>=1,6,IF({pct_ref}>=0.8,5,IF({pct_ref}>=0.6,4,IF({pct_ref}>=0.35,3,IF({pct_ref}>=0.1,2,1)))))"
     ws_pf.write_formula("D2", idx_formula, idx_cell, 6)
     wb.define_name("CurrentPetImg", "=INDEX(_PetFrames!$B$2:$B$7,_PetFrames!$D$2)")
     ws_pf.very_hidden()

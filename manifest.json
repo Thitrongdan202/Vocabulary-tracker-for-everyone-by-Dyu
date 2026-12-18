@@ -4,8 +4,8 @@
   "author": "Dyu (Thân Trọng Duy)",
   "repository": "https://github.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu",
   "raw_base": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main",
-  "total_templates": 20,
-  "total_files": 80,
+  "total_templates": 25,
+  "total_files": 100,
   "groups": [
     {
       "id": "cats",
@@ -46,6 +46,14 @@
       "name_vi": "Thỏ, Chim Cánh Cụt & Hải Cẩu",
       "name_en": "Bunny, Penguin & Pearl Seal",
       "emoji": "🐰"
+    },
+    {
+      "id": "wild",
+      "range": "21-25",
+      "count": 5,
+      "name_vi": "Gấu Trúc Đỏ, Rái Cá, Quokka, Cáo Fennec & Hamster",
+      "name_en": "Red Panda, Sea Otter, Quokka, Fennec & Hamster",
+      "emoji": "🍂"
     }
   ],
   "editions": {
@@ -875,6 +883,206 @@
           "path": "templates/mobile_portrait_sheets/20_Milky_Pearl_Seal_MobilePortrait.xlsx",
           "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/20_Milky_Pearl_Seal_MobilePortrait.xlsx",
           "size_bytes": 686835
+        }
+      }
+    },
+    {
+      "id": 21,
+      "num": "21",
+      "group": "wild",
+      "kind": "red_panda",
+      "icon": "🍂",
+      "stem": "21_Cinnamon_Maple_RedPanda",
+      "en_name": "Cinnamon Maple Red Panda",
+      "vn_name": "Gấu Trúc Đỏ Quế Phong",
+      "scene_vn": "Tiệm trà quế lá phong",
+      "scene_en": "Autumn Maple Tea Veranda",
+      "celebrate_vn": "Lá phong mùa thu & pháo giấy pastel",
+      "celebrate_en": "Floating maple leaves & pastel confetti",
+      "charts_vn": "Donut Ngày + Đường tích lũy 30 ngày (Markers) + Tiến độ từng chủ đề",
+      "charts_en": "Daily Donut + 30-Day Marker Line + Horizontal Topic Mastery Stacked Bar",
+      "accent": "#D4744A",
+      "preview": "previews/21_Cinnamon_Maple_RedPanda_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/21_Cinnamon_Maple_RedPanda_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/21_Cinnamon_Maple_RedPanda_ProMacro.xlsm",
+          "size_bytes": 5036085
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/21_Cinnamon_Maple_RedPanda_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/21_Cinnamon_Maple_RedPanda_UniversalOffline.xlsx",
+          "size_bytes": 3193004
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/21_Cinnamon_Maple_RedPanda_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/21_Cinnamon_Maple_RedPanda_GoogleSheets.xlsx",
+          "size_bytes": 1471503
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/21_Cinnamon_Maple_RedPanda_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/21_Cinnamon_Maple_RedPanda_MobilePortrait.xlsx",
+          "size_bytes": 643084
+        }
+      }
+    },
+    {
+      "id": 22,
+      "num": "22",
+      "group": "wild",
+      "kind": "sea_otter",
+      "icon": "🐚",
+      "stem": "22_Mint_Shell_SeaOtter",
+      "en_name": "Mint Shell Sea Otter",
+      "vn_name": "Rái Cá Bạc Hà Vỏ Sò",
+      "scene_vn": "Vịnh nhỏ vỏ sò",
+      "scene_en": "Mint Lagoon Shell Cove",
+      "celebrate_vn": "Bong bóng bạc hà & vỏ sò lấp lánh",
+      "celebrate_en": "Mint sea bubbles & shimmering seashells",
+      "charts_vn": "Radial Gauge Ngày + Cột kép Từ mới vs Mục tiêu + Phân bố Từ loại",
+      "charts_en": "Daily Radial Gauge + Words vs Goal Clustered Column + Part-of-Speech Bar",
+      "accent": "#3DA59B",
+      "preview": "previews/22_Mint_Shell_SeaOtter_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/22_Mint_Shell_SeaOtter_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/22_Mint_Shell_SeaOtter_ProMacro.xlsm",
+          "size_bytes": 4668071
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/22_Mint_Shell_SeaOtter_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/22_Mint_Shell_SeaOtter_UniversalOffline.xlsx",
+          "size_bytes": 3096598
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/22_Mint_Shell_SeaOtter_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/22_Mint_Shell_SeaOtter_GoogleSheets.xlsx",
+          "size_bytes": 1427279
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/22_Mint_Shell_SeaOtter_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/22_Mint_Shell_SeaOtter_MobilePortrait.xlsx",
+          "size_bytes": 632316
+        }
+      }
+    },
+    {
+      "id": 23,
+      "num": "23",
+      "group": "wild",
+      "kind": "quokka",
+      "icon": "🌼",
+      "stem": "23_Butter_Daisy_Quokka",
+      "en_name": "Butter Daisy Quokka",
+      "vn_name": "Quokka Hoa Cúc Bơ",
+      "scene_vn": "Đồi hoa cúc nắng sớm",
+      "scene_en": "Sunlit Daisy Meadow Picnic",
+      "celebrate_vn": "Cánh hoa cúc vàng & tia nắng lung linh",
+      "celebrate_en": "Golden daisy petals & sunny sparkles",
+      "charts_vn": "Combo Số từ/ngày vs KPI + 100% Stacked Bar mức độ thuộc + Donut",
+      "charts_en": "Daily Words vs KPI Combo + 100% Mastery Stacked Bar + Donut",
+      "accent": "#D4A12A",
+      "preview": "previews/23_Butter_Daisy_Quokka_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/23_Butter_Daisy_Quokka_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/23_Butter_Daisy_Quokka_ProMacro.xlsm",
+          "size_bytes": 5102222
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/23_Butter_Daisy_Quokka_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/23_Butter_Daisy_Quokka_UniversalOffline.xlsx",
+          "size_bytes": 3383255
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/23_Butter_Daisy_Quokka_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/23_Butter_Daisy_Quokka_GoogleSheets.xlsx",
+          "size_bytes": 1544085
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/23_Butter_Daisy_Quokka_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/23_Butter_Daisy_Quokka_MobilePortrait.xlsx",
+          "size_bytes": 654455
+        }
+      }
+    },
+    {
+      "id": 24,
+      "num": "24",
+      "group": "wild",
+      "kind": "fennec",
+      "icon": "🌹",
+      "stem": "24_Rose_Oasis_Fennec",
+      "en_name": "Rose Oasis Fennec",
+      "vn_name": "Cáo Fennec Ốc Đảo Hồng",
+      "scene_vn": "Ốc đảo hoàng hôn",
+      "scene_en": "Pastel Rose Oasis Garden",
+      "celebrate_vn": "Cánh hoa hồng & đèn lồng sao sa mạc",
+      "celebrate_en": "Rose petals & starlit desert lanterns",
+      "charts_vn": "Radar cân bằng 5 loại từ + Line tốc độ nhớ 5 tuần + Vòng tiến độ",
+      "charts_en": "5-Part-of-Speech Radar + 5-Week Retention Line + Progress Ring",
+      "accent": "#C96E8E",
+      "preview": "previews/24_Rose_Oasis_Fennec_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/24_Rose_Oasis_Fennec_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/24_Rose_Oasis_Fennec_ProMacro.xlsm",
+          "size_bytes": 4640327
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/24_Rose_Oasis_Fennec_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/24_Rose_Oasis_Fennec_UniversalOffline.xlsx",
+          "size_bytes": 3095334
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/24_Rose_Oasis_Fennec_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/24_Rose_Oasis_Fennec_GoogleSheets.xlsx",
+          "size_bytes": 1423927
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/24_Rose_Oasis_Fennec_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/24_Rose_Oasis_Fennec_MobilePortrait.xlsx",
+          "size_bytes": 634008
+        }
+      }
+    },
+    {
+      "id": 25,
+      "num": "25",
+      "group": "wild",
+      "kind": "hamster",
+      "icon": "🫐",
+      "stem": "25_Blueberry_Muffin_Hamster",
+      "en_name": "Blueberry Muffin Hamster",
+      "vn_name": "Hamster Bánh Việt Quất",
+      "scene_vn": "Tiệm bánh việt quất",
+      "scene_en": "Cozy Blueberry Muffin Bakery",
+      "celebrate_vn": "Ruy băng tím nhạt & sao việt quất",
+      "celebrate_en": "Lilac ribbons & blueberry sparkles",
+      "charts_vn": "Donut Ngày + Area tích lũy (Thuộc vs Đang học) + Sparkline 7 ngày",
+      "charts_en": "Daily Donut + 30-Day Stacked Area (Mastered vs Learning) + 7-Day Sparkline",
+      "accent": "#637AC9",
+      "preview": "previews/25_Blueberry_Muffin_Hamster_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/25_Blueberry_Muffin_Hamster_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/25_Blueberry_Muffin_Hamster_ProMacro.xlsm",
+          "size_bytes": 4748407
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/25_Blueberry_Muffin_Hamster_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/25_Blueberry_Muffin_Hamster_UniversalOffline.xlsx",
+          "size_bytes": 3292379
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/25_Blueberry_Muffin_Hamster_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/25_Blueberry_Muffin_Hamster_GoogleSheets.xlsx",
+          "size_bytes": 1516246
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/25_Blueberry_Muffin_Hamster_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/25_Blueberry_Muffin_Hamster_MobilePortrait.xlsx",
+          "size_bytes": 657791
         }
       }
     }

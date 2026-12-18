@@ -2,14 +2,14 @@
 
 # 🐾 Vocabulary Tracker for Everyone by Dyu
 
-**Trọn Bộ 20 Template Excel & Google Sheets Học 6–10 Từ Vựng/Ngày — 5 Bé Mèo (`01`–`05`) • 5 Bé Cún Nhật (`06`–`10`) • 3 Capybara (`11`–`13`) • 4 Bé Gấu (`14`–`17`) • Thỏ, Cánh Cụt & Hải Cẩu (`18`–`20`)**
+**Trọn Bộ 25 Template Excel & Google Sheets Học 6–10 Từ Vựng/Ngày — 5 Bé Mèo (`01`–`05`) • 5 Bé Cún Nhật (`06`–`10`) • 3 Capybara (`11`–`13`) • 4 Bé Gấu (`14`–`17`) • Thỏ, Cánh Cụt & Hải Cẩu (`18`–`20`) • Gấu Trúc Đỏ, Rái Cá, Quokka, Cáo Fennec & Hamster (`21`–`25`)**
 
 [![Tiếng Việt](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-Ti%E1%BA%BFng%20Vi%E1%BB%87t-D96B8A?style=for-the-badge)](./README.md)
 [![English](https://img.shields.io/badge/Language-English-4A9FD6?style=for-the-badge)](./README_EN.md)
-[![Templates](https://img.shields.io/badge/Templates-20%20Ch%E1%BB%A7%20%C4%90%E1%BB%81%20%C3%97%204%20Bi%E1%BA%BFn%20Th%E1%BB%83-5A9B67?style=for-the-badge)](#-chọn-phiên-bản-phù-hợp-với-bạn--tải-về)
+[![Templates](https://img.shields.io/badge/Templates-25%20Ch%E1%BB%A7%20%C4%90%E1%BB%81%20%C3%97%204%20Bi%E1%BA%BFn%20Th%E1%BB%83-5A9B67?style=for-the-badge)](#-chọn-phiên-bản-phù-hợp-với-bạn--tải-về)
 [![4 Sheets Clean](https://img.shields.io/badge/C%E1%BA%A5u%20Tr%C3%BAc-4%20Sheet%20G%E1%BB%8Dn%20S%E1%BA%A1ch-7E6BC4?style=for-the-badge)](#-cấu-trúc-4-sheet-gọn-sạch-không-_database)
 
-*Thiết kế đồng nhất theo khung Master Layout chuẩn mực với **tranh phong cảnh anime sắc nét**, **trọn bộ 120 sprite chibi vẽ tay 2D độ phân giải cao** (Mèo, Cún Nhật, Capybara, Gấu, Thỏ, Chim cánh cụt & Hải cẩu), **hệ font viết tay `Dancing Script` + `Mali` phối `Be Vietnam Pro` chuẩn dấu tiếng Việt**, **ô tích 1-click chuẩn pastel dịu** (Form Control CheckBox 2016–365 trên Excel & Native Checkbox trên Google Sheets), **Linked Picture tự tiến hóa 6 mốc không cần Macro**, **nút `🎲 Đổ Xúc Xắc` Fisher-Yates**, **liên kết 2 chiều `Kho Từ Vựng ↔ Dashboard` tự đẩy `Mới học → Đang ôn`**, **4 sheet hiển thị gọn sạch** và thông báo ăn mừng gọn đẹp ở **góc trái trên**!*
+*Thiết kế đồng nhất theo khung Master Layout chuẩn mực với **tranh phong cảnh anime sắc nét**, **trọn bộ 150 sprite chibi vẽ tay 2D độ phân giải cao** (Mèo, Cún Nhật, Capybara, Gấu, Thỏ, Chim cánh cụt, Hải cẩu, Gấu trúc đỏ, Rái cá, Quokka, Cáo Fennec & Hamster), **hệ font viết tay `Dancing Script` + `Mali` phối `Be Vietnam Pro` chuẩn dấu tiếng Việt**, **ô tích 1-click chuẩn pastel dịu** (Form Control CheckBox 2016–365 trên Excel & Native Checkbox trên Google Sheets), **Linked Picture tự tiến hóa 6 mốc (`0%/10%/35%/60%/80%/100%`) không cần Macro**, **nút `🎲 Đổ Xúc Xắc` Fisher-Yates**, **liên kết 2 chiều `Kho Từ Vựng ↔ Dashboard` tự đẩy `Mới học → Đang ôn`**, **4 sheet hiển thị gọn sạch** và thông báo ăn mừng gọn đẹp ở **góc trái trên**!*
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ## ⚡ Tiếp Năng Lượng Cho Dyu 1 Lon Monster Nhé!
 
-> Dự án được xây dựng và chia sẻ **miễn phí 100% cho cộng đồng**. Nếu bộ **20 template** nhỏ xinh này giúp bạn có thêm động lực chinh phục từ vựng IELTS / HSK / JLPT / TOPIK / Giao tiếp mỗi ngày, bạn có thể mời Dyu 1 lon Monster để tiếp tục sáng tạo thêm nhiều dự án mở nhé! 💖
+> Dự án được xây dựng và chia sẻ **miễn phí 100% cho cộng đồng**. Nếu bộ **25 template** nhỏ xinh này giúp bạn có thêm động lực chinh phục từ vựng IELTS / HSK / JLPT / TOPIK / Giao tiếp mỗi ngày, bạn có thể mời Dyu 1 lon Monster để tiếp tục sáng tạo thêm nhiều dự án mở nhé! 💖
 
 <div align="center">
 
@@ -31,7 +31,7 @@
 
 ## ⚡ Tải Nhanh Bằng 1 Dòng Lệnh (Không Cần Tải Từng File)
 
-Dán **1 dòng lệnh** bên dưới để mở trình chọn tương tác theo phiên bản *(Pro Macro `.xlsm` / Universal Offline `.xlsx` / Google Sheets / Mobile)* và theo nhóm thú cưng hoặc từng mẫu lẻ (`01`–`20`), đọc trực tiếp từ [`manifest.json`](./manifest.json):
+Dán **1 dòng lệnh** bên dưới để mở trình chọn tương tác theo phiên bản *(Pro Macro `.xlsm` / Universal Offline `.xlsx` / Google Sheets / Mobile)* và theo nhóm thú cưng hoặc từng mẫu lẻ (`01`–`25`), đọc trực tiếp từ [`manifest.json`](./manifest.json):
 
 - **Windows (PowerShell):**
   ```powershell
@@ -43,7 +43,7 @@ Dán **1 dòng lệnh** bên dưới để mở trình chọn tương tác theo 
   ```
 
 > 💡 **2 điểm tiện lợi sẵn có:**
-> 1. Trình cài đặt cho phép chọn nhanh **từng mẫu lẻ** (vd: `1, 6, 11, 15`), **theo nhóm thú cưng** (`cats`, `dogs`, `capybaras`, `bears`, `friends`), hoặc **tải cả bộ** (`All`) chỉ trong vài giây.
+> 1. Trình cài đặt cho phép chọn nhanh **từng mẫu lẻ** (vd: `1, 6, 11, 21, 25`), **theo nhóm thú cưng** (`cats`, `dogs`, `capybaras`, `bears`, `friends`, `wild`), hoặc **tải cả bộ** (`All`) chỉ trong vài giây.
 > 2. Bản PowerShell tự động chạy `Unblock-File` sau khi tải xong để gỡ cờ chặn Internet của Windows — nhờ vậy bạn mở bản **Excel Pro Macro (`.xlsm`)** mượt mà ngay, không bị thanh đỏ chặn Macro.
 
 ---
@@ -103,6 +103,18 @@ Dán **1 dòng lệnh** bên dưới để mở trình chọn tương tác theo 
 
 ---
 
+## 🍂 Bộ Sưu Tập 21–25: Gấu Trúc Đỏ, Rái Cá, Quokka, Cáo Fennec & Hamster
+
+| # | Bộ Template Động Vật & Phong Cảnh Anime | Cụm Biểu Đồ Đặc Trưng & Hiệu Ứng 100% | Ảnh Preview Thực Tế |
+| :-: | :--- | :--- | :---: |
+| **21** | **🍂 Cinnamon Maple Red Panda**<br>*Gấu Trúc Đỏ Quế Phong*<br>Cảnh nền: Tiệm trà quế lá phong | • **Stacked Bar ngang** Tiến độ từng chủ đề<br>• **Line with Markers** 30 ngày<br>• **Donut Ring** mục tiêu ngày<br>• 🎉 *Ăn mừng:* Lá phong mùa thu & pháo giấy pastel | <img src="./previews/21_Cinnamon_Maple_RedPanda_preview.png" alt="21 Cinnamon Maple Red Panda" width="460" /> |
+| **22** | **🐚 Mint Shell Sea Otter**<br>*Rái Cá Bạc Hà Vỏ Sò*<br>Cảnh nền: Vịnh nhỏ vỏ sò | • **Clustered Column** Từ mới vs Mục tiêu ngày<br>• **Radial Gauge** Tiến độ hôm nay<br>• **Horizontal Bar** Phân bố từ loại<br>• 🎉 *Ăn mừng:* Bong bóng bạc hà & vỏ sò lấp lánh | <img src="./previews/22_Mint_Shell_SeaOtter_preview.png" alt="22 Mint Shell Sea Otter" width="460" /> |
+| **23** | **🌼 Butter Daisy Quokka**<br>*Quokka Hoa Cúc Bơ*<br>Cảnh nền: Đồi hoa cúc nắng sớm | • **Combo Column + Line** Từ/ngày vs KPI<br>• **100% Stacked Bar** Mới / Ôn / Thuộc<br>• **Donut** mục tiêu ngày<br>• 🎉 *Ăn mừng:* Cánh hoa cúc vàng & tia nắng lung linh | <img src="./previews/23_Butter_Daisy_Quokka_preview.png" alt="23 Butter Daisy Quokka" width="460" /> |
+| **24** | **🌹 Rose Oasis Fennec**<br>*Cáo Fennec Ốc Đảo Hồng*<br>Cảnh nền: Ốc đảo hoàng hôn | • **Radar Chart** cân bằng 5 loại từ<br>• **Line Chart** tốc độ hoàn thành 5 tuần<br>• **Progress Ring** tiến độ ngày<br>• 🎉 *Ăn mừng:* Cánh hoa hồng & đèn lồng sao sa mạc | <img src="./previews/24_Rose_Oasis_Fennec_preview.png" alt="24 Rose Oasis Fennec" width="460" /> |
+| **25** | **🫐 Blueberry Muffin Hamster**<br>*Hamster Bánh Việt Quất*<br>Cảnh nền: Tiệm bánh việt quất | • **Stacked Area** Mới học vs Đã thuộc tích lũy<br>• **Donut Ring** mục tiêu ngày<br>• **Sparkline Column** 7 ngày qua<br>• 🎉 *Ăn mừng:* Ruy băng tím nhạt & sao việt quất | <img src="./previews/25_Blueberry_Muffin_Hamster_preview.png" alt="25 Blueberry Muffin Hamster" width="460" /> |
+
+---
+
 ## ✨ Cấu Trúc 4 Sheet Gọn Sạch (Không `_Database`)
 
 <div align="center">
@@ -113,7 +125,7 @@ Dán **1 dòng lệnh** bên dưới để mở trình chọn tương tác theo 
 
 </div>
 
-Mỗi file trong cả **80 workbook (20 chủ đề × 4 biến thể)** hiển thị đúng **4 sheet gọn sạch** (không để lộ tab `_Database` thừa; riêng bản `.xlsm` có `_History` và bản Offline có `_PetFrames` ẩn sâu `xlSheetVeryHidden` để tự lưu & nạp tức thì hoặc đổi 6 mốc ảnh không cần Macro):
+Mỗi file trong cả **100 workbook (25 chủ đề × 4 biến thể)** hiển thị đúng **4 sheet gọn sạch** (không để lộ tab `_Database` thừa; riêng bản `.xlsm` có `_History` và bản Offline có `_PetFrames` ẩn sâu `xlSheetVeryHidden` để tự lưu & nạp tức thì hoặc đổi 6 mốc ảnh không cần Macro):
 1. **`📖 Hướng Dẫn`** *(luôn đặt đầu tiên #1)*: Banner phong cảnh sắc nét + 4 thẻ hướng dẫn ngắn gọn + dải 6 khoảnh khắc tiến hóa của bé mèo/cún + thẻ VietQR Monster.
 2. **`🐱/🐶 Dashboard`**: Thanh nút bo tròn pastel (`◀ Hôm qua`, `📅 Hôm nay`, `Ngày mai ▶`, `✨ FX: BẬT`, `↩ Undo`, `🎉 Thử Ăn Mừng`), nút nổi bật **`🎲 Đổ Xúc Xắc`** (thuật toán **Fisher-Yates** rút ngẫu nhiên 10 từ cần ôn lặp lại vô hạn — giữ nguyên từ đã tích khi dở chừng, đổ mới cả 10 dòng khi bắt đầu vòng mới), **cột `Từ vựng ▼` vừa chọn Dropdown từ chưa thuộc vừa gõ tay tự do kèm tự điền Phiên âm & Nghĩa**, 5 thẻ KPI, khung tiến hóa 6 mốc + **thông báo ăn mừng góc trái trên không che bảng**, bảng **Từ cần ôn SRS 1-click `Đã ôn`** và cụm 3 biểu đồ đặc trưng.
 3. **`📚 Kho Từ Vựng`** *(Liên kết 2 chiều với Dashboard)*: Có sẵn **40 từ vựng mẫu** đa ngoại ngữ *(IELTS / HSK / JLPT / Giao tiếp)*, **vòng đời 3 cấp `Mức ôn`** (`Mới học → Đang ôn → Thuộc lòng`) tự động đồng bộ `Đã thuộc`/`Chưa ôn` theo ô tích Dashboard và **tự đẩy tối đa 10 từ `Mới học` sang `Đang ôn`** ngay khi hoàn thành hết đợt ôn cũ; dropdown chuẩn hóa (`Từ loại`, `Chủ đề`, `Mức ôn`), tự tính lịch SRS (`+1 / +3 / +7 / +14` ngày) và 2 nút **Flashcard `Che Nghĩa` / `Che Từ`**.
@@ -130,7 +142,7 @@ Mỗi file trong cả **80 workbook (20 chủ đề × 4 biến thể)** hiển 
 | **3. Google Sheets Edition** | `templates/google_sheets_edition/` (`.xlsx`) | Google Sheets Desktop | Tối ưu import lên Google Drive với **Native Checkbox 1-chạm** & vùng lọc từ chưa thuộc sẵn sàng (kèm [`GoogleAppsScript_SaveHistory.gs`](./vba_scripts/GoogleAppsScript_SaveHistory.gs) có sẵn menu **`🎲 Đổ Xúc Xắc`**!). |
 | **4. Mobile Portrait Sheets** | `templates/mobile_portrait_sheets/` (`.xlsx`) | Điện thoại & iPad (Google Sheets App) | Bố cục 1 cột dọc bo tròn, font chữ to rõ (`12–22pt`), **Checkbox 1-chạm** tích 6–10 từ/ngày bằng 1 tay siêu mượt. |
 
-### 🔗 Tải nhanh toàn bộ 20 bộ template (80 file)
+### 🔗 Tải nhanh toàn bộ 25 bộ template (100 file)
 
 - **01. 🍓 Strawberry Mochi Calico:** [Pro Macro](templates/pro_macro/01_Strawberry_Mochi_Calico_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/01_Strawberry_Mochi_Calico_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/01_Strawberry_Mochi_Calico_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/01_Strawberry_Mochi_Calico_MobilePortrait.xlsx)
 - **02. 🍵 Matcha Cream Ragdoll:** [Pro Macro](templates/pro_macro/02_Matcha_Cream_Ragdoll_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/02_Matcha_Cream_Ragdoll_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/02_Matcha_Cream_Ragdoll_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/02_Matcha_Cream_Ragdoll_MobilePortrait.xlsx)
@@ -152,9 +164,14 @@ Mỗi file trong cả **80 workbook (20 chủ đề × 4 biến thể)** hiển 
 - **18. 🐰 Peachy Clover Bunny:** [Pro Macro](templates/pro_macro/18_Peachy_Clover_Bunny_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/18_Peachy_Clover_Bunny_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/18_Peachy_Clover_Bunny_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/18_Peachy_Clover_Bunny_MobilePortrait.xlsx)
 - **19. 🐧 Starry Ice Penguin:** [Pro Macro](templates/pro_macro/19_Starry_Ice_Penguin_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/19_Starry_Ice_Penguin_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/19_Starry_Ice_Penguin_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/19_Starry_Ice_Penguin_MobilePortrait.xlsx)
 - **20. 🦭 Milky Pearl Seal:** [Pro Macro](templates/pro_macro/20_Milky_Pearl_Seal_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/20_Milky_Pearl_Seal_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/20_Milky_Pearl_Seal_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/20_Milky_Pearl_Seal_MobilePortrait.xlsx)
+- **21. 🍂 Cinnamon Maple Red Panda:** [Pro Macro](templates/pro_macro/21_Cinnamon_Maple_RedPanda_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/21_Cinnamon_Maple_RedPanda_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/21_Cinnamon_Maple_RedPanda_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/21_Cinnamon_Maple_RedPanda_MobilePortrait.xlsx)
+- **22. 🐚 Mint Shell Sea Otter:** [Pro Macro](templates/pro_macro/22_Mint_Shell_SeaOtter_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/22_Mint_Shell_SeaOtter_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/22_Mint_Shell_SeaOtter_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/22_Mint_Shell_SeaOtter_MobilePortrait.xlsx)
+- **23. 🌼 Butter Daisy Quokka:** [Pro Macro](templates/pro_macro/23_Butter_Daisy_Quokka_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/23_Butter_Daisy_Quokka_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/23_Butter_Daisy_Quokka_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/23_Butter_Daisy_Quokka_MobilePortrait.xlsx)
+- **24. 🌹 Rose Oasis Fennec:** [Pro Macro](templates/pro_macro/24_Rose_Oasis_Fennec_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/24_Rose_Oasis_Fennec_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/24_Rose_Oasis_Fennec_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/24_Rose_Oasis_Fennec_MobilePortrait.xlsx)
+- **25. 🫐 Blueberry Muffin Hamster:** [Pro Macro](templates/pro_macro/25_Blueberry_Muffin_Hamster_ProMacro.xlsm) • [Universal](templates/excel_universal_offline/25_Blueberry_Muffin_Hamster_UniversalOffline.xlsx) • [Google Sheets](templates/google_sheets_edition/25_Blueberry_Muffin_Hamster_GoogleSheets.xlsx) • [Mobile](templates/mobile_portrait_sheets/25_Blueberry_Muffin_Hamster_MobilePortrait.xlsx)
 
 ---
 
 <div align="center">
-Made with 💖, anime scenery, 20 kawaii companions (cats, Japanese dogs, capybaras, bears, bunny, penguin & seal), and Monster energy by <b>Dyu (Thân Trọng Duy)</b>
+Made with 💖, anime scenery, 25 kawaii companions (cats, Japanese dogs, capybaras, bears, bunny, penguin, seal, red panda, sea otter, quokka, fennec & hamster), and Monster energy by <b>Dyu (Thân Trọng Duy)</b>
 </div>

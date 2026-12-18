@@ -181,14 +181,16 @@ Private Function ComputeStage0to5(ByVal doneCnt As Long, ByVal targetCnt As Long
         ComputeStage0to5 = 0
     ElseIf pct >= 1# Then
         ComputeStage0to5 = 5
-    ElseIf pct >= 0.85 Then
+    ElseIf pct >= 0.8 Then
         ComputeStage0to5 = 4
     ElseIf pct >= 0.6 Then
         ComputeStage0to5 = 3
     ElseIf pct >= 0.35 Then
         ComputeStage0to5 = 2
-    Else
+    ElseIf pct >= 0.1 Then
         ComputeStage0to5 = 1
+    Else
+        ComputeStage0to5 = 0
     End If
 End Function
 
