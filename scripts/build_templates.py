@@ -105,12 +105,14 @@ def make_formats(wb, theme, is_mobile=False):
         "canvas": f(bg_color=t["bg_outer"]),
         # Crisp Milk-White Header Title Plaque (Sakura Shiba Inu style — never drowns text!)
         "plaque_kicker": f(
-            font_size=9 if not is_mobile else 10,
+            font_size=8.5 if (t.get("christmas_mode") and not is_mobile) else (9 if not is_mobile else 10),
             bold=True,
             font_color=t["accent"],
             bg_color="#FFFFFF",
-            top=1, left=1, right=1,
-            border_color=t["border"],
+            top=6 if t.get("christmas_mode") else 1,
+            left=6 if t.get("christmas_mode") else 1,
+            right=6 if t.get("christmas_mode") else 1,
+            border_color=t.get("festive_border", t["border"]) if t.get("christmas_mode") else t["border"],
             align="center",
             valign="bottom",
         ),
@@ -120,8 +122,9 @@ def make_formats(wb, theme, is_mobile=False):
             bold=True,
             font_color=t["accent_dark"],
             bg_color="#FFFFFF",
-            left=1, right=1,
-            border_color=t["border"],
+            left=6 if t.get("christmas_mode") else 1,
+            right=6 if t.get("christmas_mode") else 1,
+            border_color=t.get("festive_border", t["border"]) if t.get("christmas_mode") else t["border"],
             align="center",
             valign="vcenter",
             text_wrap=True,
@@ -131,15 +134,17 @@ def make_formats(wb, theme, is_mobile=False):
             bold=True,
             font_color=t["text_muted"],
             bg_color="#FFFFFF",
-            bottom=1, left=1, right=1,
-            border_color=t["border"],
+            bottom=6 if t.get("christmas_mode") else 1,
+            left=6 if t.get("christmas_mode") else 1,
+            right=6 if t.get("christmas_mode") else 1,
+            border_color=t.get("festive_border", t["border"]) if t.get("christmas_mode") else t["border"],
             align="center",
             valign="top",
         ),
         "banner_frame": f(
             bg_color="#FFFFFF",
-            border=1,
-            border_color=t["border"],
+            border=6 if t.get("christmas_mode") else 1,
+            border_color=t.get("festive_border", t["border"]) if t.get("christmas_mode") else t["border"],
         ),
         "card_title": f(
             font_name=FONT_HEADING,
@@ -178,14 +183,24 @@ def make_formats(wb, theme, is_mobile=False):
             align="center",
             valign="vcenter",
         ),
+        "pet_frame": f(
+            bg_color=t["card_bg"],
+            border=6 if t.get("christmas_mode") else 1,
+            border_color=t.get("festive_border", t["border"]) if t.get("christmas_mode") else t["border"],
+            text_wrap=True,
+            align="center",
+            valign="vcenter",
+        ),
         "kpi_label": f(
             font_size=10 if is_mobile else 9,
             bold=True,
-            font_color=t["text_muted"],
-            bg_color=t["card_bg"],
-            top=2, top_color=t["accent"],
+            font_color="#FFF9E8" if t.get("christmas_mode") else t["text_muted"],
+            bg_color=t["accent"] if t.get("christmas_mode") else t["card_bg"],
+            top=6 if t.get("christmas_mode") else 2,
+            top_color=t.get("festive_border", t["accent"]) if t.get("christmas_mode") else t["accent"],
             left=1, right=1,
-            left_color=t["border"], right_color=t["border"],
+            left_color=t.get("festive_border", t["border"]) if t.get("christmas_mode") else t["border"],
+            right_color=t.get("festive_border", t["border"]) if t.get("christmas_mode") else t["border"],
             align="center",
         ),
         "kpi_val": f(
@@ -556,7 +571,11 @@ def build_guide_sheet(wb, ws, theme, fmt, edition, sh_dash, is_mobile=False):
         ws.insert_image("B1", "banner.png", {"image_data": b_buf, "x_offset": 2, "y_offset": 2, "x_scale": 0.67, "y_scale": 0.72})
 
         ws.set_row(5, 20)
-        ws.merge_range("B6:E6", f"VOCABULARY / DYU • {theme['num']:02d}", fmt["plaque_kicker"])
+        ws.merge_range(
+            "B6:E6",
+            "❄️ ✦ 🎄 PHIÊN BẢN KỈ NIỆM GIÁNG SINH 🎄 ✦ ❄️" if theme.get("christmas_mode") else f"VOCABULARY / DYU • {theme['num']:02d}",
+            fmt["plaque_kicker"],
+        )
         ws.set_row(6, 44)
         ws.merge_range("B7:E7", theme["en_name"], fmt["plaque_title"])
         ws.set_row(7, 22)
@@ -1819,7 +1838,11 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.insert_image("B1", "mob_banner.png", {"image_data": b_buf, "x_offset": 2, "y_offset": 2, "x_scale": 0.74, "y_scale": 0.72})
 
         ws.set_row(5, 20)
-        ws.merge_range("B6:E6", f"VOCABULARY / DYU • {theme['num']:02d}", fmt["plaque_kicker"])
+        ws.merge_range(
+            "B6:E6",
+            "❄️ ✦ 🎄 PHIÊN BẢN KỈ NIỆM GIÁNG SINH 🎄 ✦ ❄️" if theme.get("christmas_mode") else f"VOCABULARY / DYU • {theme['num']:02d}",
+            fmt["plaque_kicker"],
+        )
         ws.set_row(6, 30)
         ws.merge_range("B7:E7", theme["en_name"], fmt["plaque_title"])
         ws.set_row(7, 28)
@@ -1841,12 +1864,18 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         ws.merge_range("B11:E11", f"{icon} {theme['vn_name']}", fmt["card_title_center"])
         for r in range(11, 19):
             ws.set_row(r, 28)
-        ws.merge_range("B12:E19", "", fmt["card_body_center"])
+        ws.merge_range("B12:E19", "", fmt["pet_frame"])
         h_buf = png_bytes_96dpi(hero_sprite, 265, 265)
         ws.insert_image("B12", "mob_hero.png", {"image_data": h_buf, "x_offset": 105, "y_offset": 10, "x_scale": 1.0, "y_scale": 1.0})
 
         ws.set_row(19, 30)
-        ws.merge_range("B20:E20", '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.8,"👑 80% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 60% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 35% ĐANG HỌC CHĂM CHỈ",IF(C21>=0.1,"🐾 10% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))', fmt["stage_badge"])
+        xmas = bool(theme.get("christmas_mode"))
+        badge_f = (
+            '=IF(C21>=1,"🎄 Giáng sinh 100%!",IF(C21>=0.8,"🎀 80% Lên đồ Noel",IF(C21>=0.6,"🍪 60% Cổ vũ",IF(C21>=0.35,"🧣 35% Học bài",IF(C21>=0.1,"🔔 10% Thức giấc","❄️ 0% Ngủ đông")))))'
+            if xmas else
+            '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.8,"👑 80% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 60% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 35% ĐANG HỌC CHĂM CHỈ",IF(C21>=0.1,"🐾 10% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))'
+        )
+        ws.merge_range("B20:E20", badge_f, fmt["stage_badge"])
         ws.conditional_format("B20:E20", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_100"]})
         ws.set_row(20, 28)
         ws.write_string("B21", "Đạt:", fmt["ctrl_label"])
@@ -1942,7 +1971,11 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     # Rows 1..6: Left crisp Milk-White Title Plaque (B1:D6) + Right Full-Bleed Anime Scenery Banner (F1:S6)!
     for r, rh in enumerate([22, 22, 38, 38, 22, 22]):
         ws.set_row(r, rh)
-    ws.merge_range("B1:D2", f"VOCABULARY / DYU  •  {theme['num']:02d}", fmt["plaque_kicker"])
+    ws.merge_range(
+        "B1:D2",
+        "❄️ ✦ 🎄 PHIÊN BẢN KỈ NIỆM GIÁNG SINH 🎄 ✦ ❄️" if theme.get("christmas_mode") else f"VOCABULARY / DYU  •  {theme['num']:02d}",
+        fmt["plaque_kicker"],
+    )
     ws.merge_range("B3:D4", theme["en_name"], fmt["plaque_title"])
     ws.merge_range("B5:D6", theme["scene_vn"], fmt["plaque_sub"])
     ws.merge_range("F1:S6", "", fmt["banner_frame"])
@@ -1983,23 +2016,24 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.set_row(11, 20)
     ws.set_row(12, 10)
 
-    ws.merge_range("F10:H10", "ĐÃ TÍCH HÔM NAY", fmt["kpi_label"])
+    xmas = bool(theme.get("christmas_mode"))
+    ws.merge_range("F10:H10", "🎁 ĐÃ TÍCH HÔM NAY" if xmas else "ĐÃ TÍCH HÔM NAY", fmt["kpi_label"])
     ws.merge_range("F11:H11", "=COUNTIF(F16:F25,TRUE)", fmt["kpi_val"])
     ws.merge_range("F12:H12", '="Mục tiêu: "&$J$8&" từ/ngày"', fmt["kpi_sub"])
 
-    ws.merge_range("I10:K10", "TỪ CẦN ÔN HÔM NAY", fmt["kpi_label"])
+    ws.merge_range("I10:K10", "🔔 TỪ CẦN ÔN HÔM NAY" if xmas else "TỪ CẦN ÔN HÔM NAY", fmt["kpi_label"])
     ws.merge_range("I11:K11", f"=COUNTIFS('{SH_VOCAB}'!$L$8:$L$250,\"<=\"&$G$8,'{SH_VOCAB}'!$C$8:$C$250,\"<>\",'{SH_VOCAB}'!$J$8:$J$250,\"<>Thuộc lòng\")", fmt["kpi_val"])
     ws.merge_range("I12:K12", "tự nhắc từ Kho Từ Vựng", fmt["kpi_sub"])
 
-    ws.merge_range("L10:N10", "CHUỖI STREAK 🔥", fmt["kpi_label"])
+    ws.merge_range("L10:N10", "🕯️ CHUỖI STREAK" if xmas else "CHUỖI STREAK 🔥", fmt["kpi_label"])
     ws.merge_range("L11:N11", f"=MAX('{SH_STATS}'!$S$2:$S$31)", fmt["kpi_val"])
     ws.merge_range("L12:N12", "ngày học liên tiếp", fmt["kpi_sub"])
 
-    ws.merge_range("O10:Q10", "HOÀN THÀNH TUẦN", fmt["kpi_label"])
+    ws.merge_range("O10:Q10", "❄️ HOÀN THÀNH TUẦN" if xmas else "HOÀN THÀNH TUẦN", fmt["kpi_label"])
     ws.merge_range("O11:Q11", f"=IFERROR(SUM('{SH_STATS}'!$P$25:$P$31)/($J$8*2),0)", fmt["kpi_pct"])
     ws.merge_range("O12:Q12", "7 ngày gần nhất", fmt["kpi_sub"])
 
-    ws.merge_range("R10:S10", "HOÀN THÀNH THÁNG", fmt["kpi_label"])
+    ws.merge_range("R10:S10", "⭐ HOÀN THÀNH THÁNG" if xmas else "HOÀN THÀNH THÁNG", fmt["kpi_label"])
     ws.merge_range("R11:S11", f"='{SH_STATS}'!$F$8", fmt["kpi_pct"])
     ws.merge_range("R12:S12", "tháng đang xem", fmt["kpi_sub"])
 
@@ -2008,7 +2042,7 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.merge_range("B10:D10", f"{icon} {pet.capitalize()} Đồng Hành", fmt["card_title_center"])
     for r in range(13, 26):
         ws.set_row(r, 31)
-    ws.merge_range("B11:D19", "", fmt["card_body_center"])
+    ws.merge_range("B11:D19", "", fmt["pet_frame"])
     if edition not in ("pro_macro", "excel_universal_offline"):
         h_buf = png_bytes_96dpi(hero_sprite, 260, 260)
         ws.insert_image("B11", "hero_pet.png", {"image_data": h_buf, "x_offset": 40, "y_offset": 14, "x_scale": 1.0, "y_scale": 1.0})
@@ -2016,7 +2050,11 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
     ws.set_row(19, 32)
     ws.merge_range(
         "B20:D20",
-        '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.8,"👑 80% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 60% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 35% ĐANG HỌC CHĂM CHỈ",IF(C21>=0.1,"🐾 10% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))',
+        (
+            '=IF(C21>=1,"🎄 Giáng sinh 100%!",IF(C21>=0.8,"🎀 80% Lên đồ Noel",IF(C21>=0.6,"🍪 60% Cổ vũ",IF(C21>=0.35,"🧣 35% Học bài",IF(C21>=0.1,"🔔 10% Thức giấc","❄️ 0% Ngủ đông")))))'
+            if xmas else
+            '=IF(C21>=1,"🎉 100% ĐẠT MỤC TIÊU! ĂN MỪNG THÔI!",IF(C21>=0.8,"👑 80% SẮP CHẠM ĐÍCH RỒI!",IF(C21>=0.6,"✨ 60% CỐ LÊN NÀO!",IF(C21>=0.35,"📖 35% ĐANG HỌC CHĂM CHỈ",IF(C21>=0.1,"🐾 10% BẮT ĐẦU TUYỆT LẮM!","💤 0% TÍCH TỪ ĐẦU TIÊN NHÉ")))))'
+        ),
         fmt["stage_badge"],
     )
     ws.conditional_format("B20:D20", {"type": "formula", "criteria": "=$C$21>=1", "format": fmt["cf_stage_100"]})
@@ -2030,12 +2068,14 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
 
     ws.set_row(22, 30)
     ws.set_row(23, 32)
-    ws.merge_range("B24:D24", "🐾 Sáu Mốc Tiến Hóa Ngày", fmt["card_title_center"])
-    ws.set_row(24, 30)
-    ws.set_row(25, 30)
-    for col_i, txt in enumerate(["0% Ngủ", "10% Tỉnh", "35% Thẻ"]):
+    ws.merge_range("B24:D24", "🎄 Sáu Mốc Giáng Sinh" if xmas else "🐾 Sáu Mốc Tiến Hóa Ngày", fmt["card_title_center"])
+    ws.set_row(24, 34 if xmas else 30)
+    ws.set_row(25, 38 if xmas else 30)
+    row1_chips = ["❄️ Ngủ đông", "🔔 Thức giấc", "🧣 Học bài"] if xmas else ["0% Ngủ", "10% Tỉnh", "35% Thẻ"]
+    row2_chips = ["🍪 Cổ vũ", "🎀 Lên đồ Noel", "🎄 Giáng sinh 100%!"] if xmas else ["60% Cổ vũ", "80% Mũ", "100% 🎉"]
+    for col_i, txt in enumerate(row1_chips):
         ws.write_string(24, 1 + col_i, txt, fmt["tbl_center"])
-    for col_i, txt in enumerate(["60% Cổ vũ", "80% Mũ", "100% 🎉"]):
+    for col_i, txt in enumerate(row2_chips):
         ws.write_string(25, 1 + col_i, txt, fmt["tbl_center"])
     ws.conditional_format("B25", {"type": "formula", "criteria": "=$C$21>=0", "format": fmt["cf_stage_on"]})
     ws.conditional_format("C25", {"type": "formula", "criteria": "=$C$21>=0.1", "format": fmt["cf_stage_on"]})
@@ -2079,7 +2119,8 @@ def build_dashboard_sheet(wb, ws, theme, fmt, vocab_rows, edition, is_mobile=Fal
         else:
             ws.merge_range(r, 8, r, 9, f'=IF(G{ex_r}="","",IFERROR(INDEX(\'{SH_VOCAB}\'!$D$8:$D$250,MATCH(G{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,0)),""))', f_c)
             ws.merge_range(r, 10, r, 11, f'=IF(G{ex_r}="","",IFERROR(INDEX(\'{SH_VOCAB}\'!$F$8:$F$250,MATCH(G{ex_r},\'{SH_VOCAB}\'!$C$8:$C$250,0)),""))', f_t)
-        ws.write_formula(r, 12, f'=IF(G{ex_r}="","",IF(F{ex_r}=TRUE,"★ Đã thuộc","✎ Chưa ôn"))', f_c)
+        done_lbl = "🎄 Đã thuộc" if xmas else "★ Đã thuộc"
+        ws.write_formula(r, 12, f'=IF(G{ex_r}="","",IF(F{ex_r}=TRUE,"{done_lbl}","✎ Chưa ôn"))', f_c)
 
     # Hybrid Dropdown (Đang ôn -> Mới học) + Free Manual Typing (show_error=False!) on Word Column G16:G25!
     ws.data_validation("G16:G25", {
@@ -2302,6 +2343,19 @@ def build_calc_sheet(ws, theme, fmt, sh_dash):
 # MASTER BUILDER FOR ALL 40 WORKBOOKS (10 THEMES x 4 EDITIONS)
 # =============================================================================
 def build_single_workbook(theme, edition, out_path: Path):
+    global SH_GUIDE, SH_VOCAB, SH_STATS
+    orig_tabs = (SH_GUIDE, SH_VOCAB, SH_STATS)
+    if theme.get("christmas_mode"):
+        SH_GUIDE = "⭐ Hướng Dẫn"
+        SH_VOCAB = "🎁 Kho Từ Vựng"
+        SH_STATS = "❄️ Thống Kê Tuần & Tháng"
+    try:
+        return _build_single_workbook_inner(theme, edition, out_path)
+    finally:
+        SH_GUIDE, SH_VOCAB, SH_STATS = orig_tabs
+
+
+def _build_single_workbook_inner(theme, edition, out_path: Path):
     is_mobile = (edition == "mobile_portrait_sheets")
     sh_dash = f"{theme['dash_icon']} Dashboard"
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -386,7 +386,7 @@ def enhance_pro_macro(excel, theme, fpath: Path, tmp_dir: Path):
             {"name": "BTN_NEXT_DAY", "text": "Ngày mai ▶", "weight": 1.0, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnNextDay"},
             {"name": "BTN_FX_TOGGLE", "text": "✨ FX: BẬT", "weight": 1.0, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnToggleFX"},
             {"name": "BTN_UNDO", "text": "↺ Undo", "weight": 0.94, "fill": bgr_soft, "border": bgr_line, "font": bgr_ink, "action": "BtnUndoLast"},
-            {"name": "BTN_DEMO_FX", "text": "🎉 Thử Ăn Mừng", "weight": 1.24, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnDemoCelebrate"},
+            {"name": "BTN_DEMO_FX", "text": "🎄 Ăn mừng Noel" if theme.get("christmas_mode") else "🎉 Thử Ăn Mừng", "weight": 1.24, "fill": bgr_act, "border": bgr_line, "font": bgr_ink, "action": "BtnDemoCelebrate"},
         ]
         add_pill_row(ws_dash, "B9:S9", dash_pills, inset=7.0, gap=11.0, max_h=27.0, fsize=10.5)
 

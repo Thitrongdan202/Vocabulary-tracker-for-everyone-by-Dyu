@@ -107,6 +107,7 @@ function Resolve-TemplateSelection([string]$RawInput, $ManifestData) {
         "BEAR" = "bears"; "BEARS" = "bears"; "GAU" = "bears"; "PANDA" = "bears"; "LOTSO" = "bears"; "B" = "bears"
         "FRIEND" = "friends"; "FRIENDS" = "friends"; "THO" = "friends"; "SEAL" = "friends"; "PENGUIN" = "friends"; "F" = "friends"
         "WILD" = "wild"; "W" = "wild"; "REDPANDA" = "wild"; "OTTER" = "wild"; "RAICA" = "wild"; "QUOKKA" = "wild"; "FENNEC" = "wild"; "HAMSTER" = "wild"
+        "X" = "christmas"; "XMAS" = "christmas"; "NOEL" = "christmas"; "CHRISTMAS" = "christmas"; "REINDEER" = "christmas"; "OWL" = "christmas"; "SHIMA" = "christmas"; "SQUIRREL" = "christmas"; "HEDGEHOG" = "christmas"
     }
 
     foreach ($tok in $tokens) {
@@ -127,11 +128,11 @@ function Resolve-TemplateSelection([string]$RawInput, $ManifestData) {
             $a = [int]$Matches[1]; $b = [int]$Matches[2]
             if ($a -gt $b) { $tmp = $a; $a = $b; $b = $tmp }
             for ($n = $a; $n -le $b; $n++) {
-                if ($n -ge 1 -and $n -le 25 -and -not $ids.Contains($n)) { $ids.Add($n) }
+                if ($n -ge 1 -and $n -le 30 -and -not $ids.Contains($n)) { $ids.Add($n) }
             }
         } elseif ($u -match '^\d+$') {
             $n = [int]$u
-            if ($n -ge 1 -and $n -le 25 -and -not $ids.Contains($n)) { $ids.Add($n) }
+            if ($n -ge 1 -and $n -le 30 -and -not $ids.Contains($n)) { $ids.Add($n) }
         }
     }
 
@@ -226,7 +227,7 @@ if ($CheckOnly) {
 Write-Host ""
 Write-Host "========================================================================" -ForegroundColor Magenta
 Write-Host (U "   \uD83D\uDC3E VOCABULARY TRACKER FOR EVERYONE BY DYU ($($manifest.version))") -ForegroundColor Yellow
-Write-Host (U "   25 B\u00E9 Th\u00FA C\u01B0ng Chibi \u00D7 4 Phi\u00EAn B\u1EA3n (100 T\u1EC7p Mi\u1EC5n Ph\u00ED 100%)") -ForegroundColor Cyan
+Write-Host (U "   30 B\u00E9 Th\u00FA C\u01B0ng Chibi \u00D7 4 Phi\u00EAn B\u1EA3n (120 T\u1EC7p Mi\u1EC5n Ph\u00ED 100%)") -ForegroundColor Cyan
 Write-Host "========================================================================" -ForegroundColor Magenta
 Write-Host ""
 
@@ -242,7 +243,7 @@ if ([string]::IsNullOrWhiteSpace($edChoiceRaw)) {
     Write-Host (U "      -> T\u1EA3i v\u1EC1 \u0111\u1EC3 import l\u00EAn Google Drive (k\u00E8m Apps Script)") -ForegroundColor DarkGray
     Write-Host (U "  [4] Google Sheets Mobile (.xlsx)  [D\u00E0nh cho \u0111i\u1EC7n tho\u1EA1i / iPad]") -ForegroundColor Magenta
     Write-Host (U "      -> B\u1ED1 c\u1EE5c 1 c\u1ED9t d\u1ECDc bo tr\u00F2n d\u1EC5 vu\u1ED1t tr\u00EAn App Google Trang t\u00EDnh") -ForegroundColor DarkGray
-    Write-Host (U "  [5] T\u1EA3i tr\u1ECDn b\u1ED9 t\u1EA5t c\u1EA3 4 phi\u00EAn b\u1EA3n (80 t\u1EC7p)") -ForegroundColor White
+    Write-Host (U "  [5] T\u1EA3i tr\u1ECDn b\u1ED9 t\u1EA5t c\u1EA3 4 phi\u00EAn b\u1EA3n (120 t\u1EC7p)") -ForegroundColor White
     Write-Host (U "  [0] Tho\u00E1t") -ForegroundColor DarkGray
     Write-Host ""
     $edChoiceRaw = (Read-Host (U "  > Nh\u1EADp s\u1ED1 phi\u00EAn b\u1EA3n (1-5, m\u1EB7c \u0111\u1ECBnh [1])")).Trim()
@@ -269,11 +270,11 @@ if ($All) {
 
 if ([string]::IsNullOrWhiteSpace($selRaw)) {
     Write-Host ""
-    Write-Host (U "  B\u01AF\u1EDAC 2 \u2014 CH\u1ECCN NH\u00D3M TH\u00DA C\u01AFNG HO\u1EB6C M\u1EAAU L\u1EBA (01\u201325):") -ForegroundColor White
+    Write-Host (U "  B\u01AF\u1EDAC 2 \u2014 CH\u1ECCN NH\u00D3M TH\u00DA C\u01AFNG HO\u1EB6C M\u1EAAU L\u1EBA (01\u201330):") -ForegroundColor White
     Write-Host "  ----------------------------------------------------------------------" -ForegroundColor DarkGray
 
     $groupColors = @{
-        "cats" = "Magenta"; "dogs" = "Yellow"; "capybaras" = "Green"; "bears" = "Cyan"; "friends" = "White"; "wild" = "DarkYellow"
+        "cats" = "Magenta"; "dogs" = "Yellow"; "capybaras" = "Green"; "bears" = "Cyan"; "friends" = "White"; "wild" = "DarkYellow"; "christmas" = "Red"
     }
     foreach ($grp in $manifest.groups) {
         $col = if ($groupColors.ContainsKey($grp.id)) { $groupColors[$grp.id] } else { "Cyan" }
@@ -283,8 +284,8 @@ if ([string]::IsNullOrWhiteSpace($selRaw)) {
         }
     }
     Write-Host "  ----------------------------------------------------------------------" -ForegroundColor DarkGray
-    Write-Host (U "  [All] T\u1EA3i c\u1EA3 25 m\u1EABu  |  Ho\u1EB7c nh\u1EADp t\u00EAn nh\u00F3m: cats, dogs, capybaras, bears, friends, wild") -ForegroundColor Green
-    Write-Host (U "  [0]   Tho\u00E1t          |  Ho\u1EB7c nh\u1EADp s\u1ED1 l\u1EBB / d\u1EA3i s\u1ED1: vd 1, 6, 11, 21, 25  ho\u1EB7c  21-25") -ForegroundColor Yellow
+    Write-Host (U "  [All] T\u1EA3i c\u1EA3 30 m\u1EABu  |  Ho\u1EB7c nh\u1EADp t\u00EAn nh\u00F3m: christmas, wild, cats, dogs, capybaras, bears, friends") -ForegroundColor Green
+    Write-Host (U "  [0]   Tho\u00E1t          |  Ho\u1EB7c nh\u1EADp s\u1ED1 l\u1EBB / d\u1EA3i s\u1ED1: vd 1, 6, 11, 26, 30  ho\u1EB7c  26-30") -ForegroundColor Yellow
     Write-Host ""
     $selRaw = (Read-Host (U "  > L\u1EF1a ch\u1ECDn c\u1EE7a b\u1EA1n (m\u1EB7c \u0111\u1ECBnh [All])")).Trim()
     if ($selRaw -eq "") { $selRaw = "ALL" }

@@ -222,7 +222,7 @@ download_with_retry() {
 # ============================================================================
 printf "\n%s========================================================================%s\n" "$C_MAGENTA" "$C_RESET"
 printf "%s   🐾 VOCABULARY TRACKER FOR EVERYONE BY DYU (%s)%s\n" "$C_YELLOW" "$VERSION" "$C_RESET"
-printf "%s   25 Bé Thú Cưng Chibi × 4 Phiên Bản (100 Tệp Miễn Phí 100%%)%s\n" "$C_CYAN" "$C_RESET"
+printf "%s   30 Bé Thú Cưng Chibi × 4 Phiên Bản (120 Tệp Miễn Phí 100%%)%s\n" "$C_CYAN" "$C_RESET"
 printf "%s========================================================================%s\n\n" "$C_MAGENTA" "$C_RESET"
 
 ED_RAW="$EDITION_ARG"
@@ -233,7 +233,7 @@ if [ -z "$ED_RAW" ]; then
   printf "  %s[2] Excel Universal Offline (.xlsx)%s  %s[Khuyên dùng Mac nếu không dùng Macro — 0 cảnh báo]%s\n" "$C_CYAN" "$C_RESET" "$C_DIM" "$C_RESET"
   printf "  %s[3] Google Sheets Desktop (.xlsx)%s  %s[Tải về import lên Google Drive + Apps Script]%s\n" "$C_YELLOW" "$C_RESET" "$C_DIM" "$C_RESET"
   printf "  %s[4] Google Sheets Mobile (.xlsx)%s  %s[Bố cục 1 cột dọc cho điện thoại / iPad]%s\n" "$C_MAGENTA" "$C_RESET" "$C_DIM" "$C_RESET"
-  printf "  %s[5] Tải trọn bộ tất cả 4 phiên bản (80 tệp)%s\n" "$C_BOLD" "$C_RESET"
+  printf "  %s[5] Tải trọn bộ tất cả 4 phiên bản (120 tệp)%s\n" "$C_BOLD" "$C_RESET"
   printf "  %s[0] Thoát%s\n\n" "$C_DIM" "$C_RESET"
   read_input "  > Nhập số phiên bản (1-5, mặc định [2] Offline cho Mac): "
   ED_RAW="${REPLY:-2}"
@@ -265,20 +265,20 @@ elif [ -n "$SELECT_ARG" ]; then
 fi
 
 if [ -z "$SEL_RAW" ]; then
-  printf "\n  %sBƯỚC 2 — CHỌN NHÓM THÚ CƯNG HOẶC MẪU LẺ (01–25):%s\n" "$C_BOLD" "$C_RESET"
+  printf "\n  %sBƯỚC 2 — CHỌN NHÓM THÚ CƯNG HOẶC MẪU LẺ (01–30):%s\n" "$C_BOLD" "$C_RESET"
   printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
   for gidx in "${!GRP_IDS[@]}"; do
     gid="${GRP_IDS[$gidx]}"
     printf "  %s[%s] %s %s (%s)%s\n" "$C_CYAN" "$gid" "${GRP_EMOJIS[$gidx]}" "${GRP_NAMES[$gidx]}" "${GRP_RANGES[$gidx]}" "$C_RESET"
-    for i in $(seq 1 25); do
+    for i in $(seq 1 30); do
       if [ "${TPL_GRP[$i]:-}" = "$gid" ]; then
         printf "      [%s] %-28s — %s\n" "${TPL_NUM[$i]}" "${TPL_EN[$i]}" "${TPL_VN[$i]}"
       fi
     done
   done
   printf "  %s----------------------------------------------------------------------%s\n" "$C_DIM" "$C_RESET"
-  printf "  %s[All]%s Tải cả 25 mẫu  |  Hoặc nhập tên nhóm: cats, dogs, capybaras, bears, friends, wild\n" "$C_GREEN" "$C_RESET"
-  printf "  %s[0]%s   Thoát          |  Hoặc nhập số lẻ / dải số: vd 1, 6, 11, 21, 25  hoặc  21-25\n\n" "$C_YELLOW" "$C_RESET"
+  printf "  %s[All]%s Tải cả 30 mẫu  |  Hoặc nhập tên nhóm: christmas, wild, cats, dogs, capybaras, bears, friends\n" "$C_GREEN" "$C_RESET"
+  printf "  %s[0]%s   Thoát          |  Hoặc nhập số lẻ / dải số: vd 1, 6, 11, 26, 30  hoặc  26-30\n\n" "$C_YELLOW" "$C_RESET"
   read_input "  > Lựa chọn của bạn (mặc định [All]): "
   SEL_RAW="${REPLY:-ALL}"
 fi
@@ -305,20 +305,22 @@ for tok in $CLEAN_SEL; do
     FRIEND|FRIENDS|THO|SEAL|PENGUIN|F)
       for i in $(seq 1 25); do [ "${TPL_GRP[$i]:-}" = "friends" ] && SEL_IDS+=("$i"); done ;;
     WILD|W|REDPANDA|OTTER|RAICA|QUOKKA|FENNEC|HAMSTER)
-      for i in $(seq 1 25); do [ "${TPL_GRP[$i]:-}" = "wild" ] && SEL_IDS+=("$i"); done ;;
+      for i in $(seq 1 30); do [ "${TPL_GRP[$i]:-}" = "wild" ] && SEL_IDS+=("$i"); done ;;
+    X|XMAS|NOEL|CHRISTMAS|REINDEER|OWL|SHIMA|SQUIRREL|HEDGEHOG)
+      for i in $(seq 1 30); do [ "${TPL_GRP[$i]:-}" = "christmas" ] && SEL_IDS+=("$i"); done ;;
     *-*)
       a="${up%%-*}"; b="${up##*-}"
       if [[ "$a" =~ ^[0-9]+$ ]] && [[ "$b" =~ ^[0-9]+$ ]]; then
         [ "$a" -gt "$b" ] && { tmp="$a"; a="$b"; b="$tmp"; }
         for ((n=a; n<=b; n++)); do
-          [ "$n" -ge 1 ] && [ "$n" -le 25 ] && SEL_IDS+=("$n")
+          [ "$n" -ge 1 ] && [ "$n" -le 30 ] && SEL_IDS+=("$n")
         done
       fi
       ;;
     *)
       if [[ "$up" =~ ^[0-9]+$ ]]; then
         n=$((10#$up))
-        [ "$n" -ge 1 ] && [ "$n" -le 25 ] && SEL_IDS+=("$n")
+        [ "$n" -ge 1 ] && [ "$n" -le 30 ] && SEL_IDS+=("$n")
       fi
       ;;
   esac
@@ -326,7 +328,7 @@ done
 
 if [ "$DO_ALL" -eq 1 ]; then
   SEL_IDS=()
-  for n in $(seq 1 25); do SEL_IDS+=("$n"); done
+  for n in $(seq 1 30); do SEL_IDS+=("$n"); done
 fi
 
 UNIQUE_IDS=()

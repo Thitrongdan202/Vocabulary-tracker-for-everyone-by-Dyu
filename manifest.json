@@ -4,8 +4,8 @@
   "author": "Dyu (Thân Trọng Duy)",
   "repository": "https://github.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu",
   "raw_base": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main",
-  "total_templates": 25,
-  "total_files": 100,
+  "total_templates": 30,
+  "total_files": 120,
   "groups": [
     {
       "id": "cats",
@@ -54,6 +54,14 @@
       "name_vi": "Gấu Trúc Đỏ, Rái Cá, Quokka, Cáo Fennec & Hamster",
       "name_en": "Red Panda, Sea Otter, Quokka, Fennec & Hamster",
       "emoji": "🍂"
+    },
+    {
+      "id": "christmas",
+      "range": "26-30",
+      "count": 5,
+      "name_vi": "Giáng Sinh Special (Tuần Lộc, Cú Tuyết, Shima Enaga, Sóc Bánh Gừng & Nhím Len)",
+      "name_en": "Christmas Special Edition (Reindeer, Snowy Owl, Snow Bird, Squirrel & Hedgehog)",
+      "emoji": "🎄"
     }
   ],
   "editions": {
@@ -1083,6 +1091,206 @@
           "path": "templates/mobile_portrait_sheets/25_Blueberry_Muffin_Hamster_MobilePortrait.xlsx",
           "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/25_Blueberry_Muffin_Hamster_MobilePortrait.xlsx",
           "size_bytes": 657791
+        }
+      }
+    },
+    {
+      "id": 26,
+      "num": "26",
+      "group": "christmas",
+      "kind": "reindeer",
+      "icon": "🎄",
+      "stem": "26_Ginger_Bell_Reindeer",
+      "en_name": "Ginger Bell Reindeer",
+      "vn_name": "Tuần Lộc Chuông Quế",
+      "scene_vn": "Cabin cacao quế ấm lửa",
+      "scene_en": "Warm Fireside Reindeer Cocoa Cabin",
+      "celebrate_vn": "Chuông vàng Giáng sinh & bông tuyết ấm áp",
+      "celebrate_en": "Golden jingle bells & cozy snowflakes",
+      "charts_vn": "Donut Ngày + Đường tích lũy 30 ngày (Markers) + Tiến độ từng chủ đề",
+      "charts_en": "Daily Donut + 30-Day Marker Line + Horizontal Topic Mastery Stacked Bar",
+      "accent": "#B8333A",
+      "preview": "previews/26_Ginger_Bell_Reindeer_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/26_Ginger_Bell_Reindeer_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/26_Ginger_Bell_Reindeer_ProMacro.xlsm",
+          "size_bytes": 5254636
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/26_Ginger_Bell_Reindeer_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/26_Ginger_Bell_Reindeer_UniversalOffline.xlsx",
+          "size_bytes": 3533436
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/26_Ginger_Bell_Reindeer_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/26_Ginger_Bell_Reindeer_GoogleSheets.xlsx",
+          "size_bytes": 1600310
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/26_Ginger_Bell_Reindeer_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/26_Ginger_Bell_Reindeer_MobilePortrait.xlsx",
+          "size_bytes": 682679
+        }
+      }
+    },
+    {
+      "id": 27,
+      "num": "27",
+      "group": "christmas",
+      "kind": "snowy_owl",
+      "icon": "🎄",
+      "stem": "27_Silent_Night_SnowyOwl",
+      "en_name": "Silent Night Snowy Owl",
+      "vn_name": "Cú Tuyết Đêm Thánh",
+      "scene_vn": "Rừng thông đêm nến sao",
+      "scene_en": "Candlelit Starry Pine Forest",
+      "celebrate_vn": "Ánh nến vàng kim & sao tuyết rơi nhẹ",
+      "celebrate_en": "Candlelight sparkles & drifting snow stars",
+      "charts_vn": "Radar cân bằng 5 loại từ + Line tốc độ nhớ 5 tuần + Vòng tiến độ",
+      "charts_en": "5-Part-of-Speech Radar + 5-Week Retention Line + Progress Ring",
+      "accent": "#26416B",
+      "preview": "previews/27_Silent_Night_SnowyOwl_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/27_Silent_Night_SnowyOwl_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/27_Silent_Night_SnowyOwl_ProMacro.xlsm",
+          "size_bytes": 5246906
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/27_Silent_Night_SnowyOwl_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/27_Silent_Night_SnowyOwl_UniversalOffline.xlsx",
+          "size_bytes": 3498120
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/27_Silent_Night_SnowyOwl_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/27_Silent_Night_SnowyOwl_GoogleSheets.xlsx",
+          "size_bytes": 1587105
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/27_Silent_Night_SnowyOwl_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/27_Silent_Night_SnowyOwl_MobilePortrait.xlsx",
+          "size_bytes": 677427
+        }
+      }
+    },
+    {
+      "id": 28,
+      "num": "28",
+      "group": "christmas",
+      "kind": "snow_bird",
+      "icon": "🎄",
+      "stem": "28_Holly_Berry_SnowBird",
+      "en_name": "Holly Berry Snow Bird",
+      "vn_name": "Chim Tuyết Shima Enaga",
+      "scene_vn": "Nhành nhựa ruồi tuyết trắng",
+      "scene_en": "Frosty Holly Berry Shima Enaga Branch",
+      "celebrate_vn": "Quả nhựa ruồi đỏ & tinh thể tuyết xanh",
+      "celebrate_en": "Holly berries & glacial snow crystals",
+      "charts_vn": "Radial Gauge Ngày + Cột kép Từ mới vs Mục tiêu + Phân bố Từ loại",
+      "charts_en": "Daily Radial Gauge + Words vs Goal Clustered Column + Part-of-Speech Bar",
+      "accent": "#C83E4D",
+      "preview": "previews/28_Holly_Berry_SnowBird_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/28_Holly_Berry_SnowBird_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/28_Holly_Berry_SnowBird_ProMacro.xlsm",
+          "size_bytes": 4670179
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/28_Holly_Berry_SnowBird_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/28_Holly_Berry_SnowBird_UniversalOffline.xlsx",
+          "size_bytes": 3234497
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/28_Holly_Berry_SnowBird_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/28_Holly_Berry_SnowBird_GoogleSheets.xlsx",
+          "size_bytes": 1486315
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/28_Holly_Berry_SnowBird_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/28_Holly_Berry_SnowBird_MobilePortrait.xlsx",
+          "size_bytes": 658217
+        }
+      }
+    },
+    {
+      "id": 29,
+      "num": "29",
+      "group": "christmas",
+      "kind": "squirrel",
+      "icon": "🎄",
+      "stem": "29_Cookie_Cabin_Squirrel",
+      "en_name": "Cookie Cabin Squirrel",
+      "vn_name": "Sóc Nhỏ Bánh Gừng",
+      "scene_vn": "Nhà gỗ bánh gừng kẹo gậy",
+      "scene_en": "Gingerbread Candy-Cane Bakery Cabin",
+      "celebrate_vn": "Kẹo gậy đỏ & sao bánh gừng giòn thơm",
+      "celebrate_en": "Candy canes & gingerbread star crumbs",
+      "charts_vn": "Combo Số từ/ngày vs KPI + 100% Stacked Bar mức độ thuộc + Donut",
+      "charts_en": "Daily Words vs KPI Combo + 100% Mastery Stacked Bar + Donut",
+      "accent": "#B56734",
+      "preview": "previews/29_Cookie_Cabin_Squirrel_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/29_Cookie_Cabin_Squirrel_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/29_Cookie_Cabin_Squirrel_ProMacro.xlsm",
+          "size_bytes": 5399148
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/29_Cookie_Cabin_Squirrel_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/29_Cookie_Cabin_Squirrel_UniversalOffline.xlsx",
+          "size_bytes": 3386719
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/29_Cookie_Cabin_Squirrel_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/29_Cookie_Cabin_Squirrel_GoogleSheets.xlsx",
+          "size_bytes": 1565945
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/29_Cookie_Cabin_Squirrel_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/29_Cookie_Cabin_Squirrel_MobilePortrait.xlsx",
+          "size_bytes": 679357
+        }
+      }
+    },
+    {
+      "id": 30,
+      "num": "30",
+      "group": "christmas",
+      "kind": "hedgehog",
+      "icon": "🎄",
+      "stem": "30_Velvet_Mitten_Hedgehog",
+      "en_name": "Velvet Mitten Hedgehog",
+      "vn_name": "Nhím Bông Găng Len",
+      "scene_vn": "Góc len đỏ vòng nguyệt quế",
+      "scene_en": "Cozy Knit Mitten Garland Nook",
+      "celebrate_vn": "Ruy băng rượu vang & bông tuyết mùa đông",
+      "celebrate_en": "Burgundy ribbons & cozy winter snow",
+      "charts_vn": "Donut Ngày + Area tích lũy (Thuộc vs Đang học) + Sparkline 7 ngày",
+      "charts_en": "Daily Donut + 30-Day Stacked Area (Mastered vs Learning) + 7-Day Sparkline",
+      "accent": "#8E2B42",
+      "preview": "previews/30_Velvet_Mitten_Hedgehog_preview.png",
+      "editions": {
+        "pro_macro": {
+          "path": "templates/pro_macro/30_Velvet_Mitten_Hedgehog_ProMacro.xlsm",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/pro_macro/30_Velvet_Mitten_Hedgehog_ProMacro.xlsm",
+          "size_bytes": 5345176
+        },
+        "excel_universal_offline": {
+          "path": "templates/excel_universal_offline/30_Velvet_Mitten_Hedgehog_UniversalOffline.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/excel_universal_offline/30_Velvet_Mitten_Hedgehog_UniversalOffline.xlsx",
+          "size_bytes": 3532864
+        },
+        "google_sheets_edition": {
+          "path": "templates/google_sheets_edition/30_Velvet_Mitten_Hedgehog_GoogleSheets.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/google_sheets_edition/30_Velvet_Mitten_Hedgehog_GoogleSheets.xlsx",
+          "size_bytes": 1601524
+        },
+        "mobile_portrait_sheets": {
+          "path": "templates/mobile_portrait_sheets/30_Velvet_Mitten_Hedgehog_MobilePortrait.xlsx",
+          "url": "https://raw.githubusercontent.com/Thitrongdan202/Vocabulary-tracker-for-everyone-by-Dyu/main/templates/mobile_portrait_sheets/30_Velvet_Mitten_Hedgehog_MobilePortrait.xlsx",
+          "size_bytes": 683751
         }
       }
     }
